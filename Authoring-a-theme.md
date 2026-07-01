@@ -21,7 +21,7 @@ Every theme repo must contain a `cactus.theme.json` at its root:
 {
   "name": "Midnight",
   "version": "1.0.0",
-  "description": "A dark, high-contrast theme for Cactus CMS.",
+  "description": "A dark, high-contrast theme for Cactus Foundation.",
   "author": "Jane Developer",
   "cookieCategories": []
 }
