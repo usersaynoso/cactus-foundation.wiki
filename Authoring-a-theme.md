@@ -1,5 +1,7 @@
 # Authoring a theme
 
+> This page is for developers building Cactus themes. If you're looking to customise the appearance of your existing site, see [Appearance and design](Appearance-and-design) instead.
+
 This guide is everything you need to build and ship a working Cactus theme from scratch. If you follow it end to end, you'll have a theme that installs via the admin UI and can be activated without a redeploy.
 
 ## What themes control
@@ -246,4 +248,4 @@ That's a complete, working theme. Tag it, create a GitHub Release, and it can be
 
 ---
 
-**Wiki:** [Home](Home) · [Getting started](Getting-started) · [Architecture overview](Architecture-overview) · [Configuration reference](Configuration-reference) · [Authoring a theme](Authoring-a-theme) · [Authoring a module](Authoring-a-module) · [Self-hosting and operations](Self-hosting-and-operations)
+**Wiki:** [Home](Home) · [Getting started](Getting-started) · [Running locally](Running-locally) · [Architecture overview](Architecture-overview) · [Authoring a module](Authoring-a-module) · [Authoring a theme](Authoring-a-theme) · [Self-hosting and operations](Self-hosting-and-operations)
