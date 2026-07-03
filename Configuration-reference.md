@@ -212,13 +212,9 @@ This table lists every environment variable Cactus recognises. Variables marked 
 
 ## Users tab
 
-Only shown once you (or someone) holds at least one of the permissions below - see [Managing users](Managing-users). Three sub-sections:
+Only shown once you (or someone) holds at least one of the permissions below - see [Managing users](Managing-users). The member-settings sub-tabs below (Registration through Data & deletion) sit directly on the Users tab, alongside Roles and Email templates - see [Members](Members) for a plain-English walkthrough.
 
-### Members
-
-See [Members](Members) for a plain-English walkthrough.
-
-#### Registration
+### Registration
 
 | Field | Description | Default |
 |-------|-------------|---------|
@@ -230,7 +226,7 @@ See [Members](Members) for a plain-English walkthrough.
 | Post-registration redirect | Page to send members to right after registering | — |
 | Notify admins on pending approval | Sends an admin notification whenever a new registration is waiting for approval | On |
 
-#### Access control
+### Access control
 
 | Field | Description | Default |
 |-------|-------------|---------|
@@ -242,7 +238,7 @@ See [Members](Members) for a plain-English walkthrough.
 | Site-wide members-only exceptions | Pages that stay visible to everyone even when the above is on | — |
 | Guest preview | Shows a locked-down preview to signed-out visitors instead of blocking them outright, when site-wide members-only is on | Off |
 
-#### Profile & directory
+### Profile & directory
 
 | Field | Description | Default |
 |-------|-------------|---------|
@@ -255,7 +251,7 @@ See [Members](Members) for a plain-English walkthrough.
 | Old username redirect (days) | How long a changed-from username keeps redirecting to the profile | `30` |
 | Account sections enabled | Which of Profile, Security, Notifications, Activity, Danger Zone appear in the member account area | All on |
 
-#### Data & deletion
+### Data & deletion
 
 | Field | Description | Default |
 |-------|-------------|---------|
