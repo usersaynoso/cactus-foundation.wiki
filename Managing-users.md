@@ -16,7 +16,7 @@ You can create as many additional roles as you need - for example, an Editor who
 
 ### Creating a role
 
-1. Go to **Users → Roles**.
+1. Go to **Settings → Users → Roles**.
 2. Click **New role**.
 3. Give the role a name.
 4. Tick the permissions you want this role to have. Permissions are grouped by area (Pages, Media, Users, Settings, and so on). Installed modules add their own permissions to the list.

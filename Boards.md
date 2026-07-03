@@ -8,7 +8,7 @@ The forum lives at `/boards` on your site (or `/boards/general` for a board, `/b
 
 ## Who can do what
 
-Moderating Boards is just another permission on your core roles, set from **Roles & Permissions**:
+Moderating Boards is just another permission on your core roles, set from **Settings → Users → Roles**:
 
 - `boards.access` - see the Boards section in the admin sidebar at all.
 - `boards.manage` - get at structure, tags, templates and the settings/import tab.
