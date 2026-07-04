@@ -374,10 +374,11 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 
 | Block | Purpose |
 |---|---|
-| **Heading** | Standalone heading (H2–H5) with alignment, colour, and padding. Optional "Reveal animation" (`stagger-lines`) splits the text on line breaks and animates each line rising into place on load, staggered - independent of the separate scroll-triggered animation controls on the same block. |
+| **Heading** | Standalone heading (Display, H2–H5) with alignment, colour, and padding. "Display" is the largest level, above H1 - for homepage heroes/campaign banners, styled from the Styles → Headings → Display tokens and rendered as a real `<h1>` tag (builder-format info pages don't auto-inject their own page-title H1). Optional "Reveal animation" (`stagger-lines`) splits the text on line breaks and animates each line rising into place on load, staggered - independent of the separate scroll-triggered animation controls on the same block. |
 | **TextBlock** *(displayed as "Text")* | Paragraph text with left / centre / right alignment |
 | **RichTextBlock** *(displayed as "Rich Text")* | Full WYSIWYG rich text editor (bold, italic, lists, blockquote, links); stores HTML |
 | **Quote** | Styled blockquote with optional attribution |
+| **Caption** | Small text styled from the Styles → Fonts & Typography → Caption tokens - for labels, footnotes, or small print anywhere on a page, not just form-field labels |
 
 #### Actions
 
@@ -604,6 +605,8 @@ The page is a single `RichTextBlock` of raw HTML inside a boxed `Section`. Becau
   themeStyle: {
     background: { colour? }
     body:    Typo & { colour? }
+    display?: Typo & { colour? }   // hero/largest heading, above h1 - added post-launch, optional
+    caption?: Typo & { colour? }   // small label/footnote text, usable anywhere - added post-launch, optional
     links:   { colour?, hoverColour? }
     headings: { h1..h6: Typo & { colour? } }
     buttons: { typo: Typo, textColour?, bgColour?, borderColour?,
@@ -622,8 +625,8 @@ The page is a single `RichTextBlock` of raw HTML inside a boxed `Section`. Becau
 | Tab | Sections |
 |---|---|
 | **Colours** | Colour Presets, Global colours (up to 12, with light/dark variants), Page background, Links (colour and hover colour) |
-| **Fonts & Typography** | Global fonts (named font definitions), Body text |
-| **Headings** | H1-H6 (collapsible, each with full typographic controls and colour) |
+| **Fonts & Typography** | Global fonts (named font definitions), Body text, Caption / small text (for labels, badges, footnotes - used by the Caption Puck block and available anywhere, not just form-field labels) |
+| **Headings** | Display (hero/largest, above H1 - used by the Heading block's "Display" level, for homepage heroes and campaign banners), H1-H6 (collapsible, each with full typographic controls and colour) |
 | **Buttons** | Typography, text/background/border colours, border width/radius/padding, hover state |
 | **Images** | Border radius, border width, border colour |
 | **Form Fields** | Label typography and colour, field typography and colours (text, background, border, radius) |
@@ -671,6 +674,8 @@ After a successful save the Styles page calls `router.refresh()`, which re-rende
   --font-body: ...; --font-heading: ...;         /* body.family, else the primary global font */
   --color-link: ...; --color-link-hover: ...;    /* from themeStyle.links */
   --h1-family/-weight/-size/-line-height/-letter-spacing/-transform/-style/-color .. --h6-*;  /* full per-heading typography */
+  --display-family/-weight/-size/-line-height/-letter-spacing/-transform/-style/-color;  /* from themeStyle.display */
+  --caption-family/-weight/-size/-line-height/-letter-spacing/-transform/-style/-color;  /* from themeStyle.caption */
   --btn-family/-weight/-size/-line-height/-letter-spacing/-transform/-style;  /* button typography */
   /* + btn colour/border/radius/padding/hover, img, field vars */
   --block-padding: 1.5rem;   /* from themeStyle.spacing.blockPadding - default Puck block gutter */
@@ -681,7 +686,10 @@ After a successful save the Styles page calls `router.refresh()`, which re-rende
 }
 @media (prefers-color-scheme: dark) { /* same dark colours + primary */ }
 /* scoped defaults: main { body typo } main h1,a,button,img,input,label { ... } */
+/* main .cactus-display { ... } main .cactus-caption { ... } - class-based, since neither has one native tag */
 ```
+
+`display`/`caption` are optional in the type (unlike the always-present `headings`/`buttons`/etc): they were added after initial launch, so a site's already-stored `designTokens` row - or the fresh-install default before a first Styles save - may not have these keys yet. Every read goes through `ts?.display`/`ts?.caption` with a `?? {}` fallback, both in `buildTokenStyles`/`buildFontHref` and in the Styles page's own React state, so an old row with neither key present renders exactly as before (the Heading block's "Display" level and the Caption block just fall back to their own built-in defaults until a site owner sets real values).
 
 **Why the primary mapping matters:** buttons, links, rich text accents and every Puck component consume the semantic `--color-primary` family (defined for the admin in `globals.css`). Mapping the `primary` design colour onto these variables (rather than only the indexed `--color-N`) is what makes a colour or preset change actually recolour the public site and the Puck editor canvas. The hover/active/subtle/border shades are derived from the single primary hex - darkened in light mode, lightened in dark mode - and `--color-on-primary` is chosen by WCAG relative luminance.
 
