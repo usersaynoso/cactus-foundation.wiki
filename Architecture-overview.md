@@ -363,7 +363,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 
 | Block | Purpose |
 |---|---|
-| **Section** | Full-width container with background (colour, gradient, image), vertical padding, max-width, sticky positioning, border, box-shadow, and AOS scroll animation controls. Content rendered via an inline slot (`content` prop). |
+| **Section** | Full-width container with background (colour, gradient, image, or a decorative "Grid + scan beam" preset - a faint graph-paper grid with a looping light sweep, useful as an ambient backdrop panel), vertical padding, max-width, sticky positioning, border, box-shadow, and AOS scroll animation controls. Content rendered via an inline slot (`content` prop). |
 | **Grid** | CSS grid container (2-4 columns) with configurable gap, padding, column-width ratios (30/70, 40/60, etc.), per-column horizontal alignment, vertical alignment across all cells, and space below. Each column (`col1`-`col4`) is an inline slot. |
 | **Group** | Flexbox container with direction (row / column), justify-content, align-items, wrap, gap, and padding controls. Children rendered via an inline slot (`items` prop). Replaces the old Flex and Row blocks. Available in all configs; Split is preferred when you need independently droppable zones. |
 | **Split** | Two-column layout (50/50, 60/40, 40/60, 70/30, 30/70) using `renderDropZone` - each column is a live Puck drop zone backed by `data.zones`. Shows an 80 px placeholder when empty so editors can always see and drag into the column. Not available in `headerPuckConfig`. |
@@ -374,7 +374,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 
 | Block | Purpose |
 |---|---|
-| **Heading** | Standalone heading (H2–H5) with alignment, colour, and padding |
+| **Heading** | Standalone heading (H2–H5) with alignment, colour, and padding. Optional "Reveal animation" (`stagger-lines`) splits the text on line breaks and animates each line rising into place on load, staggered - independent of the separate scroll-triggered animation controls on the same block. |
 | **TextBlock** *(displayed as "Text")* | Paragraph text with left / centre / right alignment |
 | **RichTextBlock** *(displayed as "Rich Text")* | Full WYSIWYG rich text editor (bold, italic, lists, blockquote, links); stores HTML |
 | **Quote** | Styled blockquote with optional attribution |
@@ -399,9 +399,12 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 | Block | Purpose |
 |---|---|
 | **Hero** | Large hero section with heading, sub-heading, and CTA button |
+| **Eyebrow** | Small pill label above a heading, with an optional pulsing dot for a "live" feel |
 | **Card** | Image + heading + body text + optional CTA button |
 | **Callout** | Alert/notice box - info, success, warning, or error |
 | **Badge** | Small coloured pill label |
+| **Trustline** *(displayed as "Trust Row")* | Row of small icon + text reassurance points (checkmark, delivery, shield, clock, star, or price-tag icon) |
+| **Chip** | Small label + value card - sits in the normal flow, or floats over a `position: relative` parent (e.g. a Section) via a corner preset, for callouts pinned over an image or decorative panel |
 | **Accordion** | Collapsible FAQ using native `<details>`/`<summary>` - no JS required |
 | **FeatureList** | List of features with emoji icon, title, and description |
 | **Stats** | Row of statistic items (value + label) |
