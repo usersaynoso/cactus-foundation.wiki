@@ -93,6 +93,12 @@ Deleting an image via the admin removes it from your storage provider immediatel
 
 If the image is still in use somewhere - a page, a layout, your logo, and so on - Cactus won't let you delete it by accident, and tells you where it's being used. Swap it out or remove it there first, then delete.
 
+### Deleting several at once
+
+Tick the small checkbox in the corner of each thumbnail to select more than one file. A bar appears above the library telling you how many you've picked, with a **Delete selected** button. Confirm in the pop-up and they're gone.
+
+If any of your selection turns out to be in use somewhere, Cactus holds those back and tells you where - you can then choose **Delete anyway** if you're sure, or back out and go and unlink them first.
+
 ---
 
 ## Branding (logo and favicon)
