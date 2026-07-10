@@ -90,13 +90,15 @@ Some modules add their own layout types too, shown as an extra tab alongside the
 
 ### Starter templates
 
-When you first set up Cactus, a library of ready-made starter templates is installed automatically. You can:
+When you first set up Cactus, a library of ready-made starter templates is installed automatically, marked with a **Starter** badge. Starter templates are read-only - they can't be edited, published, or deleted. Instead:
 
-- Use a starter template as-is
-- Edit a starter template to suit your needs
-- Build your own layout from scratch
+- Click **Duplicate** (on the layout card, or on the template's own page) to get your own editable copy, which opens straight in the editor as a draft
+- Publish a starter's look as-is by duplicating it and publishing the copy
+- Or build your own layout from scratch
 
-Starter templates can be reset to their original state at any time. Go to **Settings → General** and click **Refresh starter templates**.
+Cactus also seeds an editable working copy of each essential template (the default header, footer, page layout, 404 and status pages) when your site is first set up, so the site works out of the box and those live layouts are yours to edit freely.
+
+The template library keeps itself up to date: after each Cactus update, the starter templates are automatically refreshed to the latest designs. This never touches layouts you've duplicated or built yourself - and if you'd somehow edited a starter template in the past (older versions of Cactus allowed it), your edited version is kept as a copy of your own before the template is restored to its default design.
 
 ### Editing the header or footer
 
@@ -127,7 +129,7 @@ When multiple layouts match a page, the most specific one wins.
 
 Like pages, layouts have a draft state and a published state. Changes stay in draft until you click **Publish**. The **Preview** button lets you see the layout before making it live.
 
-Module layout types come with a few starter templates each, same as headers and footers. Most don't publish automatically - Directory, Gazette and Boards' pages, plus Shop's Category and Collection pages, already have a perfectly good built-in look, so nothing changes until you pick a starter and hit Publish yourself. Shop's Home, Product, Checkout and Confirmation pages are the exception: they have no built-in look of their own to fall back on, so a plain default is published automatically from the moment Shop is switched on - swap it for one of the other starters, or your own design, whenever you like.
+Module layout types come with a few starter templates each, same as headers and footers. Most don't publish anything automatically - Directory, Gazette and Boards' pages, plus Shop's Category and Collection pages, already have a perfectly good built-in look, so nothing changes until you duplicate a starter and hit Publish yourself. Shop's Home, Product, Checkout and Confirmation pages are the exception: they have no built-in look of their own to fall back on, so an editable working copy of a plain default is published automatically from the moment Shop is switched on - edit it, or swap it for a duplicate of another starter, whenever you like.
 
 ---
 
