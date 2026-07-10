@@ -38,7 +38,7 @@ Every colour box on this page - and on the Headings, Buttons, Images, and Form f
 
 ### Headings tab
 
-Set the font, size, weight, and colour for each heading level (H1 through H6) independently. Each level is collapsible so the page stays manageable.
+Pick a **Headings font** once and every heading level uses it. Below that, set the font, size, weight, and colour for each heading level (H1 through H6) independently - a font chosen on an individual level overrides the shared one. Each level is collapsible so the page stays manageable. Leave everything empty and headings simply inherit the body font.
 
 ### Buttons tab
 
