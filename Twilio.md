@@ -25,8 +25,13 @@ Go to **Twilio** in the admin sidebar. Every phone number on your Twilio account
 
 - **Forward calls to** - the number that should ring when someone calls your Twilio number, in international format.
 - **Forwarding on** - the switch that makes it happen.
+- **Greeting played before forwarding** - an optional message read out to the caller before their call is put through, e.g. "Thank you for calling. Calls are recorded." Leave it blank and calls go straight through.
+- **Greeting voice** - pick who reads the greeting. The list covers Twilio's basic voices plus a selection of their more natural-sounding ones (British, American and Australian accents). The fancier voices sound better and cost slightly more per call - Twilio bills text-to-speech by the character.
+- **Record calls** - when ticked, Twilio records the forwarded call from the moment it's answered. Recordings live in your Twilio console (under Monitor → Recordings), not on your site, and Twilio's usual recording storage charges apply.
 
 Turn forwarding on and calls to that Twilio number are put straight through to your chosen number. Turn it off and the number goes back to doing whatever it did before. Changes apply as soon as you press Save - no redeploy needed.
+
+**A word on recording law:** many places require you to tell callers they're being recorded, and some require consent. The greeting is the natural place to say so, but what it needs to say is between you and your local regulations - Cactus merely holds the microphone.
 
 ---
 
