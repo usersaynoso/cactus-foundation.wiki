@@ -93,7 +93,7 @@ Some modules add their own layout types too, shown as an extra tab alongside the
 When you first set up Cactus, a library of ready-made starter templates is installed automatically, marked with a **Starter** badge. Starter templates are read-only - they can't be edited, published, or deleted. Instead:
 
 - Click **Duplicate** (on the layout card, or on the template's own page) to get your own editable copy, which opens straight in the editor as a draft
-- Publish a starter's look as-is by duplicating it and publishing the copy
+- Click **Use Sitewide** on the layout card to publish a starter's look as-is across your whole site in one go, no editing needed - the button disappears once that template is the one currently live, and using a different template of the same type (say, another header) automatically takes over from whichever one was live before
 - Or build your own layout from scratch
 
 Cactus also seeds an editable working copy of each essential template (the default header, footer, page layout, 404 and status pages) when your site is first set up, so the site works out of the box and those live layouts are yours to edit freely.
