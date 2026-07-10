@@ -27,6 +27,7 @@ Once you've settled on a combination you like, you can save it as your own prese
 - **Global colours** - define up to 12 named colours, each with a light-mode and dark-mode variant. Once defined, these colours are available as swatches everywhere else in the Styles editor, keeping your palette consistent.
 - **Page background** - the background colour for all public pages.
 - **Links** - the colour of hyperlinks and what they change to when hovered.
+- **Status boxes** - the accent colours for the four Callout box types (info, success, warning, error). Pick one colour per type and Cactus derives a matching soft background and title tint automatically, in both light and dark mode. Each has its own optional dark-mode override for a brighter accent on dark backgrounds.
 
 Every colour box on this page - and on the Headings, Buttons, Images, and Form fields tabs - also has an optional **Dark mode override** tucked just beneath it. Set one to make that colour look different when a visitor is in dark mode; leave it empty and dark mode simply reuses your light colour. See [Light and dark mode](#light-and-dark-mode) below.
 
@@ -43,6 +44,8 @@ Set the font, size, weight, and colour for each heading level (H1 through H6) in
 
 Set the typography, colours (text, background, border), border radius, padding, and hover state for buttons across the whole site.
 
+A **live preview** sits pinned to the bottom of the tab, showing the button in its normal and hover states side by side in light and dark mode. It updates as you type, before you save, so you can see the effect of every tweak without leaving the page.
+
 ### Images tab
 
 Control the border radius and border style applied to images.
@@ -50,6 +53,8 @@ Control the border radius and border style applied to images.
 ### Form fields tab
 
 Set the appearance of text inputs, labels, and other form elements - useful if you have a contact form or other forms on your site.
+
+As on the Buttons tab, a **live preview** stays pinned to the bottom of the tab showing a sample label, text input, dropdown, and message box in light and dark mode, updating as you make changes.
 
 ### Spacing & Breakpoints tab
 
