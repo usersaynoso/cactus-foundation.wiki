@@ -56,7 +56,7 @@ Set the appearance of text inputs, labels, and other form elements - useful if y
 Two things live here:
 
 - **Default block padding** - the left and right "breathing room" that stops content running right to the edges of the page. Individual blocks can override it.
-- **Responsive breakpoints** - the screen widths where your layouts start reflowing so they stay readable on smaller screens. **Tablet** is where wider multi-column grids drop to two columns; **Mobile** is where everything stacks into a single column. These same two widths drive the rest of the site too: when the main menu folds into a hamburger, when any "hide on tablet/mobile" options take effect, and how the shop's product grids and the article contents sidebar reflow. Sensible defaults are filled in for you (1024px tablet, 640px mobile) - change them only if you want your site to switch layouts at different widths.
+- **Responsive breakpoints** - the screen widths where your layouts start reflowing so they stay readable on smaller screens. **Tablet** is where wider multi-column grids drop to two columns; **Mobile** is where everything stacks into a single column. These same two widths drive the rest of the site too: when the main menu folds into a hamburger, when any "hide on tablet/mobile" options take effect, how the shop's product grids and the article contents sidebar reflow, and every per-device setting you make in the page editor (the little monitor/tablet/phone toggles) - the whole site switches over at the same two widths, with a width exactly on a breakpoint counting as the smaller size. Sensible defaults are filled in for you (1024px tablet, 640px mobile) - change them only if you want your site to switch layouts at different widths.
 
 ### Saving
 
@@ -106,6 +106,10 @@ Starter templates can be reset to their original state at any time. Go to **Sett
 4. Click **Publish** to make the changes live.
 
 The **Site logo**, **Menu**, **Login button**, **Copyright**, and **Cookie settings link** blocks are all designed for use in headers and footers - they read your site settings automatically and don't need manual content.
+
+**Centring things in the header.** When you set a header column, or a spaced-out group, to centre, whatever sits in the middle now lines up with the true centre of the header itself - and stays there even when something beside it changes width, such as your logo shrinking as the page scrolls. It used to quietly drift off to one side whenever its neighbours grew or shrank, which rather defeated the point of centring it. Nothing to switch on: it just behaves itself now.
+
+**Site logo height.** The Site logo block's height setting is labelled **Element height**, with a matching **Element height when shrunk** if your header is set to shrink on scroll. The logo scales to that height and keeps its proportions.
 
 ### Display conditions
 
