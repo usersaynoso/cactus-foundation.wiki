@@ -48,6 +48,8 @@ Click **Upload** (or **+ Upload** in the picker window), select a file from your
 
 **Supported formats:** JPEG, PNG, WebP, GIF, SVG.
 
+**File size:** photos (JPEG, PNG, WebP, GIF) upload straight to your storage, so there's no practical size limit - drop in the full-fat shot from a phone or camera and it'll go up. SVGs have a modest 4 MB ceiling, which they never trouble in real life. If you ever see a "too big" note on a large photo, your media connection just needs a quick refresh: pop to **Settings → Media** and redeploy, and big uploads will flow. Should a file ever be refused, you'll get a plain message saying so, rather than it vanishing without a word.
+
 ---
 
 ## Your media library
