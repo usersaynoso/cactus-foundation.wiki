@@ -315,7 +315,7 @@ Core ships a single Prisma migration that is **edited in place** for schema chan
 
 `scripts/reconcile-core-schema.mjs` closes that gap. It runs on every deploy, immediately after `prisma migrate deploy`, and applies each `.sql` file in `prisma/core-reconcile/` (in lexicographic order) via `prisma db execute`. Every statement in those files is **additive and idempotent** - `CREATE TABLE IF NOT EXISTS`, `ADD COLUMN IF NOT EXISTS`, `CREATE INDEX IF NOT EXISTS`, and foreign keys guarded by a `pg_constraint` name check. On a fresh or up-to-date install every statement is a no-op; on a drifted install it adds exactly the missing objects and nothing else. The files are never used to drop, rename, or retype anything - reconcile only ever moves an old database *forward* to the additive parts of the current core schema.
 
-The first reconcile file heals installs provisioned before the media library gained folders and tags: it restores the `Folder`, `Tag`, and `MediaTag` tables plus the `Media.folderId` and `Media.optimised` columns, which is what a site set up on an earlier release needs before the admin media page can load.
+The reconcile files heal installs provisioned before recent core features landed: the media library's `Folder`, `Tag`, and `MediaTag` tables plus the `Media.originalName`, `Media.folderId`, and `Media.optimised` columns (what a site set up on an earlier release needs before the admin media page can load), and SMS-based member two-factor (`MemberTwoFactor.phoneEncrypted` and the `SMS` value on the two-factor method enum). The enum change lives in its own file as the only statement, because `ALTER TYPE ... ADD VALUE` cannot be batched with other statements in one transaction on older PostgreSQL.
 
 ### Module Puck blocks
 
