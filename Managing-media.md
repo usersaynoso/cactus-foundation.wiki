@@ -58,7 +58,7 @@ Everything you've uploaded lives in **Media**. Along the top you'll find three t
 - **In Use** - files that are actually referenced somewhere: on a page or layout, as your logo or favicon, as a page's social-sharing image, or as a member's avatar.
 - **Not In Use** - files nothing currently points to. A good place to look before a tidy-up.
 
-Each file also carries a small **In use** or **Unused** label, and every tab shows a count so you know how many are in each pile. The search box works within whichever tab you're on.
+Each file also carries a small **In use** or **Unused** label, and every tab shows a count so you know how many are in each pile. The search box works within whichever tab you're on. Files you've already slimmed down wear a green **✓ Optimised** badge in the corner of their thumbnail (see [Optimising images](#optimising-images) below).
 
 Got a big library? Just keep scrolling - more files load in automatically as you go, no need to click through pages.
 
@@ -102,6 +102,24 @@ Tick the small checkbox in the corner of each thumbnail to select more than one 
 Got a long run of files to bin? Tick the first one, then hold **Shift** and tick the last one - everything in between gets picked too.
 
 If any of your selection turns out to be in use somewhere, Cactus holds those back and tells you where - you can then choose **Delete anyway** if you're sure, or back out and go and unlink them first.
+
+---
+
+## Optimising images
+
+Photos straight off a phone or a designer's machine are often far heavier than they need to be, and heavy images make pages slow to load. The media library can slim them down for you.
+
+Every un-optimised photo in the library shows an **Optimise** button. Press it and Cactus re-saves the image in a leaner modern format (WebP), keeping the same dimensions and near-identical quality but usually at a fraction of the file size. The original is tidied away and the slimmer version takes its place everywhere it was already being used - pages, layouts, your logo, avatars - so nothing on your site breaks. Once done, the image picks up a green **✓ Optimised** badge so you know it's been through the wash.
+
+### Doing several at once
+
+Tick the checkbox in the corner of each thumbnail (or tick the first, hold **Shift**, and tick the last to grab a whole run), then press **Optimise selected** in the bar that appears above the library. Cactus works through them one by one and tells you how many it slimmed down and roughly how much space you saved.
+
+A few sensible rules keep things safe:
+
+- **Logos and icons in the SVG format are left alone** - they're already tiny and shrinking them would do more harm than good.
+- **Anything already as small as it's going to get** is skipped rather than made bigger, and marked as optimised so you're not offered it again.
+- Optimising is a one-way tidy-up - there's no "un-optimise" - but since the picture stays visually the same, there's rarely a reason to want one.
 
 ---
 
