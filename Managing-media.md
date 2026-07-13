@@ -46,7 +46,7 @@ Once a provider is connected, an **Upload** button appears in:
 
 Click **Upload** (or **+ Upload** in the picker window), select a file from your computer, and it will be stored with your chosen provider and added to your media library. In the block pickers the freshly uploaded image is popped in and selected for you straight away, so there's no need to nip off to the media library first.
 
-In the media library the Upload button spells out where files will land (**+ Upload to Photos**, say), and as soon as you pick or drop files a little **progress panel** appears in the bottom corner, showing each one filling up as it goes and ticking green when it's done. If one won't do - wrong sort of file, or a stray oversized SVG - it's flagged there and then with the reason, so nothing fails in silence.
+In the media library the Upload button spells out where files will land (**+ Upload to Photos**, say), and as soon as you pick or drop files the **notification bell** pops open with a live progress list, showing each one filling up as it goes and ticking green when it's done. If one won't do - wrong sort of file, or a stray oversized SVG - it's flagged there and then with the reason, so nothing fails in silence. These upload entries sit above your usual notifications and don't count as unread - clear them with a click once you're done.
 
 **Supported formats:** JPEG, PNG, WebP, GIF, SVG.
 
