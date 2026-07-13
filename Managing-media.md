@@ -46,6 +46,8 @@ Once a provider is connected, an **Upload** button appears in:
 
 Click **Upload** (or **+ Upload** in the picker window), select a file from your computer, and it will be stored with your chosen provider and added to your media library. In the block pickers the freshly uploaded image is popped in and selected for you straight away, so there's no need to nip off to the media library first.
 
+In the media library the Upload button spells out where files will land (**+ Upload to Photos**, say), and as soon as you pick or drop files a little **progress panel** appears in the bottom corner, showing each one filling up as it goes and ticking green when it's done. If one won't do - wrong sort of file, or a stray oversized SVG - it's flagged there and then with the reason, so nothing fails in silence.
+
 **Supported formats:** JPEG, PNG, WebP, GIF, SVG.
 
 **File size:** photos (JPEG, PNG, WebP, GIF) upload straight to your storage, so there's no practical size limit - drop in the full-fat shot from a phone or camera and it'll go up. SVGs have a modest 4 MB ceiling, which they never trouble in real life. If you ever see a "too big" note on a large photo, your media connection just needs a quick refresh: pop to **Settings → Media** and redeploy, and big uploads will flow. Should a file ever be refused, you'll get a plain message saying so, rather than it vanishing without a word.
@@ -84,9 +86,17 @@ Each file carries a small **in use** dot (green) or unused (grey) marker. Files 
 
 Got a big library? Just keep scrolling - more files load in automatically as you go, no need to click through pages.
 
-**Click any file** and a details panel slides in from the right. It shows the full picture along with the filename, file size, type, folder, alt text, and who uploaded it and when. From here you can edit its **tags** on the spot, step through your files with the arrow buttons (or the arrow keys), and reach every action for that file in one place: **Open original**, **Optimise** (for photos that haven't been), **Edit image…**, **Rename…**, **Move…**, **Cut**, **Copy** and **Delete**. Press Esc or click outside to close.
+Hover over a thumbnail and a couple of quick buttons appear in its corner: **Optimise** (the little lightning bolt, on photos that haven't been done yet) and **Copy link** - so the two things you reach for most aren't tucked away behind a right-click.
+
+**Click any file** and a details panel slides in from the right. It shows the full picture along with the filename, file size, type, folder, alt text, and who uploaded it and when. From here you can edit its **tags** on the spot, step through your files with the arrow buttons (or the arrow keys), and reach every action for that file in one place: **Open original**, **Copy link**, **Download**, **Optimise** (for photos that haven't been), **Edit image…**, **Rename…**, **Move…**, **Cut**, **Copy** and **Delete**. Press Esc or click outside to close.
+
+**Copy link** pops the file's web address onto your clipboard, ready to paste wherever you need it; **Download** saves the original back to your computer. Both are also on the right-click menu.
 
 **Drag files straight in from your computer** - drop them anywhere on the library and they upload into whichever folder you're viewing, no need to click Upload first. You can also drop them straight onto a folder in the tree on the left to upload into it without opening it first.
+
+**Right-click an empty patch** of the library (not on a file) for a handy menu to **paste**, **upload**, make a **new folder** or **select all** - so pasting no longer needs a file to aim at.
+
+A few **keyboard shortcuts** if you like to move quickly: Ctrl/Cmd+A selects everything on show, Ctrl/Cmd+V pastes whatever you've cut or copied, Delete removes what's selected (with the usual confirmation), and Esc clears your selection.
 
 A word of caution: "Not In Use" means nothing on your site links to it *right now*. If you've saved an image's address somewhere Cactus can't see - pasted into a third-party tool, say - it'll still show as unused. So have a quick think before deleting anything you don't recognise.
 
