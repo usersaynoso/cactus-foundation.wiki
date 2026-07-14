@@ -79,14 +79,14 @@ Use these to structure the page and create visual sections.
 | **Heading** | A standalone heading. Choose from sizes H2 through H5. |
 | **Text** | A paragraph of body text. |
 | **Rich Text** | A full text editor with bold, italic, bullet lists, numbered lists, links, and blockquotes. |
-| **Quote** | A styled pull quote with optional attribution. |
+| **Quote** | A styled pull quote with optional attribution, and an optional photo alongside it (pick one from your media library; choose its size, and whether it's a circle, rounded or square). |
 
 ### Actions
 
 | Block | What it does |
 |-------|--------------|
 | **Button** | A clickable button that links to a URL or another page. |
-| **CTA Banner** | A call-to-action banner with a heading, description, and button. |
+| **CTA Banner** | A call-to-action banner with a heading, description, and button. **Vertical padding** sets how tall the banner is - how much breathing room sits above and below the text - and can differ per screen size. Left at None, the coloured panel hugs the text, which is how it has always behaved. |
 
 ### Media
 
@@ -101,7 +101,7 @@ Use these to structure the page and create visual sections.
 | Block | What it does |
 |-------|--------------|
 | **Hero** | A large banner section with a heading, sub-heading, and an optional button. Great for the top of a homepage. |
-| **Card** | An image, heading, body text, and optional button. Good inside a Grid. |
+| **Card** | An image, heading, body text, and optional button. Good inside a Grid. **Card height** lets you pin it to a set height, or to **Fill container** so a row of cards all match the tallest one instead of each ending wherever its own text happens to stop. |
 | **Callout** | A highlighted notice box. Available in info, success, warning, and error styles. |
 | **Badge** | A small coloured pill label. |
 | **Accordion** | Collapsible questions and answers. A good choice for FAQ sections - no extra scripts needed. |

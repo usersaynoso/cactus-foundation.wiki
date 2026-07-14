@@ -376,6 +376,8 @@ All blocks are defined in `lib/puck/config.tsx` and are safe for server-side ren
 
 Block padding is **horizontal-only** - it acts as a left/right gutter so content doesn't run to the page edges, without stacking vertical gaps on top of each block's own margins. The field's default option, **Default (site spacing)**, resolves to `var(--block-padding, 1.5rem)`, i.e. the site-wide gutter set in **Styles → Spacing & Breakpoints** (`themeStyle.spacing.blockPadding`, emitted by `buildTokenStyles`). Content-flow blocks (Heading, Text, Rich Text, Image, Video, Embed, Quote, Button, Badge, Accordion, Feature List, Stats, Logos, Social Links, and the Contact Form module block) default to this gutter so a bare page never touches the edges. Self-padded or full-bleed blocks (Hero, CTA Banner, Callout, Card) and structural containers (Section, Grid, Group, Split) default to **None**, as does chrome reused inside the header/footer roots (those roots already apply their own 1.5rem gutter, so `noGutterDefault()` resets the reused blocks to avoid doubling up). `getPadding()` maps `default`/unset → the gutter var, `none` → `0`, and `sm`/`md`/`lg`/`xl` → `0 0.5rem`…`0 4rem`.
 
+Blocks that paint their own box (Section, CTA Banner) carry a **separate `paddingY` field** for the vertical half, keyed to the shared `PADDING_Y_MAP` scale (`none` 0 / `sm` 2rem / `md` 4rem / `lg` 6rem / `xl` 10rem) so "Medium" is the same height of breathing room wherever it is picked. These are emitted per block instance (`responsiveMediaCssFor` on a `data-*` id, desktop inline as the base) rather than as utility classes, and always as the `padding-top`/`padding-bottom` **longhands** - the shorthand would wipe the horizontal padding the `cactus-pad-*` classes provide.
+
 **Responsive breakpoints:** Grid and Split render fixed CSS grid templates inline (e.g. `repeat(3, 1fr)`), which don't reflow on their own. `buildTokenStyles` also emits two `@media` rules, driven by **Styles → Spacing & Breakpoints** → Tablet/Mobile breakpoint (`themeStyle.spacing.tabletBreakpoint`/`mobileBreakpoint`, default `1024px`/`640px`), that override those templates with `!important` below each width: under the mobile breakpoint, any `.puck-grid`/`.puck-split` collapses to a single column; between mobile and tablet, a `.puck-grid` with 3 or 4 columns (matched via its `data-cols` attribute) drops to 2. These two values can't be exposed as ordinary `var()`-based tokens the way colours/fonts are - a `@media` width can't read a CSS custom property - so `buildTokenStyles` always bakes literal pixel values into the rule, falling back to `1024px`/`640px` even on a fresh install that has never saved a Styles page. Since the same generated stylesheet is injected on the public frontend and into both the Pages and Layouts Puck editor canvases, resizing the editor's viewport preview (Small/Medium/Large in the Puck toolbar) shows the same stacking behaviour live.
 
 Blocks are organised into categories that appear as collapsible groups in the Puck left panel.
@@ -398,7 +400,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 | **Heading** | Standalone heading (Display, H2–H5) with alignment, colour, and padding. Colour is any site-palette swatch, a custom picked/typed colour, or left to the level's own default. Give it a **block height** (Small/Medium/Large/Full screen) and a **vertical position** (Top/Middle/Bottom) to sit the text centred within a tall block. Add a **Link URL** to make the whole heading clickable, with an optional **hover underline** in a colour of your choosing. "Display" is the largest level, above H1 - for homepage heroes/campaign banners, styled from the Styles → Headings → Display tokens and rendered as a real `<h1>` tag (builder-format info pages don't auto-inject their own page-title H1). Optional "Reveal animation" (`stagger-lines`) splits the text on line breaks and animates each line rising into place on load, staggered - independent of the separate scroll-triggered animation controls on the same block. |
 | **TextBlock** *(displayed as "Text")* | Paragraph text with left / centre / right alignment |
 | **RichTextBlock** *(displayed as "Rich Text")* | Full WYSIWYG rich text editor (bold, italic, lists, blockquote, links); stores HTML |
-| **Quote** | Styled blockquote with optional attribution |
+| **Quote** | Styled blockquote with optional attribution and an optional photo to its left (media picker; size + circle/rounded/square shape) |
 | **Caption** | Small text styled from the Styles → Fonts & Typography → Caption tokens - for labels, footnotes, or small print anywhere on a page, not just form-field labels |
 
 #### Actions
@@ -406,7 +408,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 | Block | Purpose |
 |---|---|
 | **ButtonLink** *(displayed as "Button")* | Standalone button link - primary, secondary, or outline style |
-| **CTABanner** | Call-to-action banner - white / light-gray / brand background |
+| **CTABanner** | Call-to-action banner - white / light-gray / brand background; **Vertical padding (top/bottom)** per breakpoint (`paddingY`, sharing `PADDING_Y_MAP` with Section) since the shared padding field is horizontal-only |
 
 #### Media
 
@@ -422,7 +424,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 |---|---|
 | **Hero** | Large hero section with heading, sub-heading, and CTA button |
 | **Eyebrow** | Small pill label above a heading, with an optional pulsing dot for a "live" feel |
-| **Card** | Image + heading + body text + optional CTA button |
+| **Card** | Image + heading + body text + optional CTA button; **Card height** (auto / fixed presets / full screen / fill container, sharing the Heading block's height vocabulary via `lib/puck/blockHeight.ts`) |
 | **Callout** | Alert/notice box - info, success, warning, or error |
 | **Badge** | Small coloured pill label |
 | **Trustline** *(displayed as "Trust Row")* | Row of small icon + text reassurance points (checkmark, delivery, shield, clock, star, or price-tag icon) |
@@ -437,7 +439,7 @@ Blocks are organised into categories that appear as collapsible groups in the Pu
 | Block | Purpose |
 |---|---|
 | **SiteLogo** | Site logo or name - auto-reads `logoMediaId` from SiteConfig; falls back to site name text. Template block. |
-| **MenuBlock** *(displayed as "Menu")* | Navigation menu - pick any menu; horizontal or vertical orientation, configurable spacing and dropdown behaviour. Template block. |
+| **MenuBlock** *(displayed as "Menu")* | Navigation menu - pick any menu; horizontal or vertical orientation, configurable spacing, per-breakpoint scale (CSS `zoom`, so it takes proportionally less room in the header row), "keep on one line" (measures `scrollWidth` against `clientWidth` and shrinks the row with a CSS transform until the items fit), nav behaviour (show / hamburger / current-page dropdown) and the alignment of the collapsed menu. Template block. |
 | **Copyright** | Copyright line - auto-renders © current year + site name from SiteConfig. Template block. |
 | **LoginButton** | Auth-aware login/register buttons - shows "My Account" and "Sign out" when the visitor is logged in. Template block. |
 | **CookieSettingsLink** | A button that re-opens the consent management panel. Calls `window.cactusConsent.open()`. Place this in your footer so visitors can change their preferences at any time. Template block. |
