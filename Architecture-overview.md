@@ -568,9 +568,27 @@ type DisplayConditions = { include: ConditionRule[]; exclude: ConditionRule[] }
 | `path_prefix` | 40 |
 | `entire_site` | 10 |
 
-`resolveThemeLayout(type, renderContext)` in `lib/layout/resolveThemeLayout.ts` fetches all published layouts of the requested type, scores each one's include rules against the current render context, eliminates any layout that matches an exclude rule, and returns the highest-scoring layout. Ties are broken by `priority` then `updatedAt`. A layout with no include rules scores 0 and is only used as a last resort.
+`resolveThemeLayout(type, renderContext)` in `lib/layout/resolveThemeLayout.ts` fetches all published layouts of the requested type, scores each one's include rules against the current render context, eliminates any layout that matches an exclude rule, and returns the highest-scoring layout. Ties are broken by `priority` then `updatedAt`. A layout with no include rules is skipped entirely (`scoreConditions` returns `-1`), not used as a fallback.
 
-`matchesRule` and `scoreConditions` live in `lib/layout/displayConditions.ts`.
+`resolveThemeLayout` selects neither `publishedData` nor `history`: every caller renders `builderData`, and both of the others hold whole Puck payloads on a query that runs at least three times per public page render.
+
+#### Rules must be complete
+
+`page_id`, `page_slug`, `module` and `path_prefix` mean nothing without a value (`VALUE_REQUIRED` in `lib/layout/displayConditions.ts`). A rule whose value is missing or blank matches **nothing** - `isCompleteRule` gates `matchesRule` before the switch.
+
+This is load-bearing, not tidiness. Before it, a rule the owner added and never filled in compared `undefined === undefined` and matched: a blank `page_id` rule scored 100 - the top of the table - on every render context with no page id (a 404, a status screen), and a blank `path_prefix` matched every path on earth via `startsWith('')`. Either one silently replaced the site's layout with one that was never meant for it.
+
+Following from that: `PATCH /api/admin/layouts/[id]` refuses `status: 'published'` unless the layout is left with at least one **complete** include rule, and the Layouts list badges a published layout with none as **Not shown** rather than pretending it is live.
+
+#### Path prefixes match on segment boundaries
+
+`path_prefix: /blog` matches `/blog` and `/blog/hello`, and does not match `/blogging-tips`. A trailing slash on the rule is ignored.
+
+#### Conditions a new layout starts with
+
+`defaultConditionsForLayout(type)` gives a layout created from the picker the rules it had no choice about: a `notFound` layout starts on `not_found`, and a module layout type (Product, Post, Category, …) starts on `entire_site`, which is the only rule it is offered - those are resolved by type alone. Headers, footers, page layouts and status pages start with **no** conditions on purpose: there, which layout wins is a decision, and pre-answering it is how a site's design changes without anyone asking for it.
+
+`matchesRule`, `scoreConditions`, `isCompleteRule`, `conditionTypesForLayout` and `defaultConditionsForLayout` all live in `lib/layout/displayConditions.ts` - the same module the admin's Conditions panel reads, so the panel cannot offer a rule the renderer ignores. Unit tests: `lib/layout/displayConditions.test.ts`.
 
 ### ContentSlot injection
 
