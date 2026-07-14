@@ -137,7 +137,7 @@ When multiple layouts match a page, the most specific one wins.
 
 ### Publishing layouts
 
-Like pages, layouts have a draft state and a published state. Changes stay in draft until you click **Publish**. The **Preview** button lets you see the layout before making it live.
+Like pages, layouts have a draft state and a published state. Changes stay in draft until you click **Publish**. The button greys out when there's nothing new to publish, so an untouched layout won't tempt you into a pointless save. The **Preview** button lets you see the layout before making it live.
 
 Module layout types come with a few starter templates each, same as headers and footers. Most don't publish anything automatically - Directory, Gazette and Boards' pages, plus Shop's Category and Collection pages, already have a perfectly good built-in look, so nothing changes until you duplicate a starter and hit Publish yourself. Shop's Home, Product, Checkout and Confirmation pages are the exception: they have no built-in look of their own to fall back on, so an editable working copy of a plain default is published automatically from the moment Shop is switched on - edit it, or swap it for a duplicate of another starter, whenever you like.
 

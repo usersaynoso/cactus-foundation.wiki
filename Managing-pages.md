@@ -155,6 +155,7 @@ Every page starts as a **draft** - not visible to the public. When you're ready 
 
 - While editing, all your changes stay in the draft only. The live page is unchanged.
 - Clicking **Publish** makes the current draft live and saves a snapshot of the previous version in history.
+- The button greys out when there's nothing new to publish, so you can tell at a glance whether your latest edits are already live.
 - You can keep editing after publishing - the live page won't change again until you publish again.
 
 ### Previewing before you publish
