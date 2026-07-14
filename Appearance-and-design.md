@@ -194,7 +194,7 @@ The **Menu** block's **Nav behaviour** setting decides how the menu appears at e
 - **Collapse to hamburger** - the links fold away behind the usual three-line hamburger button that opens a drop-down panel.
 - **Dropdown (current page)** - the menu shrinks to a single button showing the page you're currently on, with a little arrow; clicking it opens the full menu. Handy when space is tight but a hamburger feels like overkill.
 
-**Dropdown alignment** decides where that opened menu sits: **Left** (the default, and how it has always behaved), **Centre** or **Right**. For the hamburger it aligns the links inside the panel; for the current-page dropdown it decides which edge of the button the panel hangs from, so a button on the right no longer throws its menu out towards the middle of the page.
+**Dropdown alignment** decides which side of its space the collapsed menu sits on: **Left** (the default, and how it has always behaved), **Centre** or **Right**. It moves the button itself - the hamburger, or the current-page dropdown - and everything that opens out of it follows: the hamburger's links line up to the same side, and the dropdown's panel hangs from the matching edge of the button rather than wandering off towards the middle of the page.
 
 **Scale (%)** shrinks or grows the whole menu, and like the other settings it can differ per screen size. 100 is normal size. Set it to, say, 50 on the phone toggle and the menu (or its hamburger button) renders at half size on phones and takes up half the room, without you having to fiddle with font sizes and spacing one at a time. The hamburger's full-width panel is deliberately left at normal size, so its links stay comfortably tappable however small you shrink the button.
 
