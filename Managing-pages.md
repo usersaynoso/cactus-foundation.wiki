@@ -79,7 +79,7 @@ Use these to structure the page and create visual sections.
 | **Heading** | A standalone heading. Choose from sizes H2 through H5. |
 | **Text** | A paragraph of body text. |
 | **Rich Text** | A full text editor with bold, italic, bullet lists, numbered lists, links, and blockquotes. |
-| **Quote** | A styled pull quote with optional attribution, and an optional photo alongside it (pick one from your media library; choose its size, and whether it's a circle, rounded or square). |
+| **Quote** | A styled pull quote with optional attribution, and an optional photo (pick one from your media library). The photo sits *inside* the quote panel, tucked between the coloured bar down the left edge and the quote itself. Choose its width, its shape (circle, rounded or square), and - if square isn't what you're after - type a height in pixels. Leave the height blank and it stays square, as before. |
 
 ### Actions
 
