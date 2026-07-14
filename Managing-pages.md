@@ -133,7 +133,12 @@ If you have modules installed, they may add extra blocks under a **Modules** cat
 
 ## Email addresses are protected automatically
 
-Put an email address anywhere in your page text - in a Heading, Text, Rich Text, Quote or Caption block - and Cactus quietly protects it from spam bots on the live site. You don't need to do anything, or use a special block. Just type the address as normal.
+Put an email address anywhere on a page and Cactus quietly protects it from spam bots on the live site. You don't need to do anything, or use a special block. Just type the address as normal.
+
+This covers every place an address can end up on a page:
+
+- **Typed into your words** - any block at all: a Heading, Text or Rich Text block, but equally a Card's body, a call-to-action's message, an FAQ answer, a stat, a caption, a footer line.
+- **Used as a link** - an "Email us" button, a call-to-action, a card, a menu item, a footer link, a linked heading, or a social link. This is the one that matters most: an email link is the easiest thing on a page for a spam bot to spot, easier than the address itself, so a button pointing at your inbox used to be the most exposed address on the whole site.
 
 Behind the scenes, the address is scrambled in the page's underlying code so the automated programs that trawl the web harvesting addresses for spam lists come away empty-handed. Visitors still see the address exactly as you typed it, and clicking it opens their email app with a new message ready to go - the address is quietly reassembled in their browser at the last moment.
 
