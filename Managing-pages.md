@@ -146,6 +146,8 @@ A couple of things worth knowing:
 
 - **In the editor you'll still see the plain address** - the protection only applies once the page is live, so you can always read and edit what you typed.
 - **On the rare browser with JavaScript switched off**, the address still shows and is still readable - it just isn't clickable. Everyone else gets the normal click-to-email link.
+- **An address in a code sample is left alone.** If you deliberately wrote one inside a Rich Text code block, it's there as an example, so Cactus doesn't touch it.
+- **One spot it can't reach**: an address hidden in an image's alt text (the description a screen reader reads out) isn't scrambled, because of how that part of the page works. Keep contact addresses in your visible words or a link, which is where visitors look for them anyway.
 
 ---
 
@@ -155,8 +157,8 @@ Every page starts as a **draft** - not visible to the public. When you're ready 
 
 - While editing, all your changes stay in the draft only. The live page is unchanged.
 - Clicking **Publish** makes the current draft live and saves a snapshot of the previous version in history.
-- The button greys out when there's nothing new to publish, so you can tell at a glance whether your latest edits are already live.
 - You can keep editing after publishing - the live page won't change again until you publish again.
+- The button greys out when there's nothing new to publish, so you can tell at a glance whether your latest edits are already live.
 
 ### Previewing before you publish
 
