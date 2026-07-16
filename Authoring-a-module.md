@@ -543,6 +543,21 @@ The pattern, in `modules/shop/lib/detail-slot.ts`:
 
 This is what lets a module change a host's default layout without either one hard-coding the other: shop's starter layout never mentions variations, and shop-variations never edits shop's starter layout. Note which way the knowledge runs - the host passes block-type *strings* it attaches no meaning to, and the provider is the only side that knows `ShopVariantPrice` means "price".
 
+### Additive contributions to a part that is already claimed
+
+A take-over point has a hard edge: only one provider can win, so once it is claimed, a *second* module has nowhere to stand. Shop hit exactly this. `shop.product-detail-parts` hands the whole gallery to shop-variations on any product with options, so a module wanting to add a 3D model to the gallery could not reach the products that most needed it - the ones with variations.
+
+The answer was a second, **additive** point beside the claim-and-replace one, not a second claimant: `shop.gallery-media` (`modules/shop/lib/gallery-media.ts`), whose live consumer is `product-3d-views-for-shop`. It is worth copying whenever a host part is already claimable but contributions to it should still stack.
+
+- **Additive means every provider resolves, not just the first.** The two-prices failure that forces claim-and-replace to pick a winner does not exist here: nothing replaces a part of the host's, so several contributors simply mean several extra thumbnails.
+- **A contribution is a bonus, so it must not be able to take the page down.** A provider whose `load` throws is dropped and logged, and the product still sells. Weigh this the other way for a point the page cannot do without.
+- **Every renderer of the part must honour it, including the claimant.** Shop resolves the contributions once and passes them to *whichever* gallery renders - its own, the slot provider's replacement, and the provider's granular block that covers the slot. Miss one and installing the contributing module silently does nothing on exactly the layouts that use it.
+- **Only client components cross to a client host, and functions never do.** The host's gallery is a client island, so `Thumbs`/`Stage` carry their own `'use client'` boundary and travel as client references; `load` is server-only and stays behind. This is why a contributor filters its own items rather than the host calling a predicate into it - a function prop would not survive the RSC boundary at all.
+- **Give the contributor the knowledge only the host has.** Shop cannot know which variation a shopper picked, so it passes `null`; shop-variations' gallery passes the chosen child product's id. The contract is the same either way, and the contributor narrows itself.
+- **Resolve it where the host builds its context, not inside the part.** `wrapResponsiveRender` calls a block's `render` as a plain function, so a part that awaits is handing it a promise rather than markup. Shop resolves in `ShopProductDetail.rsc.tsx` alongside the slot and carries the result on `DetailPartContext`.
+
+The general lesson: when a point is winner-takes-all and you find yourself wanting a second winner, the answer is usually a second point with different semantics, not a bigger claim.
+
 ## Module cron jobs
 
 A module can register Vercel Cron jobs by declaring `cronJobs` in `cactus.module.json`:
