@@ -76,7 +76,9 @@ Underneath each number's forwarding settings is **Take a voicemail when nobody a
 
 Voicemail also catches calls where your phone is engaged or the forward fails, not just the ones you don't reach in time. Messages can run to two minutes, then Twilio wraps things up.
 
-**Where the messages go:** nowhere new. A voicemail turns up in the call log on the **Twilio** page with a **Listen** button, exactly like a recorded call - same place, same player. Twilio's usual recording storage charges apply.
+**Where the messages go:** nowhere new. A voicemail turns up in the call log on the **Twilio** page with a **Listen** button, same place and same player as a recorded call, but marked **Voicemail** so you can tell a message somebody left from a conversation somebody had. Twilio's usual recording storage charges apply.
+
+**How you find out about it:** each new message rings the notification bell in the admin bar, with the caller's number in the notice and a link straight to the Twilio page. Withheld numbers say so rather than pretending to be one. Read the notice and it clears itself; the next message raises its own, so a quiet week doesn't bury a busy one. Only messages left from now on are marked and announced - anything recorded before this update stays in the log as an ordinary recording, because Twilio never knew the difference and neither, retrospectively, do we.
 
 ---
 
@@ -100,7 +102,7 @@ Opening hours only decide whether the phone rings. Everything else - your greeti
 
 Go to **Twilio** in the admin sidebar. Each phone number on your Twilio account gets its own tab, and each tab shows:
 
-- **Call log** - the number's recent calls, incoming and outgoing, with date, direction, who called whom, how it ended and how long it lasted. Calls that were recorded have a **Listen** button - press it and the recording plays right there in the page. Recordings never leave your Twilio account; the site simply plays them to you, and only to admins with permission to manage Twilio.
+- **Call log** - the number's recent calls, incoming and outgoing, with date, direction, who called whom, how it ended and how long it lasted. Calls that were recorded have a **Listen** button - press it and the recording plays right there in the page. Voicemail messages sit in the same list, next to a **Voicemail** tag so they don't get mistaken for a recorded conversation. Recordings never leave your Twilio account; the site simply plays them to you, and only to admins with permission to manage Twilio.
 - **Message log** - the number's recent text messages, both directions, with the full message text.
 
 A **Refresh** button sits at the end of the tab bar for when you're waiting on something. Logs show the most recent 50 entries in each direction - for ancient history, the Twilio console remains the archive.
