@@ -29,8 +29,10 @@ Not sure where a particular value comes from? The credentials panel shows a **Wh
 > If your site's domain is in the same Cloudflare account, Cactus goes one better and serves your images from a tidy address on your own domain - `media.your-site` - instead of a long Cloudflare `workers.dev` one, and moves any images you've already uploaded across to it. If the domain is managed somewhere else, it quietly falls back to the standard Cloudflare address and tells you why. Redeploy your site afterwards to switch over; the secure certificate for the new address can take a minute to go live.
 >
 > You'll need a (free) Cloudflare account and one of:
-> - an **API token** (recommended) - safer, because it's limited to managing Workers. There's a **Create a token** link that takes you straight to the right page; create a *Custom Token* with the permissions it lists.
+> - an **API token** (recommended) - safer, because it's limited to managing Workers. There's a **Create a token** link that takes you straight to the right page; create a *Custom Token* with the permissions it lists. All of them, mind - the **Workers Scripts · Edit** one is what actually lets Cactus create the Worker, and leaving it off is the usual reason a deploy comes back complaining about authentication.
 > - your **Global API Key** - simpler to find but it has full access to your whole Cloudflare account, so the token is the safer choice. There's a **Find your Global API Key** link too.
+>
+> **Setting it up a second time?** You don't need to dig any of it out again. Once a deploy has worked, Cactus remembers your Cloudflare credential and your storage credentials, and every field in the box goes optional - just click **Deploy Worker**. Fill a field in only when you actually want to change that value. (If you've only just saved a new storage password and haven't redeployed your site yet, Cactus will say so and point you at the Status tab, because passwords are stored write-only and it genuinely can't read them back until then.)
 >
 > Prefer to do it by hand? The same box has a **Prefer to set it up yourself?** section with step-by-step dashboard instructions, and there's more technical detail in [Self-hosting and operations](Self-hosting-and-operations).
 
@@ -208,6 +210,8 @@ Tick as many pictures as you like and **Resize…** appears in the bar along the
 - **The toast tells you how much space you saved**, which on a folder of holiday photos is usually the most satisfying number in this entire admin area.
 
 This pairs nicely with **Optimise** further down: resizing throws away pixels nobody was looking at, optimising squeezes what's left. Doing both to a stack of camera photos routinely takes a page from unpleasant to instant.
+
+Order doesn't matter. Resize a picture you've already optimised and it keeps its green **✓ Optimised** badge, because the smaller copy comes out of the same wash and is smaller still. You won't be nagged to do a job that's already done.
 
 ---
 
