@@ -15,11 +15,13 @@ It needs the **Shop** module installed and up to date. Once both are in, every p
 4. Add as many options as you need. Two options - say Size and Colour - give you every combination of the two.
 5. Click **Generate variants**. Cactus creates one behind-the-scenes product for each combination, so the cart, checkout, stock and refunds all just work.
 
-You'll then get a grid with one row per combination. Set each one's price, stock, SKU and photo, or use the **Fill every row** boxes above the grid to do the lot in one go. Untick a row to take that combination off sale without deleting it.
+You'll then get a grid with one row per combination. Set each one's price, stock, SKU and photo, or use the **Fill every row** boxes above the grid to do the lot in one go. Untick a row to take that combination off sale without deleting it, or use the **Delete** button at the end of the row to be rid of it for good - handy when a big pile of options throws up combinations you'll never actually sell. When there are more columns than fit, the grid scrolls sideways and the first column, the one naming each combination, stays put so you never lose track of which row you're on.
 
 Edits to the grid are saved by the product's own **Save changes** button, along with everything else on the product - one button, one save, no wondering which bits went and which didn't. Rows you've touched are highlighted until they're saved, and the tab keeps an amber dot while anything is outstanding. Adding an option or generating the variants happens there and then, since those are jobs rather than typed-in details.
 
-If you change your options and the combinations no longer add up, the tab says so and offers **Rebuild from options** - which keeps the combinations you've already priced and only adds or removes the ones that changed.
+A really big set of options - hundreds of combinations - is built a batch at a time rather than all in one click, so it might not finish on the first go. When that happens the tab tells you how many are built so far and gives you a **Continue building options** button: keep pressing it until the two numbers meet. Nothing you've already priced is disturbed, it only adds the combinations still missing.
+
+If instead you change your options so there are now more combinations on the grid than your options call for, that same button becomes **Rebuild from options** - which keeps the combinations you've already priced and only adds or removes the ones that changed.
 
 Click the little square in a row's Photo column to pick that combination's photo from your media library, or upload a new one on the spot - the same picker you get on the product itself. The × beside it takes the photo off again. Whichever photo you pick gets filed into the product's own folder in your media library, alongside the product's main photos, so all of one product's pictures live together rather than scattered about.
 
