@@ -39,6 +39,12 @@ The order your options and their values appear in is the order the customer meet
 
 Each option and each value now carries a little grip handle (the dots to its left). Drag an option by its handle to slot it above or below another, and drag a value by its handle to move it along its own row. Values stay within their own option - you can't accidentally fling "Large" into your list of colours. The new order is saved as you drop, and the storefront follows suit; there's nothing to press afterwards. A handle only appears once there's more than one thing to shuffle, since a single option has nowhere to go.
 
+### Revealing options in order
+
+Sometimes a later choice only makes sense once an earlier one is made - pick the frame before the glass, the model before the trim. From the second option down, each one carries a tickbox: **Only show once "[the option above]" is chosen**. Tick it and that option stays out of sight on the product page until the customer has picked the one before it, so they meet the choices one at a time instead of all at once.
+
+The first option never gets the tickbox, since there's nothing before it to wait on. The tick only hides the option until its turn comes - it doesn't change the combinations, the prices or anything a customer can eventually buy; it just keeps the page from showing every choice at once when they'd rather be led through them. Drag an option that had the tick set up to the top and it quietly stops hiding, on the same "nothing before it" logic.
+
 ### Changing a swatch colour
 
 Picked a red, then found out the actual red? Click the coloured dot next to any swatch value. The picker and the hex box both open, so you can nudge it by eye or paste in the code you were given. The tick saves it, Enter does the same, and Escape leaves it as it was. A value that never got a colour shows a dotted outline instead of a dot - click that to give it one.
