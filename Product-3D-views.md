@@ -17,7 +17,7 @@ Requires the **Shop** module. It works alongside **Shop Variations** if you have
 
 That is the whole job. The model appears on the product page straight away - there is no layout to edit and no block to drag in. Your photographs stay exactly where they are, just behind the 3D view, which now leads the strip and opens the gallery.
 
-To remove one, click **Remove** next to it in the list. The file is deleted properly rather than merely hidden, so it stops costing you storage.
+To remove one, click **Remove** next to it in the list. A model you uploaded here is deleted properly rather than merely hidden, so it stops costing you storage - though not while the same file is still in use elsewhere on the product, in which case it waits until the last thing using it has gone. A file you picked from your media library is never deleted: it was yours before you attached it, so removing the model only unhooks it and leaves the file exactly where you keep it.
 
 ### Straight onto a variation
 
