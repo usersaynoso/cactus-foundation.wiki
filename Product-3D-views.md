@@ -13,7 +13,7 @@ Requires the **Shop** module. It works alongside **Shop Variations** if you have
 1. Open a product under **Shop → Products**.
 2. Go to the **3D views** tab.
 3. If the product has variations, pick what the model is for: **the whole product**, or one particular variation.
-4. Click **Add a 3D model**, then either pick a file you have uploaded before or upload a new one.
+4. Click **Add a 3D model**, then either pick a file you have uploaded before or upload a new one. The picker opens in the product's own 3d folder (see [Where the files live](#where-the-files-live)), so this product's models are what you see first - you can still browse into any other folder, and the search box covers the whole library.
 
 That is the whole job. The model appears on the product page straight away - there is no layout to edit and no block to drag in. Your photographs stay exactly where they are, just behind the 3D view, which now leads the strip and opens the gallery.
 
