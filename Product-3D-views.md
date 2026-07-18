@@ -65,6 +65,7 @@ The rules are meant to match what a shopper expects:
 - Models on **variations** stay tucked away until the shopper actually picks that variation - the same way the photographs behave, where a variation's own picture only turns up once it is chosen. Nobody is shown oak, walnut and ash all at once before they have decided anything.
 - Once a shopper **picks a variation**, that one's model shows alongside the product's own. Leaving the oak one on screen after somebody picked walnut is worse than showing nothing.
 - If several variations share the same model file - a run of sizes in one shape, typically - upload it against each of them. The gallery works out they are the same file and shows it **once**, not once per size.
+- Changing one option away from a fully picked variation doesn't blank the model - it stays put until a new full combination is chosen (or nothing is picked at all), rather than flicking back to a photo mid-choice.
 
 ---
 
