@@ -83,6 +83,8 @@ The Unused and Optimisable tiles light up while there's something worth doing, a
 
 If part of your site can't be checked for some reason, the library errs on the side of caution and reports nothing as unused at all, rather than pointing you at files that may well be in use.
 
+All of these tiles are counted from Cactus's own records. If you want to know what your storage provider is really holding, see [Checking your storage](#checking-your-storage) at the bottom of the page.
+
 ### Finding things
 
 Below that is a row of controls to help you find things in a hurry:
@@ -314,6 +316,32 @@ Tick the small checkbox in the corner of each thumbnail (or the tick-boxes in th
 Got a long run of files to bin? Tick the first one, then hold **Shift** and tick the last one - everything in between gets picked too.
 
 If any of your selection turns out to be in use somewhere, Cactus holds those back and tells you where - you can then choose **Delete anyway** if you're sure, or back out and go and unlink them first.
+
+---
+
+## Checking your storage
+
+Everything else on the media page is counted from Cactus's own records, so it can only ever agree with itself. The **Storage check** at the bottom of the page is the one thing that goes and asks your storage provider what is actually sitting there, and reports the difference. You'll only see it if you're allowed to manage settings.
+
+Press **Run check**. It can take a little while on a big library, because it genuinely reads through everything your provider holds. Then it tells you about three things:
+
+- **Leftover files** - files sitting in storage that no item in your library points to, along with how much room they're taking up. These are the usual reason your provider's own dashboard reports more files than your library does. They build up in small ways: a file gets replaced or moved and the old copy doesn't quite get cleared away.
+- **Files that have gone** - the opposite problem. An item shows in your library but its actual file is no longer in storage, which is why it appears as a broken picture.
+- **Sizes recorded wrongly** - where Cactus has the wrong size written down for a file. Harmless in itself, but it makes the "Storage used" figure on this page slightly out.
+
+Two of these you can put right on the spot. **Correct these** rewrites the wrong sizes to match the real files, and changes nothing else. **Delete all leftovers** removes the stray files from storage and tells you how much room you got back. That one asks you to confirm first, and only appears if you're allowed to delete media, because nothing in your library points at those files to vouch for them. It is not undoable from here.
+
+There's nothing to fix for files that have gone, since the file itself is what's missing. Either re-upload it over the top using **Replace file**, or delete the item and start again.
+
+If some of your storage can't be read, the check says so plainly rather than pretending it found nothing. That matters most if you use Cloudinary or ImageKit, which file things under references they invent themselves, so their contents can't be lined up against your library this way.
+
+### Why your provider's dashboard shows a bigger number
+
+If you look at your storage provider's own file browser, it may well report several times as many files, and a great deal more space, than your library does. That usually isn't a fault.
+
+Most providers keep the previous copy of a file for a while after it's replaced, and leave a small marker behind when one is deleted. Their file browser counts all of that. So a spell of tidying up, renaming or reorganising can briefly triple the numbers on their dashboard while your library stays exactly the same size. Providers generally have a housekeeping setting that clears the old copies out automatically after a day or so. If yours does, it's worth having it switched on, and the numbers will settle by themselves.
+
+The Storage check ignores all of that and looks only at the current version of each file, which is why it's the figure to trust.
 
 ---
 

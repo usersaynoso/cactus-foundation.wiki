@@ -187,6 +187,20 @@ Both bulk routes run **sequentially** - each re-encode is CPU-heavy - and report
 
 `Media` carries no `width`/`height` columns; dimensions are read on demand via `sharp(...).metadata()`. The resize dialog therefore reads `naturalWidth`/`naturalHeight` off the loaded preview purely to tell the user what they're getting - the server measures the real bytes itself and is the one that decides.
 
+### Reconciling rows against storage
+
+Every figure the media page shows is derived from `Media` rows, so the library can only ever agree with itself. Three drifts are therefore invisible to it: an object in storage with no row (each write-new-then-delete-old flow - optimise, relocate, provider migration - has a failure window that leaves one behind), a row whose object has gone, and a row whose `sizeBytes` disagrees with the object.
+
+`GET /api/admin/media/storage-check` (`config.manage`) closes that gap. `reconcileMediaStorage` in `lib/media/reconcile.ts` groups rows by their own `provider` - a library that has been through a provider switch holds rows on several, and scanning only the active one would report every other row as missing - then enumerates each provider via `listStoredMediaKeys` and compares. The comparison itself is a pure function, `diffStorageAgainstRows`, unit-tested without a bucket or a database: a false orphan here becomes a deleted file downstream, so it is the part worth pinning down.
+
+A provider that cannot be listed returns `null`, meaning "cannot tell", never an empty list - Cloudinary and ImageKit file under provider-minted ids, so they are reported as unscanned rather than as a library entirely missing from storage. The same applies to an unconfigured provider, a listing that threw, and a bucket over `KEYS_PER_PROVIDER_LIMIT`. Any of those sets `partial: true` with a per-provider reason.
+
+`POST` repairs. `correct-sizes` is non-destructive and re-derives its own list. `delete-orphans` additionally requires `media.delete` and re-runs the scan server-side, deleting only keys a fresh scan still calls orphaned - the client's list is a selection, not an authority, which is what stops a stale page removing an object since claimed by a row.
+
+Note that a versioned bucket's own file browser counts superseded versions and delete markers as files, so it will routinely report several times the object count and size that this check does. `ListObjectsV2` sees only current versions, which is the set the library should match.
+
+**Where the size drift came from.** On the direct-upload paths the bytes go from the browser straight to the Worker, so the app never holds them. `/record` hardens everything else about that request against the body - the key must carry a signature this app issued, the content type is derived from that signed key - but `sizeBytes` was still the client's own `file.size`, which describes the file it meant to send rather than the object that landed. `confirmedSizeBytes` now HEADs the object and records the real length, keeping the claimed figure only when the provider cannot say (the body value still serves the size-cap check, which the Worker enforces independently on the PUT).
+
 ## Notifications and deferred deployment
 
 Env-var changes accumulate into a single **deployment notification** instead of redeploying on every save. The admin can keep working and click "Redeploy now" when ready, avoiding repeated build cycles. Module install / update / uninstall and core updates do **not** use this notification: pushing a commit (`modules.json` for modules, the upstream sync for core) is what ships their code, so they redeploy immediately and surface live deploy status in the admin (see below).
