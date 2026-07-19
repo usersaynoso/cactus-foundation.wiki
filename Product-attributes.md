@@ -103,6 +103,12 @@ Click **Copy from variations** and Cactus will:
 
 It matches on the option's name, so if three products all have a "Colour" option they all feed the same shop-wide Colour filter rather than making three of them. Run it again whenever you change a product's variants - it tidies up after itself rather than piling duplicates on top.
 
+### Going the other way
+
+That's the road in. There's one out, too: over on a product's **Variations** tab, **Add from attributes** builds a variation option straight from an attribute you've already set up - pick the attribute, tick which of its values this product actually comes in, and give the option a different name if this product wants one. It's the answer to typing the same eight finishes out on every product in the range.
+
+Those options keep a link back, so a **Refresh** button on each one picks up new values and renames from the attribute later. It only ever adds and updates - nothing gets deleted behind your back, since every value has real variants and real stock hanging off it. The full account is on the [Shop Variations](Shop-variations) page.
+
 ### Bulk-editing in the Google Sheet
 
 If you have the **Google Sheet** module, each **Use for variations** attribute becomes an extra column on the sheet's Variations tab, named after the attribute. Type or change a variant's value there and it comes back in on the next Pull, the same as price or stock. A value you type that didn't exist yet is created for you.
