@@ -50,7 +50,16 @@ Click **Upload** (or **+ Upload** in the picker window), select a file from your
 
 In the media library the Upload button spells out where files will land (**+ Upload to Photos**, say), and as soon as you pick or drop files the **notification bell** pops open with a live progress list, showing each one filling up as it goes and ticking green when it's done. If one won't do - wrong sort of file, or a stray oversized SVG - it's flagged there and then with the reason, so nothing fails in silence. These upload entries sit above your usual notifications and don't count as unread - clear them with a click once you're done.
 
-**File names:** whatever you called the file is what it's stored as. Upload `160cm-white-6-person-1.jpg` and that's the name it keeps, in your storage and in the web address it's served from - no scrambled prefix in front of it. Upload a second file of the same name into the same folder and Cactus adds `-2` to the newcomer rather than quietly writing over the first, much as your computer does. Names are tidied on the way in: spaces and punctuation become hyphens, capitals become lower case, because web addresses are fussy about such things.
+**File names:** whatever you called the file is what it's stored as. Upload `160cm-white-6-person-1.jpg` and that's the name it keeps, in your storage and in the web address it's served from - no scrambled prefix in front of it. Names are tidied on the way in: spaces and punctuation become hyphens, capitals become lower case, because web addresses are fussy about such things.
+
+**If that name is already taken** in the folder you're uploading to, Cactus stops and asks rather than deciding for you:
+
+- **Replace** - the file that's already there keeps its web address and everything pointing at it, and simply starts serving your new one. Handy for updating a photo you've used in a dozen places.
+- **Keep both** - your upload goes in alongside it as `name-1`, with the suggested name shown on the button so there are no surprises.
+- **Skip** - leave that one out and carry on with the rest.
+- **Cancel** - abandon the rest of the batch.
+
+The question is asked before a single byte leaves your computer, so nothing is overwritten or renamed behind your back.
 
 **Supported formats:** JPEG, PNG, WebP, GIF, SVG, plus the 3D model formats GLB, glTF, OBJ, FBX and 3DS.
 
@@ -89,7 +98,7 @@ All of these tiles are counted from Cactus's own records. If you want to know wh
 
 Below that is a row of controls to help you find things in a hurry:
 
-- A **search box** that looks across every folder, not just the one you're in. It filters as you type, so you don't have to press Enter and wait.
+- A **search box** that looks inside the folder you're standing in, filtering as you type so you don't have to press Enter and wait. Next to it a small **In [folder name] / Everywhere** switch appears: leave it be to search where you are, or flip it to sweep the whole library. Searching a folder means that folder itself - files tucked away in folders inside it aren't counted, which is the same set you'd see by browsing it. If a search inside a folder comes up empty, the message offers a one-click **Search all folders**, and the little tag under the controls always says which of the two you're looking at.
 - **Sort** - newest or oldest first, by name A-Z or Z-A, or largest to smallest.
 - **File type** - show everything, just images, or just other files.
 - **Usage** - show everything, only files that are in use, or only the ones nothing points to. "In use" means referenced somewhere real: on a page or layout, as your logo or favicon, as a page's social-sharing image, or as a member's avatar.
