@@ -122,6 +122,23 @@ The configurator only starts colouring for shoppers once you have set up **at le
 
 ---
 
+## Turning it with a keyboard
+
+Not everybody uses a mouse, and a shopper who cannot is exactly as interested in the back of the chair as one who can. So the viewer takes keyboard focus like any other control on the page: tab to it and a ring appears round the model, along with a note saying which keys do what.
+
+| Key | What it does |
+| --- | --- |
+| Left and right arrows | Turns the model round |
+| Up and down arrows | Tilts the view over the top or under the bottom |
+| **+** and **-** | Zooms in and out |
+| **Home** | Back to the opening view |
+
+They do the same things a drag, a scroll and the **Reset view** button do, and they respect the same limits, so there is nowhere the keyboard can put the model that a mouse could not. The gentle turning motion stops on the first key press, the same as it does on the first drag.
+
+One honest limit: a shopper using a screen reader will find their software takes the arrow keys for its own navigation before the page ever sees them, which is how screen readers work and not something this page can talk them out of. They still get the model announced, and every photograph in the strip below it as normal.
+
+---
+
 ## Where the files live
 
 Models are filed in your media library alongside the product's photographs, under:
@@ -170,7 +187,7 @@ On a product with variations, a row of dropdowns sits above the preview - the sa
 
 **Handling.** How the model behaves when a shopper takes hold of it - whether it turns slowly on its own, how fast, whether they can slide it about, and how near or far they can zoom. There is also a choice of what the turning actually moves. Normally the view swings around a still model - drifting on its own or dragged by hand - so if you have a shadow switched on, it appears to travel round with the model. Tick **Spin the model itself** and the model turns on the spot instead, idling or dragged sideways, while its shadow stays anchored to the floor beneath it and changes shape as the model turns - which is what makes the turning obvious. Dragging up and down still tilts the view either way. It is only really worth pairing with the shadow, since without one there is nothing standing still to turn against. Anyone who has asked their device for less movement still gets a still model whatever you set here; that is their call to make, not yours to override - though they can of course still turn it by hand.
 
-**Speed.** Mostly only worth touching if shoppers on older phones tell you the viewer is struggling - on anything reasonably modern the defaults cost nothing. The one dial here you might reach for on purpose is **Fine-detail sharpening**: turn it up if a fine fabric or other fine detail looks grainy or choppy when the whole model is on screen and tidies itself up only once a shopper zooms in. It draws the model at higher detail and smooths it back down, which does cost real speed - the top setting draws four times the work - so nudge it up only as far as it needs to go.
+**Speed.** Mostly only worth touching if shoppers on older phones tell you the viewer is struggling - on anything reasonably modern the defaults cost nothing. The viewer now also redraws only when there is actually something new to see: a model sitting still, with nobody turning it, is left alone rather than redrawn sixty times a second to produce the same picture. Nothing looks any different, phones stay cooler and batteries last longer, and there is no setting for it because there is no reason anybody would want it the other way round. The one dial here you might reach for on purpose is **Fine-detail sharpening**: turn it up if a fine fabric or other fine detail looks grainy or choppy when the whole model is on screen and tidies itself up only once a shopper zooms in. It draws the model at higher detail and smooths it back down, which does cost real speed - the top setting draws four times the work - so nudge it up only as far as it needs to go.
 
 ---
 
@@ -179,6 +196,10 @@ On a product with variations, a row of dropdowns sits above the preview - the sa
 **The thumbnail is there but the model never appears.** The file may be too complex, or damaged. Try re-exporting it as GLB.
 
 **"Could not read the model", or a message about a decoder.** A GLB saved with compression turned on - a tick a lot of export tools now set for you, to keep the file small - could not be opened, and neither the viewer nor **Detect from model** would touch it. Ours, and fixed: compressed files open the same as any other now, with nothing to change at your end. Update and try the upload again.
+
+There are two different compression schemes a GLB can arrive under and for a while we only handled one of them, so half the compressed files still failed while the other half worked, which was a maddening thing to be on the receiving end of. Both are handled now, including the one Blender's exporter means by its **Compression** tick, which is by some distance the more common of the two. Compressed files are worth having: the same chair can come down to a fraction of the size, which every shopper who opens that product notices.
+
+**The model froze, or went blank, and only a page reload brought it back.** Your device took the graphics away from the page. Phones do this when you switch to another app and come back, and a computer will do it if the graphics driver has a moment or another tab is being greedy. The viewer used to sit there stuck on its last frame with no way back. It now notices, quietly rebuilds itself and puts you back at the angle and zoom you were looking from, so in most cases the worst of it is a brief flicker. Nothing to switch on.
 
 **The model is plain white.** If it is an OBJ, that is simply what an OBJ looks like - the file does not carry its colours with it, so export it as GLB instead.
 
