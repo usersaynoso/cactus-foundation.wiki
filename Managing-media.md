@@ -335,12 +335,14 @@ Everything else on the media page is counted from Cactus's own records, so it ca
 Press **Run check**. It can take a little while on a big library, because it genuinely reads through everything your provider holds. Then it tells you about three things:
 
 - **Leftover files** - files sitting in storage that no item in your library points to, along with how much room they're taking up. These are the usual reason your provider's own dashboard reports more files than your library does. They build up in small ways: a file gets replaced or moved and the old copy doesn't quite get cleared away.
-- **Files that have gone** - the opposite problem. An item shows in your library but its actual file is no longer in storage, which is why it appears as a broken picture.
+- **Files that have gone** - the opposite problem. An item shows in your library but its actual file is no longer in storage, which is why it appears as a broken picture. Usually because someone tidied up in the provider's own dashboard: deleting a file there tells Cactus nothing, so the entry stays behind.
 - **Sizes recorded wrongly** - where Cactus has the wrong size written down for a file. Harmless in itself, but it makes the "Storage used" figure on this page slightly out.
 
-Two of these you can put right on the spot. **Correct these** rewrites the wrong sizes to match the real files, and changes nothing else. **Delete all leftovers** removes the stray files from storage and tells you how much room you got back. That one asks you to confirm first, and only appears if you're allowed to delete media, because nothing in your library points at those files to vouch for them. It is not undoable from here.
+All three you can put right on the spot. **Correct these** rewrites the wrong sizes to match the real files, and changes nothing else. **Delete all leftovers** removes the stray files from storage and tells you how much room you got back. That one asks you to confirm first, and only appears if you're allowed to delete media, because nothing in your library points at those files to vouch for them. It is not undoable from here.
 
-There's nothing to fix for files that have gone, since the file itself is what's missing. Either re-upload it over the top using **Replace file**, or delete the item and start again.
+**Remove these entries** clears out the items whose file has gone. Nothing is deleted from your storage by this - the file went long ago - it only tidies away the entries left pointing at thin air. Anything still used on a page is left alone and listed for you instead, so you can see what needs a new picture before you commit. If you'd rather have them gone regardless, there's a second button for that, and the spots they filled will simply be empty until you put something else there.
+
+If you'd sooner keep an item and get its picture back, use **Replace file** on it instead and upload a fresh copy over the top.
 
 If some of your storage can't be read, the check says so plainly rather than pretending it found nothing. That matters most if you use Cloudinary or ImageKit, which file things under references they invent themselves, so their contents can't be lined up against your library this way.
 
