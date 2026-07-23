@@ -47,9 +47,7 @@ Once the sheet exists, the settings tab is done with its job. The day-to-day but
 
 ## Cost price - a quiet warning
 
-Your product cost price is your supplier cost - your margin. If you push it to the sheet, anyone you share that sheet with can see it.
-
-There is an **Include cost price** switch on the settings tab. It is on by default. Turn it off and Push again, and the cost price column disappears from the sheet entirely - so it can't be seen, and a later Pull can't blank it out.
+Your product cost price is your supplier cost - your margin. It is always included in the sheet, on both the Products and the Variations tabs, so anyone you share that sheet with can see it. Share the sheet with that in mind - and if you would rather a particular person didn't see your margins, send them a copy with the cost column deleted rather than the live sheet.
 
 ---
 
@@ -123,7 +121,7 @@ Past orders are never harmed by a deletion: an order keeps its own record of wha
 
 ## What the sheet covers, and what it doesn't
 
-The Products and Variations tabs cover the bulk of a catalogue: names, web addresses, prices (the main price plus the sale, retail and trade prices), stock, size and weight, categories, tags, collections, images and videos, SEO fields, pre-order settings, download rules for digital products, the related-products and upsell settings, and the size/colour options with their per-variant price, stock and SKU.
+The Products and Variations tabs cover the bulk of a catalogue: names, web addresses, prices (the main price plus the sale, retail and trade prices), stock, size and weight, categories, tags, collections, images and videos, SEO fields, pre-order settings, download rules for digital products, the related-products and upsell settings, and the size/colour options with their per-variant prices (the main price plus the sale, RRP, trade and cost prices, exactly as on the Products tab), stock and SKU.
 
 ### The Supplier Catalogues tab
 
