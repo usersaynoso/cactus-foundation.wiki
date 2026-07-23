@@ -73,6 +73,8 @@ There's one more thing that ends a formula's life, and it's worth knowing about:
 
 If you want formulas that survive absolutely everything, put them in columns to the **right** of the last one Cactus fills in. That space is entirely yours: a Push never writes there and never clears it, so anything you build out there - a margin calculator, a running total, a whole second dashboard - is untouched. Same goes for a Pull, which only ever reads the columns it recognises.
 
+One quirk on the **Variations** tab is now sorted. A variant's price cells used to arrive as text - you'd sometimes spot a stray apostrophe in front of the number - which meant a formula there was replaced on every Push even when the price hadn't changed. Variant prices now behave exactly like the ones on the Products tab, so a formula on a variant price is kept for as long as it still agrees with your shop.
+
 ### Pull from sheet (the sheet → your site)
 
 This is the one to take a breath over, so it makes you look first. Choose **Pull from sheet** and Cactus reads the sheet and shows you a **preview**: how many products it will create, how many it will update, how many it will delete, any rows it can't make sense of, and - importantly - a named list of everything that is **"In the shop but not in your sheet."**
@@ -136,6 +138,15 @@ Two things to keep in mind:
 
 The Products and Variations tabs cover the bulk of a catalogue: names, web addresses, prices (the main price plus the sale, retail and trade prices), stock, size and weight, categories, tags, collections, images and videos, SEO fields, pre-order settings, download rules for digital products, the related-products and upsell settings, and the size/colour options with their per-variant prices (the main price plus the sale, RRP, trade and cost prices, exactly as on the Products tab), stock and SKU.
 
+### Attribute columns
+
+If you use **Attributes** on your products, they travel with the sheet too.
+
+- Attributes that tell your **variants apart** - a per-variant Finish, Catalog and the like - each get a column on the **Variations** tab. Type a value and Pull, and it's set on that variant. Type one against a product that wasn't using that attribute yet, and Pull simply starts using it: the attribute is added to that product and the value set, with no trip to the admin needed. Blank cells are left alone, and the sheet's own columns (Price, Supplier and so on) are never mistaken for an attribute.
+- Attributes you keep at the **product level** - one value for the whole product, like a markup band - get a column on the **Products** tab. Fill it in and Pull to save it against the product; if the attribute takes more than one value, separate them with commas in the same cell.
+
+A value the attribute hasn't seen before is created for you, exactly as a new size or colour would be. A product-level attribute only shows up as a column once a product actually uses it, so to put one on a product for the first time, add it in the admin and it'll be in the sheet from then on.
+
 ### The Suppliers tab
 
 Alongside the catalogue itself, the sheet carries a **Suppliers** tab: every supplier in your address book, whether they're enabled or disabled, the trade discount you've got on file for each, and the catalogues you've recorded against them with a link to each. It's there so the person doing the pricing has the supplier's own price list, and the discount that goes with it, to hand instead of in another browser tab.
@@ -158,7 +169,7 @@ A product row with no SKU is matched back to your site by its slug, so if you cl
 
 ### Numbers behave like numbers
 
-Prices, stock counts, weights and the rest arrive as proper numbers, so you can sum a column, sort by price, or point a chart at it without Google treating it as text. SKUs and barcodes stay as text on purpose, because a code beginning with a zero would otherwise quietly lose it.
+Prices, stock counts, weights and the rest arrive as proper numbers, so you can sum a column, sort by price, or point a chart at it without Google treating it as text. This now holds for **any** column that carries a number, including a custom attribute of your own - if a cell is a plain number it goes in as one, so a formula that works it out is kept rather than replaced by a stray-apostrophe copy on the next Push. SKUs, barcodes and anything that only looks like a number - a code beginning with a zero, say - stay as text on purpose, because that leading zero would otherwise quietly vanish.
 
 On the Variations tab, the **Image** column holds every picture a variant has, not only the first one. They sit in one cell separated by commas, in the order they show on the page, and the first one in the list is the one used as that variant's main picture. Add a comma and another address to give a variant a second picture; clear the cell to take its pictures away. A cell with a single address still works exactly as it did before, so an older sheet needs no attention. If anything in the cell isn't a proper web address, that row is reported back to you and its pictures are left untouched rather than half-changed.
 
