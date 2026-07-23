@@ -195,6 +195,8 @@ The geometry for reshape and resize lives in its own pure, unit-tested module wi
 
 Both bulk routes run **sequentially** - each re-encode is CPU-heavy - and report a three-bucket tally (`changed` / `skipped` / `failed`). A skip is a 200 with a plain-English `reason`, not an error: "already that shape", "already smaller than that box". One awkward item never aborts the batch.
 
+One neighbouring route deliberately derives nothing. `POST /api/admin/media/bulk-mark-optimised` (`media.upload`, body `{ ids, optimised? }`) sets or clears `Media.optimised` and touches no bytes at all, for images that were compressed before they were ever uploaded - the optimiser reaches the same verdict, but charges a download and a WebP encode per file to get there. Because it is one SELECT and one UPDATE rather than per-image work, it takes the whole selection in a single request instead of being driven an id at a time through `runBulkImageJob`. The flag is writable in both directions on purpose: it is an admin's assertion, and a wrong one must not be a one-way door.
+
 `Media` carries no `width`/`height` columns; dimensions are read on demand via `sharp(...).metadata()`. The resize dialog therefore reads `naturalWidth`/`naturalHeight` off the loaded preview purely to tell the user what they're getting - the server measures the real bytes itself and is the one that decides.
 
 ### Reconciling rows against storage
