@@ -57,6 +57,10 @@ proxy.ts  (Node.js runtime - NOT Edge)
 
 The admin path is a secret URL prefix chosen during setup. It's stored in `SiteConfig.adminPath` and mirrored to **Vercel Edge Config** whenever it changes (via the Vercel REST API). `proxy.ts` reads it from Edge Config first (fast, no database round-trip), falling back to a Prisma read cached briefly in memory if the Edge Config write credentials are absent. Same pattern for site status.
 
+That fallback read is deliberately failure-tolerant. The in-memory cache only lives five seconds, so a freshly started instance always has to go to the database, and a throw inside `proxy.ts` is not a friendly error page - it is a bare 500 on whatever the visitor asked for. `getAdminPathCached()` and `getSiteStatusCached()` therefore return the last value they successfully read when a refresh fails, rather than letting the error escape. A value a few seconds stale is harmless here: both only change when an admin edits them.
+
+The admin section also has a render error boundary (`app/cactus-admin/error.tsx`), covering the sign-in page as well as the rest of admin. It replaces the framework's default "Internal Server Error" screen with a card explaining the request did not load and a **Try again** button that re-runs the render. Errors thrown by the admin *layout* itself go to the parent boundary rather than this one, so the layout guards its own reads inline instead: the session read falls back to a redirect to the (resilient) login page, and the config, module-list, unread-count and permission reads each fall back to an empty value the shell already tolerates, so a passing blip loses a corner of the chrome rather than the whole frame.
+
 ## Vercel project and domain connection (setup wizard)
 
 Before database provisioning, the wizard connects to Vercel and attaches a domain to the project:
