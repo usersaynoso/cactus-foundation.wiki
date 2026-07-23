@@ -61,6 +61,8 @@ Dropping a really big batch - thousands of files, or tens of thousands - is fine
 - **Skip** - leave that one out and carry on with the rest.
 - **Cancel** - abandon the rest of the batch.
 
+If several files in the same batch clash at once, the question comes up just the once. It carries a **Do the same for the other files with a clashing name** tick-box, on by default, so one **Replace**, **Keep both** or **Skip** settles the whole lot. Untick it if you'd rather be asked about each one.
+
 The question is asked before a single byte leaves your computer, so nothing is overwritten or renamed behind your back.
 
 **Supported formats:** JPEG, PNG, WebP, GIF, SVG, plus the 3D model formats GLB, glTF, OBJ, FBX and 3DS.
