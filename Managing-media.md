@@ -129,6 +129,8 @@ A few **keyboard shortcuts** if you like to move quickly: Ctrl/Cmd+A selects eve
 
 When you've got a few files selected, a **Copy links** button on the selection bar puts all their web addresses on your clipboard at once, one per line - handy for pasting a batch into an email or a spreadsheet.
 
+Only tapped a few pictures but want the lot? The library only shows 25 at a time to keep things snappy, so ticking every visible one still leaves the rest of a big folder untouched. A **Select all [total]** button appears on the selection bar whenever there's more to grab - click it and every file your current folder, search or filter matches gets selected, loaded or not, ready for Delete, Move, Optimise or any other bulk action.
+
 A word of caution: "Not In Use" means nothing on your site links to it *right now*. If you've saved an image's address somewhere Cactus can't see - pasted into a third-party tool, say - it'll still show as unused. So have a quick think before deleting anything you don't recognise.
 
 ---
