@@ -111,11 +111,12 @@ Two things worth knowing:
 
 Type the same label as an existing value and Cactus quietly uses that one instead of making a near-identical twin.
 
-Each attribute you add carries a few tick-boxes:
+Each attribute you add carries two tick-boxes:
 
 - **Use for variations** - the value changes from one variant to the next (a jumper in red, blue and green). See below.
 - **Show in shop filters** - untick to keep an attribute on the product for your own reference without offering it to shoppers here. Useful when you only added it to organise the variants. This is per product; the shop-wide **Show in filters** on the attribute itself still applies on top, so an attribute switched off there is hidden everywhere regardless.
-- **Show in specification** - tick to list this attribute and its value on the product page's own Specification tab, so a shopper reading the page sees "Gas height adjustment: Yes" without having to filter for it. See [Showing attributes on the product page](#showing-attributes-on-the-product-page). An attribute set to vary per variant has no single value to show, so it doesn't offer this.
+
+To list an attribute and its value on the product page's own Specification tab - so a shopper reading the page sees "Gas height adjustment: Yes" without having to filter for it - drag it onto the page in the **Specification layout** below. See [Showing attributes on the product page](#showing-attributes-on-the-product-page).
 
 ### Using the same attribute twice
 
@@ -179,16 +180,17 @@ If you have the **Google Sheet** module, each **Use for variations** block becom
 
 ## Showing attributes on the product page
 
-Filters help a shopper *find* a product; the Specification tab helps them *read* one. The same attributes can do both. Tick **Show in specification** on any attribute you've put on a product and it appears on that product's page, in the Specification tab, as a plain "name: value" line - "Tilt tension: Adjustable", "Backrest: Height adjustable". This replaces the standard specification facts (SKU, type, weight, dimensions) on any product that has attributes to show; a product with none carries on showing those as before.
+Filters help a shopper *find* a product; the Specification tab helps them *read* one. The same attributes can do both. Underneath the attributes on the Attributes tab you'll find **Specification layout** - the one place you decide what shows on the product page and how it's grouped.
+
+Every attribute you've put on the product starts in **Not shown**. Drag one up onto the page and it appears on that product's Specification tab as a plain "name: value" line - "Tilt tension: Adjustable", "Backrest: Height adjustable". Drag it back down to **Not shown** to take it off again. Anything on the page replaces the standard specification facts (SKU, type, weight, dimensions); a product with nothing on the page carries on showing those as before.
 
 ### Sorting them into sections
 
-A long flat list of facts is hard to skim, so you can group them under headings of your own - **Mechanisms**, **Guarantee**, **Materials**, whatever suits. Underneath the attributes on the Attributes tab you'll find **Specification layout**:
+A long flat list of facts is hard to skim, so you can group them under headings of your own - **Mechanisms**, **Guarantee**, **Materials**, whatever suits:
 
 - Click **Add section** and give it a name.
-- Drag any attribute you've ticked **Show in specification** into it. Drag it out again, or into a different section, whenever you change your mind - the little handle on each one is your grip.
+- Drag attributes into it - straight from **Not shown** or from another section. The little handle on each one is your grip. Drop one back onto the loose area above the sections and it still shows, just without a heading.
 - The arrows beside a section's name move the whole section up or down; **Remove** takes the heading away and tips its attributes back into the loose pile above the first heading, rather than hiding them.
-- Anything you don't file under a heading sits at the top, above the first section.
 
 Sections are per product, so the headings you build on a chair don't clutter up a desk that never needed them. Drag, name and order it once, hit Save, and that's exactly how it reads on the page. Nothing here changes your filters or your variants - it's only about what a shopper sees written on the product itself.
 
