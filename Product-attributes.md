@@ -184,6 +184,8 @@ Filters help a shopper *find* a product; the Specification tab helps them *read*
 
 Every attribute you've put on the product starts in **Not shown**. Drag one up onto the page and it appears on that product's Specification tab as a plain "name: value" line - "Tilt tension: Adjustable", "Backrest: Height adjustable". Drag it back down to **Not shown** to take it off again. Anything on the page replaces the standard specification facts (SKU, type, weight, dimensions); a product with nothing on the page carries on showing those as before.
 
+Attributes you set per variant can go on the page too, not just the ordinary ones. A per-variant attribute has no single value on the product as a whole, so it lists the ones its variants actually use - drop "Upholstery colour" onto the page and a shopper reads "Upholstery colour: Black, Grey, Blue". Only the values on variants that are switched on are counted, so a colour you've retired doesn't linger in the spec.
+
 ### Sorting them into sections
 
 A long flat list of facts is hard to skim, so you can group them under headings of your own - **Mechanisms**, **Guarantee**, **Materials**, whatever suits:
