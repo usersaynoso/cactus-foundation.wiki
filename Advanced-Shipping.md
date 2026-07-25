@@ -60,8 +60,9 @@ In the basket each option now spells out when it would arrive right there in its
 own label - "Standard Delivery by Monday (included)", "Express Delivery by
 Monday (+£4.95)" - so a shopper can weigh the dates against the prices without
 having to select each one in turn. Anything landing within the week shows just
-the weekday; further out it gives the full date, so "Monday" can never be
-mistaken for the one three weeks off.
+the weekday ("Monday"); past a week it adds the date ("Monday 3rd") so "Monday"
+can never be mistaken for the one three weeks off; past four weeks it adds the
+month too ("Monday 3rd Aug").
 
 ## Setting it up
 
