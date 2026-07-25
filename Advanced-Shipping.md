@@ -66,7 +66,9 @@ month too ("Monday 3rd Aug").
 
 ## Setting it up
 
-Everything lives under **Delivery** in the admin sidebar:
+Everything lives on the shop's **Tax & shipping** page (Shop in the admin
+sidebar, then **Tax & shipping**). Alongside the shop's own tax and shipping tab
+you get four more tabs:
 
 - **Delivery rules** - add a rule per supplier, category, range, or the default.
   A live preview shows the date an order placed right now would land on, so you
