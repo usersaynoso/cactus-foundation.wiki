@@ -64,6 +64,24 @@ the weekday ("Monday"); past a week it adds the date ("Monday 3rd") so "Monday"
 can never be mistaken for the one three weeks off; past four weeks it adds the
 month too ("Monday 3rd Aug").
 
+### Pricing per person
+
+Some things are priced by how many people they are for, not by the line: a bench
+desk sold as a two, four or six-person unit, where a "delivered and built" price
+is really a price per seat. Any tier price can be ticked **per person** on the
+Service tiers screen. When it is, the price is multiplied by a number read off
+one of the product's own attributes - you nominate which attribute carries that
+number in Delivery settings (say a "Seats" attribute whose values read "2
+People", "4 People", "6 People"). So a £50 build on a six-person desk shows as
+"+£300.00" in the basket and is charged, and saved on the order, exactly so.
+
+The number is read from the attribute value's text - the first whole number in it
+wins, so "6 People", "6" and "6-seat" all count as six. If a product set to a
+per-person tier has no such number to read, that line is held back rather than
+guessed at: the shopper is asked to choose the number of people before it can be
+bought. A flat (not-per-person) tier is unaffected and is charged once per line
+as before.
+
 ## Setting it up
 
 Everything lives on the shop's **Tax & shipping** page (Shop in the admin
@@ -76,9 +94,10 @@ you get four more tabs:
 - **Service tiers** - your delivery-and-assembly options and their prices.
 - **Holidays** - import the official bank-holiday calendar for your region
   (England & Wales, Scotland, or Northern Ireland). It refreshes itself weekly.
-- **Delivery settings** - which attribute means "range", your holiday region, the
-  default service shown before the shopper changes it, and how the basket shows
-  the delivery-service picker: a compact **dropdown** (the default) or **radio
+- **Delivery settings** - which attribute means "range", which attribute holds a
+  **person count** for per-person pricing, your holiday region, the default
+  service shown before the shopper changes it, and how the basket shows the
+  delivery-service picker: a compact **dropdown** (the default) or **radio
   buttons** that lay every option out at once.
 
 There is nothing to configure in your hosting - no keys, no environment
