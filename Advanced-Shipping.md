@@ -44,9 +44,14 @@ their pre-order date. Any single product can have its own **override** on the
 Delivery tab of its editor, for the odd exception.
 
 A product bought with options chosen (a colour, a headrest) counts as its main
-product for all of this: it uses the same range, category, supplier and any
-override, so the basket shows the same delivery choices whichever options were
-picked. Its own stock level still decides stock-based dates.
+product for all of this: it uses the same category, supplier and any override, so
+the basket shows the same delivery choices whichever options were picked. Its own
+stock level still decides stock-based dates.
+
+The one exception is the range. If you have set range up as an option that varies
+per variation (rather than one range for the whole product), each variation uses
+its own range, and the basket shows the delivery choices for the exact variation
+picked. A product with a single range for the whole thing behaves as before.
 
 ## Service tiers
 
@@ -55,6 +60,15 @@ basket - standard, next day, delivered and built, full installation, and so on.
 Each tier can bring the date forward or push it back, or set a floor (a full
 installation is never sooner than, say, ten working days). Prices are set per
 scope, so seating can be priced differently from everything else.
+
+Each tier can also be tied to a single **supplier** when you add it, or left as
+**Any supplier**. A supplier-specific tier is only ever offered on products from
+that supplier, so you can run several tiers that share a name - a "Full
+installation" from one supplier and another from a second, each with its own
+timing and price - and a shopper only sees the one that fits the item in their
+basket. Leave the supplier as Any and the tier is offered on everything, exactly
+as before. Because a tier now carries its own supplier, the price list beneath it
+scopes by category, range, or the default only.
 
 In the basket each option now spells out when it would arrive right there in its
 own label - "Standard Delivery by Monday (included)", "Express Delivery by
