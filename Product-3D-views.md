@@ -8,6 +8,14 @@ Requires the **Shop** module. It works alongside **Shop Variations** if you have
 
 ---
 
+## On your shop's listing pages
+
+A product with a model also gets a small **3D** badge on its picture wherever it's listed - a category page, a collection, a search result. Tapping it swaps the photograph for the live model, right there in the tile.
+
+If the product has variations, left and right arrows appear on the model too, letting a shopper flick through each variation's own model without leaving the listing - the same way the arrows on the photograph flick through each variation's picture. It opens on whichever variation's photo the shopper was already looking at. A tap on the close button hands the picture and its arrows straight back.
+
+---
+
 ## Adding a 3D model
 
 1. Open a product under **Shop → Products**.
