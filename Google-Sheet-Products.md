@@ -85,11 +85,26 @@ And when a product is removed, its **whole row** is now taken out of the sheet r
 
 If your sheet already picked up one of the old blank gaps - from before this row-deletion behaviour existed - a Push now clears those away too, as long as there is genuinely nothing on the row: no product, no note, nothing. The moment you have written so much as a word in your own column on a row, it is left alone.
 
-The same promise covers **columns**. The attribute and extra-field columns towards the right of each tab used to come out in whatever order the database offered them up, and one software update was enough to swap whole blocks of them around - which counted as the sheet changing shape, and flattened every formula on the tab in one go. A Push now keeps those columns wherever your sheet already has them, and anything genuinely new is added at the far end - and crucially, a new column arriving is slotted in *beside* your own columns rather than landing on top of the first one, so nothing you added gets overwritten.
+The same promise covers **columns**, and it now covers all of them rather than just the ones on the right. The attribute and extra-field columns used to come out in whatever order the database offered them up, and one software update was enough to swap whole blocks of them around - which counted as the sheet changing shape, and flattened every formula on the tab in one go. A Push now keeps every column wherever your sheet already has it, and anything genuinely new is added at the far end - and crucially, a new column arriving is slotted in *beside* your own columns rather than landing on top of the first one, so nothing you added gets overwritten.
 
 If you want formulas that survive absolutely everything, put them in columns to the **right** of the last one Cactus fills in. That space is entirely yours: a Push never writes there and never clears it, so anything you build out there - a margin calculator, a running total, a whole second dashboard - is untouched. Same goes for a Pull, which only ever reads the columns it recognises. And on the rare occasion a formula in a catalogue cell would end up showing a different number to the one your shop actually charges - because a figure it depends on changed in the same Push - Cactus replaces it with the true number rather than leave a cell quietly disagreeing with your till.
 
 One quirk on the **product variation tabs** is now sorted. A variant's price cells used to arrive as text - you'd sometimes spot a stray apostrophe in front of the number - which meant a formula there was replaced on every Push even when the price hadn't changed. Variant prices now behave exactly like the ones on the Products tab, so a formula on a variant price is kept for as long as it still agrees with your shop.
+
+### Moving the columns about
+
+The order Cactus writes the columns in is the order the database happens to keep them, which is nobody's idea of a sensible working layout. So drag them wherever you like.
+
+**Your order is the one that sticks.** A Pull finds each column by the heading at the top of it, not by where it sits, so cost price can live next to price, the columns you never touch can be shoved off to the right, and everything still reads back correctly. A Push then writes your catalogue into the sheet exactly as you have arranged it, rather than shuffling it all back to the factory order every time. Rearrange, Pull, Push, and the sheet still looks like your sheet.
+
+This works on the product variation tabs too, including the Parent Slug column - move it off column A if you want to, and a Pull will still find it.
+
+Two things to keep in mind:
+
+- **Move the whole column, don't rename the heading.** The heading is the only thing that tells Cactus what a column is. Retitle `retail_price` to "RRP" and that column simply stops being read, and a Pull will tell you the sheet is missing a column it needs.
+- **New columns arrive at the far right of ours.** When an update adds a column, it goes on the end rather than being wedged into the middle, so nothing you have already arranged shuffles along to make room for it.
+
+If you keep columns of your own, they still belong to the right-hand side. Anything of yours that ends up in the middle of Cactus's own columns is nudged out to the right on the next Push rather than being written over, which keeps it intact but probably isn't where you wanted it.
 
 ### Pull from sheet (the sheet → your site)
 
@@ -217,7 +232,7 @@ A few things are deliberately left out, and are never touched by a sync (so they
 
 ## If you make a mess of the header
 
-The top row of each tab is the bit Pull relies on to know which column is which. It is protected with a gentle warning, but if it gets mangled beyond repair, use **Reset sheet** on the settings tab. That makes a fresh, clean sheet and points Cactus at it. Your old sheet stays in your Google Drive (you can bin it yourself), and a Push refills the new one.
+The top row of each tab is the bit Pull relies on to know which column is which. Moving a column is fine - the heading travels with it and everything carries on working. Changing what a heading *says* is not, because that is the only way Cactus knows what the column holds. It is protected with a gentle warning, but if it gets mangled beyond repair, use **Reset sheet** on the settings tab. That makes a fresh, clean sheet and points Cactus at it. Your old sheet stays in your Google Drive (you can bin it yourself), and a Push refills the new one.
 
 ---
 
@@ -228,6 +243,14 @@ Pull does two things, and they fail for completely different reasons: it fetches
 - **"Could not read the Google Sheet"** followed by a reason - Google would not hand the tabs over. If the reason mentions a range it could not find, a tab has been renamed or deleted: put the **Products** and **Variations** names back, or use **Reset sheet** on the settings tab.
 - **"Read the sheet fine, but comparing it with your catalogue failed"** - the sheet is not the problem and rebuilding it will not help. Something on your own site fell over mid-comparison. Try again in a minute; if it keeps happening, the reason on the end of that message is the thing to quote to us.
 - **"Your site answered with an error"**, or **"It ran out of time"** - your site never got as far as an opinion. The first is a crash, the second is a very large catalogue taking longer than the minute it is allowed. Either way, nothing has been changed on your site.
+
+### Google's speed limit
+
+Google only lets one account read from, or write to, a sheet so many times a minute. A catalogue with a lot of products goes through that allowance quickly, because every product with variations has a tab of its own to fetch or fill in.
+
+Push and Pull now pace themselves to stay inside it. On a large catalogue that means the odd pause partway through, and a Push that works through its tabs in a few more goes than it used to - the progress bar keeps ticking either way, and none of it needs anything from you. If Google says no regardless, it waits a moment and asks again rather than giving up on the spot.
+
+Should it still run out of patience, you will see **"Google is limiting how fast it will let us read and write this sheet"**. Nothing is broken and nothing is lost. Wait a minute, then press **Continue** and it carries on from where it stopped. Running Push and Pull back to back on a big catalogue is the usual way to meet it, so if you are doing both, give it a minute in between.
 
 ---
 
