@@ -103,6 +103,8 @@ To show one on your site, add the **Scroll sequence** block to a page or a produ
 
 Everything you've uploaded lives in **Media**. Down the left is your **folder tree**, and the main area shows whatever's in the folder you're currently looking at, with a breadcrumb trail along the top so you always know where you are.
 
+If your folder names are long, drag the divider between the tree and the grid to widen it - the setting sticks in that browser, so you only have to do it once. Double-click the divider to put it back where it started. With the keyboard, tab to the divider and use the left and right arrows (hold Shift for bigger steps).
+
 ### The overview at a glance
 
 Across the top sits a row of summary tiles, so you can see the state of your library without digging:
