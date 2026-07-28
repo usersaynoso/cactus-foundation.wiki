@@ -165,6 +165,7 @@ Folders keep a growing library tidy - one for logos, one for blog photos, one fo
 - **Open a folder** by clicking its name in the tree, or a step in the breadcrumb trail to hop back up.
 - **Rename or delete a folder** using the small pencil and bin icons that appear beside its name in the tree.
 - **Upload straight into a folder** by opening it first, then clicking **Upload** - the new files land right there.
+- **Stay where you were**: the folder you're viewing is remembered in the page address, so refreshing the page (or bookmarking it, or sending the link to a colleague) opens that same folder rather than tipping you back out to the top.
 
 **Drag and drop** is the quickest way to file things away: grab any thumbnail and drop it onto a folder in the tree (or onto a step in the breadcrumb). Selected several files first? Dragging any one of them carries the whole selection along.
 
