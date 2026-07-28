@@ -70,6 +70,13 @@ Each tier can bring the date forward or push it back, or set a floor (a full
 installation is never sooner than, say, ten working days). Prices are set per
 scope, so seating can be priced differently from everything else.
 
+Timing is set purely as a shift in working days. A tier that genuinely goes out
+the moment the order clears gives its dispatch shift enough of a minus to cancel
+the standard packing time. The old **Guaranteed next working day** tick has gone:
+it quietly ignored the day shifts sitting right next to it, so what a tier
+actually promised could not be read off the screen. Any tier that had it ticked
+now uses the shifts it was already storing.
+
 The timing can vary per scope too. Each price row can tick **Different timing
 here** and fill in only what differs - a longer transit for one range, a lifted
 minimum for another - and anything left blank keeps the tier's usual timing. So
