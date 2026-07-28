@@ -118,6 +118,8 @@ Nothing has changed at this point. When you are happy, press the button in the p
 
 Once you confirm, Pull shows you a live count as it goes - so many products of so many, then so many variations - along with a small tracker across the three stages (Products, Removals, Variations) so you can see how far through it is, rather than a spinner and a shrug. A big catalogue is done in stages, and you can leave the page open and watch it tick along.
 
+It also tells you **what** it is working on, not merely how much. The window names the product it is writing at that moment - "Updating Chiro Plus Ergonomic Chair…" - and for variations it names the product and the options too, so you get "Chiro Plus Ergonomic Chair - Black / High back" rather than an anonymous number creeping upwards. Underneath, a short **Just done** list keeps the last handful of items on screen as they go by. The counts now move item by item as well, so a long stretch on one big product no longer looks like it has wandered off.
+
 If something interrupts it - a wobbly connection, a stubborn row, a request cut short - it doesn't lose its place. It retries by itself a few times first, quietly, and only if it genuinely cannot get any further does a **Continue** button appear (on that same Google Sheet menu, and in the Pull window) so you can nudge it on or cancel. Reopening a half-finished Pull carries straight on without being asked, too. Everything it does is safe to repeat, so resuming never doubles anything up.
 
 Every stage now works this way, products included. Previously the products stage tried to swallow the whole lot in one go, and on a large enough catalogue it would run out of time, start again, run out of time again - and sit on "Updating products…" indefinitely while looking terribly busy. It now works through products in small batches exactly like variations, banking its progress after each one, so however large the catalogue, every batch counts and the Pull always gets there. Variations also go through in larger batches than before, so the whole thing finishes sooner.
@@ -135,6 +137,8 @@ The preview's numbers only count real differences: a Pull straight after a Push 
 ### Sheet logs
 
 **Sheet logs** on the menu opens a window listing your recent Pushes and Pulls, with what each one changed - handy for a quick "did that last Pull actually land?" without leaving the Products page.
+
+The "updated" figure counts the extra columns other features add to the Variations tab, not just the built-in ones. A Pull whose only work was attaching a pile of 3D files used to sign off with "0 updated", which is a fine way to make you do the whole thing again for nothing.
 
 A few things the preview will tell you:
 
@@ -173,10 +177,12 @@ The Products and Variations tabs cover the bulk of a catalogue: names, web addre
 
 If you use **Attributes** on your products, they travel with the sheet too.
 
-- Attributes that tell your **variants apart** - a per-variant Finish, Catalog and the like - each get a column on the **Variations** tab. Type a value and Pull, and it's set on that variant. Type one against a product that wasn't using that attribute yet, and Pull simply starts using it: the attribute is added to that product and the value set, with no trip to the admin needed. Blank cells are left alone, and the sheet's own columns (Price, Supplier and so on) are never mistaken for an attribute.
+- Attributes that tell your **variants apart** - a per-variant Finish, Catalog and the like - each get a column on the **Variations** tab. Type a value and Pull, and it's set on that variant. Blank cells are left alone.
 - Attributes you keep at the **product level** - one value for the whole product, like a markup band - get a column on the **Products** tab. Fill it in and Pull to save it against the product; if the attribute takes more than one value, separate them with commas in the same cell.
 
-A value the attribute hasn't seen before is created for you, exactly as a new size or colour would be. A product-level attribute only shows up as a column once a product actually uses it, so to put one on a product for the first time, add it in the admin and it'll be in the sheet from then on.
+A value the attribute hasn't seen before is created for you, exactly as a new size or colour would be.
+
+An attribute only shows up as a column once a product actually uses it - on either tab - so to put one on a product for the first time, tick it on that product's **Attributes** tab in the admin and it'll be in the sheet from then on. A Pull will not start using an attribute on your behalf just because a column happens to be headed with its name. That used to be the way of it on the Variations tab, and it turned out to be a touch too helpful: a column of supplier codes pasted onto a variations tab was enough to promote "Range" and "Catalog" into per-variation settings on every product it touched, each one then dutifully written back into the sheet so it came straight back the moment you deleted it. Your own columns, and other features' columns, are now left exactly where they are.
 
 ### The designed description column
 
