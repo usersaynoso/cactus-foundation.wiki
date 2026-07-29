@@ -107,6 +107,12 @@ express, delivered and built, full installation, and so on. Each one carries:
   fast the van is,
 - and its **price rows**.
 
+Prices you type on a service row are recorded the same way your product prices
+are, and they are shown to shoppers the same way too: if Shop is set to
+[show prices with tax included](Shop#showing-prices-with-or-without-tax), the
+"+£4.95" on a delivery upgrade has the tax added on exactly as the item price
+beside it does. Nothing about what you charge changes - only what is printed.
+
 A price row says where the service is offered and what it costs there. Rows can
 apply to everything, to one supplier, one category, or one range (a product
 attribute you nominate, e.g. Hyphen or Aero), and the most specific row that fits
