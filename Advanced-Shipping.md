@@ -12,13 +12,22 @@ It needs the **Shop** and **Product Attributes** modules installed.
 - On a product page: **"Delivery by Tue 29 Jul"**, with a gentle countdown -
   "Order within 6 hours and 12 minutes to get it by then." When the cut-off
   passes, the date quietly rolls forward on its own.
-- In the basket: each line shows its own delivery date and a picker for the
-  delivery service. Choosing, say, full installation updates the price the
-  instant it is picked - no waiting on a spinner - and the promised date
-  follows a beat later once the server has confirmed the sums. A service's
-  **description** (what it includes - delivered to the room of your choice,
-  built, packaging taken away) appears in smaller text beneath its option, so
-  the shopper knows what they are paying for without leaving the basket.
+- In the basket: each line states what it has already chosen - a ticked bar
+  reading **"Arrives by Thu 6 Aug"**, the service name beside it and the price
+  on the right (**Free**, or what it adds). Every other service for that line
+  sits underneath as a one-click chip - "Switch to: Installed by Thu 13 Aug
+  +£25.95" - so the alternatives are visible without the shopper opening
+  anything. Picking one updates the price the instant it is clicked - no waiting
+  on a spinner - and the promised date follows a beat later once the server has
+  confirmed the sums. A service's **description** (what it includes - delivered
+  to the room of your choice, built, packaging taken away) appears in smaller
+  text beneath the chosen bar, so the shopper knows what they are paying for
+  without leaving the basket. A line with only one service says so quietly
+  ("Only option") rather than pretending there is a choice.
+- On the basket's sticky checkout bar: **"everything by Fri 4 Sep"** beside the
+  item count - the last of the basket's own delivery dates, which is when the
+  whole order has actually landed. It follows the shopper down a long basket,
+  and it disappears when nothing in the basket has a delivery date to promise.
 - Also in the basket, the **Delivery: basket cut-off countdown** block gives the
   whole lot one deadline - "Order within 5 hours and 12 minutes to keep these
   delivery dates." - and nothing else. The dates themselves already sit beside
@@ -132,9 +141,9 @@ you get three more tabs:
   preview so you can spot a wrong cut-off before a shopper does), which
   attribute means "range", which attribute holds a **person count** for
   per-person pricing, your holiday region, the default service shown before the
-  shopper changes it, and how the basket shows the picker: a compact
-  **dropdown** (the default) or **radio buttons** that lay every option out at
-  once.
+  shopper changes it, and how the basket shows the picker: the **chosen service
+  with the rest as chips** (the default), a compact **dropdown**, or **radio
+  buttons** that list every option at once.
 
 There is nothing to configure in your hosting - no keys, no environment
 variables. Set your dispatch timing, add your services, import the holidays, and
