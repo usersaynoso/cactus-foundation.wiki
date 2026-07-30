@@ -58,6 +58,8 @@ Install the Shop Variations or Product Attributes modules and they add their own
 
 Leave it as a draft to keep working on it privately, or set it **Active** to put it in front of customers straight away.
 
+Both the products list and a product's own edit page carry a **Preview** button - the list's sits beside each row's actions, the edit page's just under Save - opening the live shop page in a new tab. It only works once a product is Active; a draft or archived one greys it out, since there's nothing to see yet.
+
 ---
 
 ## Categories, tags and collections
