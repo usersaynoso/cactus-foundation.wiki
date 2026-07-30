@@ -146,6 +146,8 @@ The preview's numbers only count real differences: a Pull straight after a Push 
 
 The "updated" figure counts the extra columns other features add to the Variations tab, not just the built-in ones. A Pull whose only work was attaching a pile of 3D files used to sign off with "0 updated", which is a fine way to make you do the whole thing again for nothing.
 
+A Pull that finished but had rows rejected along the way no longer masquerades as a clean run. The log shows how many rows failed, in a colour you will not miss, and clicking that count unfolds the list - each failed row's number in your sheet and the reason it was turned away (a variation blocked by a SKU already in use, say). Previously such a run signed off as a plain success and the errors sat unread in the record, which rather defeated the point of keeping them.
+
 A few things the preview will tell you:
 
 - **Products always sync before variations**, in both directions. A variant's parent product must already exist, or its rows are skipped.
