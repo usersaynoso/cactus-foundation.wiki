@@ -216,6 +216,8 @@ A long flat list of facts is hard to skim, so you can group them under headings 
 
 Sections are per product, so the headings you build on a chair don't clutter up a desk that never needed them. Drag, name and order it once, hit Save, and that's exactly how it reads on the page. Nothing here changes your filters or your variants - it's only about what a shopper sees written on the product itself.
 
+On the page itself, each section is its own boxed group and they sit three across on a desktop screen, dropping to two on a tablet and one on a phone - the same widths your other responsive layouts collapse at, set under Styles > Spacing & Breakpoints.
+
 ## Putting the filter on your shop
 
 Drop the **Shop: Filtered Product Grid** block onto your Shop Home, Category or Collection layout. It's the shop's usual product grid with filters attached, so your product cards look exactly as they do everywhere else - it uses the same Product Card design.
