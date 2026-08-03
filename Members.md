@@ -49,6 +49,8 @@ Without a text-message module installed, the setting quietly does nothing - ther
 
 You can also require email verification before an account becomes active (on by default), and restrict registration to specific email domains or block specific ones.
 
+A registration link can arrive with the email address already filled in - add `?email=someone@example.com` to the sign-up link and the box starts with it typed. It's a convenience, nothing more: the address is still theirs to change, and it still has to be verified. The [Shop](Shop)'s post-purchase "create an account" prompt uses this, so the customer signs up under the address they ordered with and the order they just placed joins the new account.
+
 ---
 
 ## The member account area
