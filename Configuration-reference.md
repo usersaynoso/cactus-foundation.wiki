@@ -84,11 +84,11 @@ Every email your site sends, in one list: the member ones (welcome, verification
 
 Pick an email on the left and you get:
 
-- **Subject** and **Message**. The message is just the words - the header, footer and colours come from the wrapper design, so you are not editing the same logo eleven times.
+- **Subject** and **Message**. The message is just the words - the header, footer and colours come from the wrapper design, so you are not editing the same logo eleven times. Every message starts life with its own subject repeated as a heading, so the email opens with a title rather than diving straight into a sentence. It is ordinary wording in the box like everything else: reword it, move it down the page, or delete the line if you would rather it were not there.
 - **The wording you can drop in**, listed as chips. `{{siteName}}`, `{{orderNumber}}`, and so on. Anything marked with a `*` has to stay in: a sign-in email with the code taken out is no use to whoever receives it, so saving one is refused rather than allowed and regretted.
 - **Wrapper design** - the design wrapped around this particular email. Leave it on **Site default** unless one email wants a look of its own.
 - **Send this email** - a tick you can clear to stop one going out entirely. Emails people need in order to get into their account do not have this tick; they always send.
-- **Preview** shows the finished email, wrapper and all, with stand-in values in place of real ones.
+- **Preview** shows the finished email, wrapper and all. Anything that only exists at the moment of sending - an order number, a sign-in code, a link - appears as an obvious stand-in so nobody mistakes a preview for the real thing. Things the site already knows about itself, `{{siteName}}` chief among them, show their real values, because seeing your own site's name replaced by a placeholder is a fine way to conclude the tag is broken and type the name in by hand.
 - **Send test to myself** posts it to your own address and nobody else's, subject marked `[Test]`.
 - **Put the original wording back** appears once you have edited something. It restores the wording only - your wrapper choice and on/off tick stay as you set them.
 
