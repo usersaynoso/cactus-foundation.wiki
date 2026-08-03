@@ -227,6 +227,8 @@ Only shown once you (or someone) holds at least one of the permissions below - s
 | Members system enabled | Master switch. Off hides every member-facing page and admin section. | Off |
 | Registration mode | `Open`, `Invite only`, or `Approval required` | `Open` |
 | Require email verification | New accounts must click a verification link before they're active | On |
+| Ask new members to choose a username | Off hides the box and makes one up from their email address, with a few random digits after it | On |
+| Ask new members for a display name | Off hides the optional display-name box | On |
 | Allowed email domains | If set, only these domains can register | — |
 | Blocked email domains | Domains that are never allowed to register | — |
 | Post-registration redirect | Page to send members to right after registering | — |
