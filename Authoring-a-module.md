@@ -424,16 +424,30 @@ Sometimes a settings panel belongs *inside another module's* settings, not as it
 ]
 ```
 
-The core settings page (`app/cactus-admin/config/page.tsx`) renders every hosted panel server-side and groups them by `host` into a `hostedSettingsSlots: Record<slotName, ReactNode>` map, permission-filtered exactly like top-level tabs. That map is threaded through `ConfigPageClient` to **every** module settings tab as an optional `hostedSettingsSlots` prop. The panel component itself is unchanged - it still receives no props of its own and manages its own fetching.
+The core settings page (`app/cactus-admin/config/page.tsx`) renders every hosted panel server-side, permission-filtered exactly like top-level tabs, and groups them by `host` into **two** shapes (both in `lib/modules/hosted-settings.ts`), threaded through `ConfigPageClient` to **every** module settings tab as optional props:
 
-**To expose a slot from your own settings tab** (i.e. become a *host*), accept the prop and drop the node in wherever it belongs:
+- `hostedSettingsSlots: Record<slotName, ReactNode>` - the slot's panels merged into one node. For a host that just drops them into a section of its own UI and needs nothing else about them.
+- `hostedSettingsPanels: Record<slotName, { id, label, node }[]>` - the same panels kept separate, each still carrying the `id` and `label` from its manifest entry. For a host that has to say something *about* each panel first, which in practice means giving each one a tab, since a tab strip needs the labels up front and cannot recover them from a merged node.
+
+Both are always passed, so a host can change its mind without a core change. The panel component itself is unchanged either way - it still receives no props of its own and manages its own fetching, saving and permission checks.
+
+**To expose a slot from your own settings tab** (i.e. become a *host*), accept whichever prop suits and drop the nodes in where they belong:
 
 ```tsx
-export function ShopSettingsTab({ hostedSettingsSlots }: { hostedSettingsSlots?: Record<string, ReactNode> } = {}) {
-  // ...inside the Payments sub-tab, after the built-in provider cards:
-  {hostedSettingsSlots?.['shop.payments'] && <>{hostedSettingsSlots['shop.payments']}</>}
+// Merged: everything contributed to the slot, under a heading the host wrote.
+export function SomeSettingsTab({ hostedSettingsSlots }: ModuleSettingsTabProps = {}) {
+  return <>{hostedSettingsSlots?.['some.slot']}</>
+}
+
+// Labelled: one tab per contributed panel. Shop's Payments tab does this - each
+// payment method a module adds gets a button of its own beside the built-in ones.
+export function ShopSettingsTab({ hostedSettingsPanels }: ModuleSettingsTabProps = {}) {
+  const panels = hostedSettingsPanels?.['shop.payments'] ?? []
+  // ...one tab per panel, labelled panel.label, rendering panel.node when active
 }
 ```
+
+A hosted panel saves through its own module's API, so a host showing one should stand its own Save button down while it is on screen - otherwise the button is there to be pressed and does nothing to what is under it.
 
 The slot name (`shop.payments`) is a free string owned by the hosting module - core never knows or checks it, so a contributing module and a hosting module simply have to agree on the name (document your slot names in the host module's README). A hosted panel that targets a slot no host renders is silently invisible, so keep the contributing module's `requiresModules` / `requiresCoreVersion` in step with the version that introduced the slot.
 
