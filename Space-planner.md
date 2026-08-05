@@ -107,6 +107,10 @@ They are rules of thumb to help arrange furniture. They are **not** a workplace 
 
 Off until you switch them on, and the admin says so rather than leaving you guessing. Switching them on is a button on **Space Planner -> Pictures**.
 
+Once they are on and the picture service is set up, customers get a **Make a photo** button in the planner's toolbar, next to Export PDF. It only appears when both of those are true - a button that answers "not set up yet" is worse than no button at all. On a phone it lives behind **More**, with the other occasional things.
+
+Pressing it opens the pictures for that layout: the last one taken, any before it, and a button to ask for a new one. Asking saves the layout first, because the picture is built from the saved plan and a desk moved a moment ago would otherwise be photographed where it used to be. Then it can be closed - the picture carries on without anybody watching it, and is waiting the next time they open it.
+
 If your site already has a Fly.io key - and it probably does, because the video converter asks for one first - that button is the whole job. If it does not, there is one box to paste a key into: an **organisation** key from the Tokens page of your Fly.io dashboard, because a key tied to a single app cannot build anything new. Press the button, and the site builds its own picture service.
 
 **Nothing runs, and nothing costs, between pictures.** There is no machine sitting there. When a customer asks for a picture, a machine is built for that one picture, and it is destroyed the moment the picture arrives. Ten customers asking at once get ten machines and ten pictures at the same time - which costs the same as ten one after another and takes a tenth as long. There is a ceiling on how many at once, so a busy afternoon cannot run away with your money; past it, a customer is asked to try again in a minute.
