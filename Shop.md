@@ -203,6 +203,22 @@ When a product is out of stock, visitors can leave their email address to be not
 
 ---
 
+## Best selling
+
+Every product carries a popularity figure, and both your Products list (**Sort → Best selling**) and the shopper-facing **Sort by** dropdown can order on it.
+
+It's built from two things. The first is what you have genuinely sold: paid orders only, refunded items taken back off, and nothing older than a year, so a hit from three catalogues ago can't squat at the top forever. The second is a starting rank you can be given - a supplier's own best-seller order, say, or your own hand-picked favourites - which matters enormously on a shop that hasn't been trading long. A best-seller list that says nothing until you've had a year of orders isn't much of a best-seller list.
+
+One real sale beats any starting rank. So a borrowed ranking quietly steps aside as your own trade builds up, without anyone having to remember to turn it off.
+
+Where a product comes in several variations, the sales count for the listing rather than each colour. A chair sold thirty times across fifteen fabrics is one popular chair, not fifteen also-rans.
+
+Products nothing has ranked either way sort last, not bottom. "We don't know" and "it sells badly" are different claims and the list treats them that way.
+
+The figure refreshes itself once a day, in the same overnight run that sends your low-stock email. It is not recalculated the instant a sale lands, which we're comfortable with: nobody has ever needed their best-seller list to be right to the second.
+
+---
+
 ## Bringing in a spreadsheet
 
 **Shop → Products → Import** takes a CSV file of your catalogue - name, web address, price, stock, size and weight, categories, tags, images, SEO fields, pre-order settings, download rules and more. Existing products are matched and updated by their SKU, or by their web address where a product has no SKU. Anything new comes in as a draft unless the file says otherwise, so you can check it over before making it live. Grab the **Import template** button first if you're not sure of the column layout. A running log of your last few imports sits on the same page, so you can see what came in and what (if anything) got skipped and why.
