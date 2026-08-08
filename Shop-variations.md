@@ -233,6 +233,18 @@ One thing to do first, and only once for the whole shop: the summary needs somew
 
 Options you leave unticked carry on exactly as before and never appear on a card, so a product with a Size, a Colour and three fitting choices doesn't turn its tile into a specification sheet. An option nobody has given any values to yet is skipped as well, rather than printing an empty heading and looking broken.
 
+### Showing the photo for the one they're pointing at
+
+A row of swatches tells a shopper the desk comes in walnut. It doesn't show them the walnut desk, which is the bit that actually sells it.
+
+So the **Card: Variation options** piece carries a setting of its own: **Preview the photo when a shopper points at a value**. Turn it on (Appearance → Layouts → Shop → Product Card, click the piece, answer **Yes**) and the values stop being a list and start being something to point at. Hover 120cm and the card shows the 120cm desk. Move on to walnut and it shows the 120cm walnut one. Then a black frame, and there it is in 120cm, walnut, black frame. The choices build up as they go, so the picture is always the whole of what they've pointed at rather than just the last thing.
+
+On a phone, where nothing hovers, a tap does the same job - and it stays put, so they can look properly rather than losing it the moment their thumb moves. Tap the same swatch again to let it go. Whichever value the picture is currently showing is marked, so nobody has to guess which walnut they're looking at.
+
+If you have the 3D module, the little 3D icon comes along for the ride. Point at 120cm walnut, tap the icon, and the model that opens is the 120cm walnut one - the picture and the 3D view never disagree about which desk is being discussed.
+
+A few honest limits. It can only show a photo that exists: a combination nobody has photographed shows the nearest one it does have rather than an empty box, giving up the last choice first, so pointing at a finish that doesn't come in the chosen width leaves the width showing. A product whose variations have no photos of their own carries on as a plain summary. And leaving the setting at **No** - which is where it starts, including on every card design you've already published - keeps the tile exactly as it is today, with no extra weight in the page.
+
 ## Browsing every variation
 
 Your **Products** list (Shop → Products) has a **Variations** tab beside the usual list of products. It shows every variation across the whole shop in one place - a thumbnail, which product it belongs to, its options (like "Walnut / Large"), price, stock and SKU, and, if you have the 3D module, its 3D file.
