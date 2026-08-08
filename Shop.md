@@ -411,6 +411,20 @@ Both come with a sensible design switched on from the moment Shop starts, so not
 
 You can also drop a whole **Category** layout onto any other page - your homepage, for instance - using the **Embed Layout** block, then pick the category and the number of products to show. See [Managing pages](Managing-pages) for how that block works.
 
+### Every block with a proper set of settings
+
+From shop 0.1.198 the blocks that used to take life as they found it carry settings of their own. Every one of them starts set to exactly what the block did before, so nothing on a published page changes until you open a block and change something.
+
+- The **product grid** can order its shelf: newest first (as always), best sellers first, price in either direction, or by name. It can carry a **heading** and a smaller line beside it, and you can reword the message shown when a shelf turns out to be empty.
+- A **featured collection** can take a heading of its own instead of the collection's name, the same ordering choices as the grid, and a **View all** link through to the full collection page for shoppers who want more than the sample.
+- The **category browser**'s cards can drop their little descriptions where you'd rather have a tighter grid of pictures and names.
+- The **category header**'s small line above the name - it has said *The range* since the day it appeared - is now yours to reword or remove, and the breadcrumb trail and the description each have an on/off switch. The **collection header** gets the same two switches.
+- The **promo banner** chooses which side its picture sits and how big it is, a filled or outline button, centred text if the mood takes you, and a line of small print under the button for the terms nobody reads but everybody needs.
+- Every **checkout step heading** is editable - Contact details, Delivery address, Delivery method, Payment method, Order review - along with the order summary's heading and its **Edit basket** link, the wording on the **Place order** button (the total stays on it no matter what you call it), and the padlock reassurance line beneath it, which steps aside entirely if you blank it.
+- The **back-in-stock form**'s invitation line, the hint inside the email box, the button and the thank-you message are all yours to reword.
+- On the **product card**, the name and the short description can each be capped at one, two or three lines, so one long-winded product can't make its card twice the height of its neighbours; anything longer trims off with an ellipsis. The **badge** piece can switch each kind of badge - New, stock, trade - on or off individually, for shops that find "Low stock" a bit much on a browsing page.
+- The **related products** strip can lie down as a sideways-scrolling carousel instead of a grid, and the **you might also like** strip takes a cap on how many suggestions it offers.
+
 ### The cart, your way
 
 The basket page is now designable too, from its own **Cart** sub-tab - it no longer has to make do with one fixed look. Out of the box it shows a ready-made design built around a new **Cart** block: the full working cart - items, quantities, a remove button, a coupon box, the running total and the checkout button - with a suggestions row underneath. Two other starters come with it: a **two-column** layout with the items on the left and suggestions in a sidebar, and a **card list** that puts each item in its own tidy card.
