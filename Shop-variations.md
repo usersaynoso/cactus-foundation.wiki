@@ -227,7 +227,13 @@ Two settings appear alongside the tick once it's on.
 
 **Label.** What the option is called on a card, which needn't be what it's called on the product page. "Seat upholstery colour" is a perfectly good heading on a full product page and hopeless on a tile two inches wide, so put "Colour" here and the product page keeps its longer name. Leave the box empty and the card simply uses the option's own name.
 
-**Swatches shown** (or **Options shown**, for dropdowns and pills). How many values fit before Cactus stops and adds a **+4** to say how many more there are. Eleven colours on a card is a wall of dots; five and a "+6" tells the same story and leaves room for the price. Leave it empty and every value is shown, however many that turns out to be.
+**Swatches shown** (or **Options shown**, for dropdowns and pills). How many values appear before Cactus stops and adds a **+4** to say how many more there are. Eleven colours on a card is a wall of dots; a few and a "+6" tells the same story and leaves room for the price. Three ways to say it:
+
+- **All of them** - every value, however many that turns out to be. Where it starts.
+- **As many as fit on one line** (up to six lines, if you like your cards taller). Cactus fills exactly that many lines of the card and no more, keeping room for the **+4** marker at the end. The counting happens on the shopper's screen, so a wide card shows more swatches and a narrow one fewer, and the row never spills past the lines you chose - whatever size the card happens to be drawn at.
+- **A number I type** - a fixed count, the same everywhere.
+
+However many show, the first swatches always sit on the same line as the heading, with any spill carrying on underneath - the heading never sits alone on a line of its own.
 
 One thing to do first, and only once for the whole shop: the summary needs somewhere to sit on the card, and where it sits is your decision rather than ours. Go to **Appearance → Layouts → Shop → Product Card** and drag the **Card: Variation options** piece into your card design - under the name reads well, or above the price. Publish it and every card in the shop follows suit. Until you do, ticking the box quietly changes nothing, which is why the Variations tab reminds you the moment you first tick one.
 
