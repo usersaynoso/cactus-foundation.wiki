@@ -509,6 +509,8 @@ The wording and the look are yours: the heading, the subtotal label, both button
 
 The trolley itself has a **Hover colour** as well. Leave it blank and it warms to your site's main colour under the mouse, the same as the theme toggle, the Icon Link and the members sign-in button, so the whole row of header icons answers the cursor in one voice.
 
+Leave the **Text label** blank and the trolley also gains a small "Basket" tooltip on hover, the same quiet label the other icon-only header buttons already show.
+
 One honest caveat: the panel stays shut inside the layout editor. It covers the whole page it belongs to, and letting it do that over the design canvas would hide the very thing you were editing. Publish and try it on the real site.
 
 Editing layouts is covered by the core **Appearance → Layouts** permission, same as your header and footer - not by any of the Shop permissions above. A role with `shop.manage` but not that permission can run every other part of the shop but won't see the Layouts screen.
