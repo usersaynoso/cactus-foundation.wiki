@@ -31,7 +31,7 @@ Installs managed centrally can instead be pre-provisioned with `LIVECHAT_*` envi
 
 ## Privacy behaviour (deliberate)
 
-- **Nothing loads until the visitor clicks the bubble.** No script, no cookies, no contact record.
+- **Nothing loads until the visitor clicks the bubble.** No script, no cookies, no contact record. Once clicked, the conversation opens directly - no "Start conversation" interstitial - it follows the visitor across pages while open, and the chat window follows the site's light/dark mode.
 - The **page journey** (this visit only, with rough dwell times) buffers in `sessionStorage` and leaves the browser only when a chat is opened - and only at all when the site either runs no consent banner or the visitor granted the **`live-chat` cookie category** (the module suggests it to the banner's category table; adding it re-prompts existing visitors once).
 - Logged-in members are identified with a **server-computed HMAC**, so nobody can impersonate someone else's email by fiddling with the page.
 - **Retention**: a nightly job deletes resolved conversations older than the configured months (default 12) on the Chatwoot server and in the mirror. Keep the number in step with the site's privacy policy.
@@ -40,7 +40,7 @@ Installs managed centrally can instead be pre-provisioned with `LIVECHAT_*` envi
 ## Answering
 
 - **Admin → Live Chat**: two-pane inbox. Open/Resolved tabs, unread badges, customer-typing indicator (receive-only - customers never see staff typing), attachments, `/` inserts canned replies, resolve/reopen. Canned replies live on the chat server, so the mobile app shares them.
-- **On the public site**: staff with the `livechat.view` permission see a floating agent console instead of the customer widget - answer without leaving the page.
+- **On the public site**: staff with the `livechat.view` permission see a floating agent console instead of the customer widget - answer without leaving the page. It's styled to match the customer widget (brand header with the Online/Offline switch, avatars, chat bubbles), follows the site's dark mode, and while closed it still announces new messages instantly - the button pulses red with an unread count.
 - **Mobile**: the official Chatwoot app against your chat server. Push notifications come from there.
 
 ## Email from the chat server
