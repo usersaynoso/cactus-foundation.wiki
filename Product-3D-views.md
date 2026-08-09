@@ -61,6 +61,8 @@ Upload a GLB and Cactus compresses it on the way in. Design tools are built for 
 
 There is nothing to switch on. The file picks up a green **✓ Optimised** badge in your media library once it is done, and models you uploaded before this existed can be slimmed down from there whenever you like - see [Managing media](Managing-media#slimming-down-3d-models). Only GLB files get this treatment; OBJ, FBX and 3DS are stored exactly as you sent them, which is one more reason to use GLB.
 
+**It also straightens out one thing suppliers' models get away with and ours cannot.** Catalogue tools shade a whole range from one shared swatch a few pixels across, each part told to read a single pixel of it. Re-cut a part so a shopper's finish tiles across it at a real size and that reading starts to wander, which draws broad bands of the wrong sheen down a desk top - right picture, right grain, stripes of polish. Cactus spots it on the way in, works out the shade the part was standing on and pins it there, so the surface goes back to one honest finish. Models using the trick as intended are left exactly as they are.
+
 If you would rather do the compressing yourself with your own tools, that works too - Cactus reads the usual compressed formats, including the newer compressed textures that keep a model light on a phone's memory as well as on its download.
 
 ### Models that move
