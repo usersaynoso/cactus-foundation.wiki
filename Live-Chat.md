@@ -34,6 +34,10 @@ Installs managed centrally can instead be pre-provisioned with `LIVECHAT_*` envi
 - **On the public site**: staff with the `livechat.view` permission see a floating agent console instead of the customer widget - answer without leaving the page.
 - **Mobile**: the official Chatwoot app against your chat server. Push notifications come from there.
 
+## Email from the chat server
+
+The chat server sends its own emails (missed-message alerts to agents, transcripts, password resets), and being a separate machine it cannot read the site's email settings directly. Fill in the **SMTP section under Settings → Email** (for Brevo that is the SMTP key from *SMTP & API → SMTP*, not the ordinary API key), deploy so the values reach the site, then press **Sync email to chat server** on Settings → Live Chat - the module copies them across and restarts the chat server with email switched on. Until then chat works fully; it just sends no email, and the mobile app's push covers the alerting.
+
 ## Backups and updates
 
 - The chat database is **outside** Cactus backups, so the module gives it its own: a nightly dump (the cron call wakes a suspended machine), shipped to S3-compatible storage with unguessable filenames, newest 30 kept - all surfaced on **Settings → Backup** next to the site backup, with a *Back up now* button and downloads via short-lived signed URLs.
