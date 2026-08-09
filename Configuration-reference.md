@@ -229,6 +229,7 @@ This table lists every environment variable Cactus recognises. Variables marked 
 | `EDGE_CONFIG`, `VERCEL_EDGE_CONFIG_ID` | No | Vercel Edge Config credentials. Used for faster admin-path and site-status lookups. |
 | `VERCEL_WEBHOOK_SECRET` | No | Enables automatic deployment status updates. Requires a Vercel Pro or Enterprise plan. |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | No | Cloudflare Turnstile credentials. Adds bot protection to public-facing forms. |
+| `CSP_EXTRA_ORIGINS` | No | Extra web addresses (https origins, separated by spaces or commas) the site's security policy should trust - needed when a module talks to a service on its own subdomain, such as the Live Chat module's chat server (see [Live Chat](Live-Chat)). Set automatically where the Live Chat wizard can; otherwise add e.g. `https://chat.your-site.co.uk` and redeploy. |
 | `SENTRY_DSN` | No | Sentry error-reporting address. |
 | `MEMBER_AREA_PATH` | No | The web address prefix for the member account area (login, registration, profile). Defaults to `account`. Set at deploy time only - changing it requires a redeploy. Lowercase letters, numbers and hyphens; unusable values quietly fall back to the default. |
 | `CACTUS_CORE_REPO` | No | Override the upstream repository the Updates panel checks. Set this if you maintain a fork of Cactus Foundation. |
