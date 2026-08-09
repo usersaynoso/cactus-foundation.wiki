@@ -35,7 +35,9 @@ After uploading combined files, run **Detect + Save** in the fabric panel as usu
 
 ## Space planner (optional)
 
-A desk bought with its screens arrives in the planner as **one combined model** - not a desk plus loose panels. Add-ons at odd quantities stage as their own placeable items when the link allows it (screens, pedestals - the shopper puts the single screen wherever they like); fit-inside parts like shelves never stage alone. Saved plans and renders keep the combined view. Putting a plan back into the basket re-adds products individually - add-on grouping is re-done on the product page.
+A desk bought with its screens arrives in the planner as **one combined model** - not a desk plus loose panels. Add-ons at odd quantities stage as their own placeable items when the link allows it (screens, pedestals - the shopper puts the single screen wherever they like); fit-inside parts like shelves never stage alone. Saved plans and renders keep the combined view.
+
+Putting a plan back into the basket restores the **whole set**: each planner item remembers the basket line it stood for - grouping, personalisation and the invisible companions riding inside its combined model - and replays it, quantities scaled to how many were placed. Two identically-configured desks become one line of two with their screens doubled alongside. Items placed from the planner's own catalogue stay plain products, as they always were.
 
 ## For developers
 
