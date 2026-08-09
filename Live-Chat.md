@@ -11,6 +11,15 @@ Repo: `cactus-foundation-modules/live-chat-powered-by-chatwoot`
 - **Chatwoot's database is a separate, ordinary Postgres database** - never the site's own. The module mirrors conversations/messages into its `lc_` tables (fed by Chatwoot webhooks) so the admin inbox lists and polls locally.
 - Realtime in the admin is the **browser's own WebSocket** to the chat server's ActionCable, using a limited pubsub token (the full agent token never reaches the browser). A 15-second poll of the mirror is the fallback.
 
+## The two places (read this first)
+
+Everything **day-to-day happens in the Cactus admin**: answering chats, canned replies, settings, backups, the notification bell. Underneath sits a small separate **chat engine** (the Chatwoot server, e.g. `chat.your-site.co.uk`) that the widget, the admin inbox, and the phone app all talk to. You rarely open the engine's own website - its two real jobs are:
+
+- being what the **Chatwoot mobile app** signs into (server address + the chat login), which is where push notifications come from;
+- handing a staff member their personal **Access Token** if they want replies under their own name.
+
+The **chat login** is created by the setup wizard for whoever runs it, and stays visible under Settings → Live Chat → *Chat server login* (password revealed only to admins with the manage permission). Two identities exist on the engine: the everyday **owner login** (use this one), and a **super-admin** maintenance login that is deliberately not a member of any chat account - signing into the normal dashboard with it shows "No account found", which is correct; its console lives at `/super_admin` and is for emergencies only.
+
 ## Setting it up (self-serve installs)
 
 1. Install the module, open **Settings → Live Chat**.
