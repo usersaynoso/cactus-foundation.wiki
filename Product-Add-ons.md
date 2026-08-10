@@ -2,6 +2,8 @@
 
 The **Product Add-ons for Shop** module (`product-addons-for-shop`) lets a product offer other products alongside itself - screens with a bench desk, a cable tray, extra shelves with a cupboard. The shopper ticks what they want in a small panel under the Add to basket button, makes any remaining choices, and adds each add-on with its **own Add to cart button**. Add-ons never ride along on the main product's button; whichever order the two are bought in, the basket still gathers them into a tidy group.
 
+> **Where it lives now.** Add-ons used to have a sidebar link of their own. They are now an **Add-ons** tab on **Shop → Catalogue**. Old links still work.
+
 It needs the Shop and Shop Variations modules. Product 3D Views and the Space Planner are optional - with them, the product picture can become the product *with* its add-ons.
 
 ## What the shopper sees
