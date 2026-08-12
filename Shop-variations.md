@@ -55,6 +55,12 @@ One deliberate exception, for products whose pictures live entirely on their com
 
 Left unticked, which is how every row starts, nothing changes at all.
 
+#### Letting the promoted ones lead
+
+Behind the product's own pictures is the right way round most of the time: the photograph you made the cover is the one the page should open on, and the promoted finishes are extras to be clicked. Sometimes it is exactly backwards - the product's own shots are a line drawing, a dimensions diagram or a bare white cut-out, and the handsome photography lives on the combinations.
+
+So the product's **Images** tab has a tick box under the grid: **Show these images after the variation images**. Tick it and the promoted combinations lead the thumbnail strip, the product's own pictures follow, and the page opens on the first promoted photo instead of the cover. Untick it and everything goes back as it was. It only appears on products that actually have variations, and it changes nothing anywhere else - the cover photo still runs the category tiles, the cart and the search results.
+
 ### Building an option from a list you already have
 
 Typing "Black, Walnut, Oak, Ash, Beech" out again on the fortieth product is nobody's idea of a good afternoon. So the Variations tab doesn't ask you to: options are built from your [Product Attributes](Product-attributes), using the **Add from attributes** button.

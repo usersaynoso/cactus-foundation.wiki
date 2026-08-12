@@ -646,6 +646,13 @@ Rules worth keeping if you build one of these:
 - **Contributions save independently, so report per-tab.** They are separate endpoints; one failing cannot roll the others back. Say which tab failed rather than a blanket "could not save", and leave the failed tab dirty so nothing is silently lost.
 - **Bump `requiresModules` when you use one of these APIs.** A contributor importing `@/modules/shop/components/admin/product-editor/context` depends on a specific shop version, exactly as `requiresCoreVersion` works for core APIs. `shop-variations` and `product-attributes-for-shop` both pin `shop >= 0.1.38` for this reason.
 
+A sibling point, `shop.product-editor-media-sections` (shop v0.1.216), does the same for a contribution that does **not** deserve a tab: it renders at the foot of the editor's own **Images** tab, under the picture grid. `shop-variations` uses it for one tick box - whether the product's own photographs sit behind the variations it has promoted with "Image up front" - which belongs beside the pictures it reorders and would be absurd as a tab of its own. Everything above still applies (server component, rendered by the page, `useProductEditorSave` for the save), with two differences worth copying if you add a point like it:
+
+- **No label, no order in the strip.** A contribution here is not a destination, so it carries no name of its own; it borrows the host section's heading style and the manifest's `order` only decides which contribution comes first when there is more than one.
+- **The tab scope does the work.** Because the panel is rendered *inside* the Images tab, `useProductEditorSave` registers against that tab with no extra plumbing - the unsaved dot lands on **Images**, which is where the admin just clicked, and the failure message names it too.
+
+The general shape: when a contribution is *about* something the host already shows, put it next to that thing rather than in a tab where the user must go looking for the connection.
+
 ### Replacing a part rather than adding to one
 
 Most points are additive: the host renders its own page and contributions land alongside. Sometimes a contributor instead needs to *take over* a part the host already renders, because the host's version would be wrong. Shop's `shop.product-detail-parts` point is the worked example - a product with options has no single price or stock level of its own, so shop's static price and add-to-cart would contradict what the shopper actually chose. Rendering both is not an option; the shopper would see two prices.
