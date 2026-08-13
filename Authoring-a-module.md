@@ -278,7 +278,20 @@ Modules hosted in the `cactus-foundation-modules` GitHub organisation appear aut
 3. Tag a release: `git tag v1.0.0 && git push --tags`.
 4. Create a GitHub Release for the tag. The release body becomes the "Update notes" shown in the admin.
 
-Modules hosted elsewhere can still be installed manually if the admin knows the repo URL - the directory only shows `cactus-foundation-modules` repos as a curated shortlist.
+Modules hosted elsewhere can still be installed if the admin knows the repo URL - the directory only shows `cactus-foundation-modules` repos as a curated shortlist. See the next section.
+
+## Writing a module for your own site
+
+A module does not have to live in the module organisation, and does not have to be public. A site-specific module - something only one business would ever want - belongs in that owner's own GitHub account, where it never appears in anyone else's directory. The mechanics:
+
+1. **Host it in your own account.** Any `https://github.com/you/your-module` repo works, public or private. The manifest, migrations, release tagging and versioning rules are all exactly as described on this page - nothing about authoring changes.
+2. **Publish a GitHub release.** The install reads the manifest *at the release tag*, so an untagged repo cannot be installed. Pre-releases install through the Beta channel.
+3. **For a private repo, grant the site's GitHub App access to it.** The same App the site already uses to commit its module registry can fetch private module code at deploy time - on GitHub: **Settings → Applications →** the app **→ Configure**, add the module repository. No new secret is involved. If you would rather not use the App (or the site is configured with a personal access token instead), set the `MODULE_CLONE_TOKEN` environment variable to a fine-grained PAT with read-only **Contents** access on the module repo; `GITHUB_API_TOKEN` is also tried as a last resort.
+4. **Install it from Admin → Modules → "Add a custom module".** Paste the repo URL, pick a channel, press Install. The same checks run as for a directory install - manifest validation, `requiresCoreVersion`, `requiresModules`, table-prefix uniqueness - and a private repo the site could not fetch at deploy time is refused up front rather than breaking the next deploy.
+
+Once installed, a custom module behaves exactly like a directory one: it shows in the Installed list (top of the Modules page), gets update badges when you publish a new release, updates with one click, and uninstalls the same way.
+
+Worth saying plainly to anyone pasting a URL: a module runs inside the site's own runtime with full database access. Install code you trust.
 
 ## Module Puck blocks
 
