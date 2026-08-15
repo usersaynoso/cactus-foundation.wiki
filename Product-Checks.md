@@ -50,8 +50,10 @@ A compact tick list on the product card itself, so a member of staff walking a
 category page can see which listings still need work without opening any of
 them. It shows a `Checks 7/10` heading, then every aspect with a green tick or
 a red cross - a cross meaning never checked, or checked longer ago than six
-months - and finally whether the product carries a note (hover it to read the
-note itself). Hovering an aspect gives its age.
+months - and finally, centred underneath, whether the product carries a note.
+The note line reads the other way round: a note is something outstanding, so
+**having one is the cross** and an empty box is the tick. Hover it to read the
+note, and hover an aspect for its age.
 
 Same privacy as the product-page strip: it renders empty for everyone and only
 fills itself in once the site has confirmed who is looking, so a cached
