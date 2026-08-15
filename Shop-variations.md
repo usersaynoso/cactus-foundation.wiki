@@ -59,7 +59,11 @@ Left unticked, which is how every row starts, nothing changes at all.
 
 Behind the product's own pictures is the right way round most of the time: the photograph you made the cover is the one the page should open on, and the promoted finishes are extras to be clicked. Sometimes it is exactly backwards - the product's own shots are a line drawing, a dimensions diagram or a bare white cut-out, and the handsome photography lives on the combinations.
 
-So the product's **Images** tab has a tick box under the grid: **Show these images after the variation images**. Tick it and the promoted combinations lead the thumbnail strip, the product's own pictures follow, and the page opens on the first promoted photo instead of the cover. Untick it and everything goes back as it was. It only appears on products that actually have variations, and it changes nothing anywhere else - the cover photo still runs the category tiles, the cart and the search results.
+So the product's **Images** tab has a tick box under the grid: **Show these images after the variation images**. Tick it and the promoted combinations lead the thumbnail strip, the product's own pictures follow, and the page opens on the first promoted photo instead of the cover. Untick it and everything goes back as it was. It only appears on products that actually have variations, and it changes nothing outside the product page - the cover photo still runs the cart and the search results.
+
+Underneath it sits a second box for the tiles: **Use the variation image on category pages**. Tick that and wherever this product turns up in a grid - category pages, search results, related products, a featured collection - it leads with the first combination ticked **Image up front** instead of its own cover. The product's own pictures are still there, just further along the arrows, so a shopper flicking through the tile sees the lot either way.
+
+The two are deliberately separate. A line drawing is a poor advert on a category page and a perfectly good first thing to see on the product page itself, so you can have the handsome finish leading the tile while the product page opens the way it always did - or the other way round, or both, or neither.
 
 ### Building an option from a list you already have
 
