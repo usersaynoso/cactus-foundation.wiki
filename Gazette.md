@@ -116,7 +116,11 @@ Any page that includes one of these blocks always shows the very latest posts on
 
 ## Designing your post listing and post pages
 
-The look of your post listing pages (the main feed, tag pages, series pages, author pages, and monthly archives all share one design) and your individual post pages can be customised in **Appearance → Layouts**, under the **Gazette** tab (with **Listing** and **Post** sub-tabs) - the same drag-and-drop editor used for your header and footer, with Gazette's own blocks (post list, author bio, table of contents, comments, and more) alongside the usual layout and content blocks. Nothing changes until you pick a starter design and publish it - until then, both page types keep their current built-in look.
+The look of your post listing pages (the main feed, tag pages, series pages, author pages, and monthly archives all share one design) and your individual post pages can be customised in **Appearance → Layouts**, under the **Gazette** tab (with **Listing** and **Post** sub-tabs) - the same drag-and-drop editor used for your header and footer, with Gazette's own blocks (post list, author bio, table of contents, comments, and more) alongside the usual layout and content blocks.
+
+Install Gazette from v0.1.16 onwards and one Listing design and one Post design are created and published for you, ready to edit. Three designs of each are offered under **+ New Layout** if you would rather start somewhere else.
+
+If your Gazette went in before v0.1.16 those two tabs will be empty, and updating will not fill them - the module only ever creates its starting designs once, on the way in, and yours has already had its go. Nothing is broken: your posts carry on using the built-in look. Click **+ New Layout**, pick a Listing design and a Post design, publish each one, and set it to show on the entire site.
 
 ---
 
