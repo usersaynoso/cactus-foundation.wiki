@@ -219,15 +219,18 @@ line as before.
 
 ## Orders that are paid for later
 
-If you take **bank transfer** (or cash), a shopper can place an order and pay for
-it whenever they get round to it. Nothing leaves the warehouse until the money
+Some orders are placed today and paid for later. A **bank transfer** (or cash) is
+the obvious one: the shopper pays whenever they get round to it, which might be
+tomorrow or a fortnight on Thursday. **Instant Bank Pay** is the quieter one - the
+shopper authorises it there and then, but the money itself takes a working day or
+two to actually reach you. Either way, nothing leaves the warehouse until it
 lands, so a delivery date counted from the day they clicked is a promise you have
-no way of keeping - the transfer might arrive tomorrow, or a fortnight on
-Thursday.
+no way of keeping.
 
 Advanced Shipping handles that on its own, with nothing to switch on:
 
-- **At the checkout**, choosing a pay-later method puts a line under it saying so:
+- **At the checkout**, choosing a method you have to go and pay by hand puts a
+  line under it saying so:
   delivery dates start from the day the payment clears rather than today, and
   here is what the lead time on this basket actually is. It appears the moment
   the method is picked - which is when the shopper is deciding - rather than
@@ -236,7 +239,8 @@ Advanced Shipping handles that on its own, with nothing to switch on:
   time instead of a date - "Standard Delivery - 5 working days from when your
   payment reaches us" - on the thank-you page, in the customer's account, and in
   your admin. No date is promised, because none can be.
-- **The moment you mark the payment received**, every line is re-dated from that
+- **The moment the payment lands** - you marking a transfer received, or the bank
+  confirming an authorised payment has cleared - every line is re-dated from that
   day and reads as a proper date again. The confirmation email only goes out at
   that point anyway, so it carries the real date rather than a stale one.
 
@@ -245,8 +249,11 @@ full-installation line keeps its own timing. Pre-order lines are left as dates
 throughout: their date comes from when the stock itself arrives, which paying
 sooner does not change.
 
-Card, PayPal and the open-banking methods are untouched - the money moves at the
-checkout, so the date the basket promised is the date the order keeps.
+Card and PayPal are effectively untouched: the money moves at the checkout, so
+the date the basket promised is the date the order keeps. Strictly they follow
+the same rule as everything else - an order is dated once it is paid for and not
+before - which only shows if a card payment fails or is abandoned, where the
+lead-time wording is the honest thing to leave behind anyway.
 
 ## Setting it up
 
