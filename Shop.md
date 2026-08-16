@@ -18,7 +18,7 @@ The shop lives at `/shop` on your site (`/shop/products/your-product` for a prod
 Shop has seven permissions, set on your core roles from **Users → Roles**:
 
 - `shop.access` - see the Shop section in the admin sidebar, view (but not change) orders, products and customers.
-- `shop.manage` - full run of the shop: settings, tax and shipping setup. (Editing what the shop's emails say needs `emails.templates` instead - they live on the site-wide Emails tab now.) Overrides every other Shop permission below.
+- `shop.manage` - full run of the shop: settings, tax and shipping setup. (Editing what the shop's emails say needs `emails.templates` instead - they live on the site-wide Emails tab now. Its text messages need `sms.templates`, and live on the Twilio tab.) Overrides every other Shop permission below.
 - `shop.products` - create, edit and delete products, categories, tags and collections; run CSV imports and exports.
 - `shop.orders` - view and manage orders and refunds.
 - `shop.customers` - view customer records.
