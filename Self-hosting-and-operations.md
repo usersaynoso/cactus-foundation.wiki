@@ -261,6 +261,8 @@ Module code is pinned to the version recorded in your site's module registry - a
 
 **Applying an update** still requires GitHub to be configured (a GitHub App or `GITHUB_API_TOKEN`) with write access to your `GITHUB_REPO`. The upstream repo must publish GitHub Releases whose tags correspond to `package.json` versions (e.g. `v0.5.97`).
 
+**When an update fails because GitHub is having a bad day.** Every update is a write to your GitHub repo, so a GitHub incident shows up here as an error that reads like your site's fault when it isn't. If the failure carries one of the tell-tale GitHub signatures - `Resource not accessible by integration`, a 5xx, a rate limit, a dropped connection - the update dialog (and the Modules page) now adds a line saying the problem is probably GitHub's end, with a link to [githubstatus.com](https://www.githubstatus.com/). Nothing is half-applied when a push fails: the whole update is one commit, so it either lands or it doesn't, and trying again once GitHub settles is safe. `Resource not accessible by integration` can also mean the GitHub App genuinely lacks write access to your repo, so if the status page is all green, check the App's permissions under admin > Settings > Integrations.
+
 **Requirements:**
 - `GITHUB_REPO` is set to your repo (e.g. `myorg/my-cactus-site`).
 - GitHub App or `GITHUB_API_TOKEN` has write access to `GITHUB_REPO`.
