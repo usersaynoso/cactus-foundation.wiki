@@ -240,25 +240,29 @@ If you use **Attributes** on your products, they travel with the sheet too.
 
 A value the attribute hasn't seen before is created for you, exactly as a new size or colour would be.
 
-An attribute only shows up as a column once a product actually uses it - on either tab - so to put one on a product for the first time, tick it on that product's **Attributes** tab in the admin and it'll be in the sheet from then on. A Pull will not start using an attribute on your behalf just because a column happens to be headed with its name. That used to be the way of it on the Variations tab, and it turned out to be a touch too helpful: a column of supplier codes pasted onto a variations tab was enough to promote "Range" and "Catalog" into per-variation settings on every product it touched, each one then dutifully written back into the sheet so it came straight back the moment you deleted it. Your own columns, and other features' columns, are left exactly where they are.
-
-If you'd rather not go to the admin for it, there is a way to ask from the sheet - but you have to actually ask.
+You don't have to go to the admin to put one on a product for the first time. You can do it from the sheet.
 
 #### Putting an attribute on a product from the sheet
 
-On a product's variations tab, head a spare column with the attribute's name and a **star** after it - `Shipping *` - fill in the cells below it, and Pull. That attribute is attached to the product as a per-variant setting, and each variant gets the value you typed.
+On a product's variations tab, head a spare column with the attribute's name - `Shipping` - fill in the cells below it, and Pull. That attribute is attached to the product as a per-variant setting, and each variant gets the value you typed. Several new columns in one go is fine; they all land on the same Pull.
 
-The star is the whole instruction, and it is used up the moment it's read. Your next Push writes the column back under its plain name, `Shipping`, in the same place, keeping your values and any formulas you had in it. After that it's an ordinary attribute column like any other.
+From then on it's an ordinary attribute column: it comes back on every Push, and you edit it in the sheet or in the admin as you please.
 
-That is deliberate, and it's the difference between this and the old too-helpful version. A plain heading asks for nothing, so once the star has gone, removing the column on the product's Attributes tab removes it for good instead of it reappearing on the next Pull.
+**Taking one off again sticks.** Remove the column on the product's **Attributes** tab and Cactus remembers that you did. The heading can sit in the sheet with values under it for the rest of its natural life and that attribute will not come back onto that product. Put it back by hand on the Attributes tab and the sheet is trusted with it again.
+
+That is the bit worth knowing about, because the first version of this had no such memory: an attribute you deleted was written back into the sheet by the next Push and re-attached by the Pull after it, so the column simply could not be got rid of. It can now.
 
 Three things it won't do, all of them on purpose:
 
-- **It only matches an attribute you already have.** A starred heading naming nothing recognisable is treated as a column of your own and left alone, so a typo costs you nothing but a Pull.
-- **It won't take an attribute off you.** If that product already uses the attribute as ordinary product information - one value for the whole product - the starred heading is declined and the product left exactly as it was. Carrying one attribute both ways on the same product is a decision for the Attributes tab.
-- **It won't touch the sheet's own columns.** A starred `Supplier`, `Price` or `Option 1` is refused, since those columns already belong to something else.
+- **It only matches an attribute you already have.** A heading naming nothing recognisable is treated as a column of your own and left alone, so a typo costs you nothing but a Pull. To use a brand-new attribute, create it in the admin first, then the sheet can put it on as many products as you like.
+- **It won't take an attribute off you.** If that product already uses the attribute as ordinary product information - one value for the whole product - the heading is declined and the product left exactly as it was. Carrying one attribute both ways on the same product is a decision for the Attributes tab.
+- **It won't touch the sheet's own columns.** `Supplier`, `Price`, `Option 1` and the rest belong to the sheet, so an attribute that happens to share one of those names is never read from that column.
 
-A blank column with a starred heading does nothing at all. Something has to be typed under it before anything is attached.
+A blank column attaches nothing. Something has to be typed under the heading first.
+
+Do bear in mind that each product has its own variations tab, so a column headed on one tab puts the attribute on that one product. Twenty products means the heading on twenty tabs.
+
+One last note for anyone who used the very first version of this: a heading still carrying a trailing star, like `Shipping *`, still works and the star is tidied away on the next Push. You don't need to add stars any more.
 
 ### The designed description column
 
