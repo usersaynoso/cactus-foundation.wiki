@@ -76,6 +76,16 @@ It needs the **Shop** and **Product Attributes** modules installed.
   text beneath the chosen bar, so the shopper knows what they are paying for
   without leaving the basket. A line with only one service simply states what
   happens and offers nothing to switch to.
+- At the checkout, the **Your order** summary stops listing products and starts
+  listing deliveries: one heading per arrival day, soonest first, with everything
+  landing that day underneath it. A day whose items are all on one service takes
+  the fuller heading - "Flat-pack - by Tuesday 25th of August" - and the per-item
+  repetition of that same sentence disappears, having already been said above. A
+  day carrying two different services keeps its items together and states the day
+  alone, each product naming its own service beneath itself, because one heading
+  can only honestly promise what all of them share. This needs a shop new enough
+  to understand delivery groups; an older one simply lists each item with its own
+  delivery line, exactly as before.
 - On the basket's sticky checkout bar: **"everything by Friday"** beside the
   item count - the last of the basket's own delivery dates, which is when the
   whole order has actually landed. It follows the shopper down a long basket,
