@@ -54,7 +54,7 @@ At the bottom of the General tab is a **Reset Everything** button. Confirming wi
 
 ## Branding
 
-Branding - your logo, favicon, app icons, and app identity - has **moved to Appearance → Styles**, where it is now the first tab. It still needs a media provider configured in the **Media** tab (below) before you can upload, and it still replaces the Cactus defaults across the whole site. See [Appearance and design](Appearance-and-design) for the full walk-through.
+Branding - your logo, favicon, app icons, and app identity - has **moved to Appearance → Styles**, where it is now the first tab. It still needs a media provider configured in the **Media** tab (below) before you can upload, and it still replaces the Cactus defaults across the whole site. The same tab holds the optional **backdrop logo**, which paints your logo once in the middle of the sheet behind your pages, with its own size and light/dark settings. See [Appearance and design](Appearance-and-design) for the full walk-through.
 
 ---
 

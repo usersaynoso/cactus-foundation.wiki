@@ -187,6 +187,17 @@ You can also upload a **dark-mode logo** and a **dark-mode favicon**. Both are o
 - The **dark-mode logo** is shown automatically whenever a visitor is viewing your site in dark mode, whether they chose it with the toggle or their device is set that way. Handy if your normal logo is dark ink that would vanish against a dark background.
 - The **dark-mode favicon** follows the visitor's browser or device setting rather than the toggle on your site, because browsers decide favicons for themselves. It swaps in when their system is set to dark mode.
 
+### Backdrop logo
+
+Behind every page there is a plain sheet of your page colour, and your site sits on top of it. **Show my logo behind the site** puts your logo on that sheet, once, in the middle - a watermark rather than a picture, showing through wherever a page leaves its own background alone.
+
+- **Size** sets how wide the logo sits, measured against the shorter side of whatever screen the visitor is on. It stays put in the middle of the screen as they scroll, rather than sliding away up the page.
+- **Which logo** decides which one gets painted. **Follow the visitor's theme** uses your dark-mode logo in dark mode and your standard one otherwise; the other two settings pin it to one or the other for good. If you have not uploaded a dark-mode logo, it quietly uses the standard one.
+
+It is off unless you turn it on, it needs a logo uploaded before there is anything to show, and it never appears in the admin - your own screens stay as they were.
+
+How much of it a visitor actually sees depends on your pages. A page whose sections all carry their own background colour will cover it completely, which is no bad thing: that is the same sheet that has always been under there, quietly doing nothing.
+
 Uploading a logo or favicon requires a media storage provider to be set up. See [Managing media](Managing-media) for how to set that up.
 
 ---
