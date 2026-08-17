@@ -389,7 +389,29 @@ Module database tables are **prefixed** (`tablePrefix` field, e.g. `forum_`). Th
 
 `DeployLock` is a single row (`id = "singleton"`) that makes install, update, core update and uninstall mutually exclusive; a second attempt while it is held gets a 409. It is released by the handler that took it, by the Vercel deploy webhook, or by the redeploy-status handler.
 
-None of those runs if the function holding it is hard-killed - a Vercel function timeout or an OOM - and the row then sat there forever, turning every subsequent install or update into a permanent 409 that the admin UI offers no way out of. Every acquire and check site now goes through `getActiveDeployLock()` (`lib/deploy/lock.ts`), which treats a lock older than `STALE_LOCK_MS` (15 minutes) as orphaned: it deletes it and reports no lock held. Fifteen minutes comfortably exceeds the longest legitimate hold, which is a 60-second route plus the build it triggers. The delete is scoped to the exact `id` + `lockedAt` pair, so a fresh lock taken by another request in the window between the read and the delete is never removed by mistake. Read the lock through this helper, never with a bare `findUnique`.
+None of those runs if the function holding it is hard-killed - a Vercel function timeout or an OOM - and the row then sat there forever, turning every subsequent install or update into a permanent 409 that the admin UI offers no way out of. Every acquire and check site goes through `lib/deploy/lock.ts`, never a bare `findUnique`/`create`:
+
+- **`acquireDeployLock(lockedBy, holdMs?)`** takes the lock and stamps `DeployLock.expiresAt` with how long this holder's work can credibly run. The default (`DEFAULT_LOCK_HOLD_MS`, 90 seconds) suits every current caller: each one releases the lock *before* the build it triggers starts, and each route caps at `maxDuration = 60`, so a hold cannot legitimately outlive its function. A caller that holds it across something longer passes its own `holdMs`.
+- **`getActiveDeployLock()`** deletes and reports "no lock" for a row past its `expiresAt`. A row with no expiry - written by an older build, or by a caller that did not stamp one - falls back to `STALE_LOCK_MS` (15 minutes). The delete is scoped to the exact `id` + `lockedAt` pair, so a fresh lock taken by another request between the read and the delete is never removed by mistake.
+- **`lockBusyMessage(lock)`** is the 409 body: it names how long the wait is (`secondsUntilLockClears`) rather than saying "please wait", because the usual reason for seeing it twice is a previous attempt that died, not one still running.
+
+The expiry is what makes a failed update survivable. Before it, one hard kill locked the owner out for a quarter of an hour - which, on a day when GitHub is degraded and every attempt dies at 60 seconds, is a fifteen-minute wait per attempt.
+
+### Update work runs against a deadline, so it fails properly
+
+Being killed at the function ceiling is the worst outcome available: no catch block runs (lock stranded), and the browser gets the platform's **HTML** timeout page instead of JSON - which `res.json()` then chokes on, showing the owner a browser parser message ("The string did not match the expected pattern." in Safari) as the entire explanation for a failed update.
+
+So the work is given a budget that ends before the ceiling (`lib/updates/deadline.ts`: `ROUTE_WORK_BUDGET_MS` = 60s minus 10s headroom). `syncCoreFromUpstream(..., { deadlineAt })` checks it where abandoning the run is still free - after reading the release trees, per file while downloading blobs, and before opening the push transaction (which needs `PUSH_MIN_BUDGET_MS`, 15s, to be worth starting). It is deliberately **not** checked inside the commit transaction: once the push has started, finishing it is what keeps the repo consistent. `retryTransient` also takes `deadlineAt` and refuses to sleep past it - its default budget is minutes, which inside a 60-second route guarantees the kill it was meant to survive.
+
+An abort throws `DeadlineExceededError` ("Nothing was changed - this usually means GitHub is responding slowly"), so the handler rolls back its queued module rows, releases the lock, and answers **503** with a real sentence.
+
+### When it is GitHub's fault, the update says so
+
+`lib/github/health.ts` reads GitHub's own status page (`githubstatus.com/api/v2/summary.json`) and reports whether *API Requests*, *Git Operations* or *Webhooks* are non-operational. It is cached for a minute, times out after 2.5 seconds, and treats every failure as "no known problem" - a status page that will not answer must never block an update.
+
+The core-update handler calls it only on failure, appending e.g. "GitHub is currently reporting problems with Git Operations (major outage)." to the error, and downgrades the response to 503. Client-side, `looksLikeGitHubProblem()` (`lib/updates/github-outage.ts`) matches that wording plus deadline aborts, and the admin adds a link to GitHub's status page underneath.
+
+Both admin surfaces read update responses through `readJsonResponse()` (`lib/updates/read-json-response.ts`) rather than `res.json()`: a gateway status or an HTML body becomes "The update ran out of time before your site heard back. Nothing was changed..." instead of a parser error.
 
 ### Compatibility is checked per module, including in bulk
 

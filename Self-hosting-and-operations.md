@@ -169,10 +169,11 @@ Enabling or disabling a module refreshes the admin sidebar immediately - nav lin
 - **Database connection pool saturation** - watch `pg_stat_activity` or your provider's pool metrics. If you're near the limit, check `DATABASE_URL` is a pooled connection string.
 - **Vercel function errors** - set `SENTRY_DSN` for structured error tracking. Without it, errors go to Vercel's function logs only.
 - **Failed modules/themes** - the Modules/Themes admin page shows any item stuck in `failed` status with the error message.
-- **Deploy lock stuck** - if a deploy fails uncleanly, `DeployLock` may remain set. Clear it:
+- **Deploy lock stuck** - if a deploy fails uncleanly, `DeployLock` may remain set, and installs/updates answer "Another install or update is in progress". It clears itself: the row carries an `expiresAt` stamped by whoever took it (90 seconds for the normal in-request holders), and the next attempt after that sweeps it. The message tells you how long that is. Only a row written by an older build - no `expiresAt` - waits out the 15-minute fallback. Clearing it by hand is a last resort, not the first move:
   ```sql
   DELETE FROM "DeployLock" WHERE id = 'singleton';
   ```
+  If the same lock keeps reappearing, the update is dying rather than running: check GitHub's [status page](https://www.githubstatus.com/), since a degraded GitHub is the usual cause of an update slow enough to be killed.
 
 ## Admin recovery procedures
 
