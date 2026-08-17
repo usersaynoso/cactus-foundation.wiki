@@ -193,6 +193,11 @@ Behind every page there is a plain sheet of your page colour, and your site sits
 
 - **Size** sets how wide the logo sits, measured against the shorter side of whatever screen the visitor is on. It stays put in the middle of the screen as they scroll, rather than sliding away up the page.
 - **Which logo** decides which one gets painted. **Follow the visitor's theme** uses your dark-mode logo in dark mode and your standard one otherwise; the other two settings pin it to one or the other for good. If you have not uploaded a dark-mode logo, it quietly uses the standard one.
+- **What's behind it** decides the colour of the sheet itself. **Your page colour** is how every site has always looked. **Your Theme colour** is the one that tints the browser toolbar on a phone; it has always sat behind your pages with the page colour painted over the top, and choosing it here takes that paint off, so the colour shows through every part of a page that has not got a background of its own.
+
+A word of warning on that second one. On a typical home page it is most of the page, so this is a change of look rather than a detail - and it is one colour for both light and dark mode, so have a look at both before you settle. Anything that was quietly the same colour as your Theme colour, a button most likely, will need restyling once it is sitting on it.
+
+Watch which logo you pair it with, too. A pale dark-mode logo on a white page colour is white on white, and you will conclude the whole thing is broken. It isn't; it's just invisible.
 
 It is off unless you turn it on, it needs a logo uploaded before there is anything to show, and it never appears in the admin - your own screens stay as they were.
 
