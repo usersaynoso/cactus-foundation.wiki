@@ -1001,7 +1001,13 @@ window.addEventListener('cactus:consent-change', (e) => {
 window.cactusConsent.open()       // programmatically re-open the consent banner
 ```
 
-The `CookieSettingsLink` Puck block calls this for you. Drop it into your footer layout so visitors always have a way to change their mind.
+The `CookieSettingsLink` Puck block calls this for you. Drop it into your footer layout so visitors always have a way to change their mind. `open()` reloads the visitor's stored decision before showing the manage view, so reviewing a choice never quietly offers to reset it.
+
+### The privacy page panel
+
+`components/consent/ConsentPreferencesPanel.tsx` is a second front end onto the same decision: the category switches rendered inline, above the content of whichever page `SiteConfig.privacyPolicyPageId` points at. `renderInfoPageContent` (`lib/puck/renderInfoPage.tsx`) decides whether to draw it - the banner must be enabled, the page must be the linked privacy policy, and `consentBannerConfig.showPrivacyPagePanel` must not be `false` (absent counts as on, so sites configured before this existed get it). Where the page has a layout, the panel goes inside the content slot, not above it, or it would land above the site header.
+
+Both surfaces share `lib/consent/client.ts`, which owns the cookie names, the payload shape, and the audit POST. Anything that writes a consent decision should go through `saveConsentDecision` rather than touching the cookie itself - two copies of that logic is exactly how the banner and the panel would drift apart.
 
 ### ConsentRecord table
 
