@@ -240,7 +240,25 @@ If you use **Attributes** on your products, they travel with the sheet too.
 
 A value the attribute hasn't seen before is created for you, exactly as a new size or colour would be.
 
-An attribute only shows up as a column once a product actually uses it - on either tab - so to put one on a product for the first time, tick it on that product's **Attributes** tab in the admin and it'll be in the sheet from then on. A Pull will not start using an attribute on your behalf just because a column happens to be headed with its name. That used to be the way of it on the Variations tab, and it turned out to be a touch too helpful: a column of supplier codes pasted onto a variations tab was enough to promote "Range" and "Catalog" into per-variation settings on every product it touched, each one then dutifully written back into the sheet so it came straight back the moment you deleted it. Your own columns, and other features' columns, are now left exactly where they are.
+An attribute only shows up as a column once a product actually uses it - on either tab - so to put one on a product for the first time, tick it on that product's **Attributes** tab in the admin and it'll be in the sheet from then on. A Pull will not start using an attribute on your behalf just because a column happens to be headed with its name. That used to be the way of it on the Variations tab, and it turned out to be a touch too helpful: a column of supplier codes pasted onto a variations tab was enough to promote "Range" and "Catalog" into per-variation settings on every product it touched, each one then dutifully written back into the sheet so it came straight back the moment you deleted it. Your own columns, and other features' columns, are left exactly where they are.
+
+If you'd rather not go to the admin for it, there is a way to ask from the sheet - but you have to actually ask.
+
+#### Putting an attribute on a product from the sheet
+
+On a product's variations tab, head a spare column with the attribute's name and a **star** after it - `Shipping *` - fill in the cells below it, and Pull. That attribute is attached to the product as a per-variant setting, and each variant gets the value you typed.
+
+The star is the whole instruction, and it is used up the moment it's read. Your next Push writes the column back under its plain name, `Shipping`, in the same place, keeping your values and any formulas you had in it. After that it's an ordinary attribute column like any other.
+
+That is deliberate, and it's the difference between this and the old too-helpful version. A plain heading asks for nothing, so once the star has gone, removing the column on the product's Attributes tab removes it for good instead of it reappearing on the next Pull.
+
+Three things it won't do, all of them on purpose:
+
+- **It only matches an attribute you already have.** A starred heading naming nothing recognisable is treated as a column of your own and left alone, so a typo costs you nothing but a Pull.
+- **It won't take an attribute off you.** If that product already uses the attribute as ordinary product information - one value for the whole product - the starred heading is declined and the product left exactly as it was. Carrying one attribute both ways on the same product is a decision for the Attributes tab.
+- **It won't touch the sheet's own columns.** A starred `Supplier`, `Price` or `Option 1` is refused, since those columns already belong to something else.
+
+A blank column with a starred heading does nothing at all. Something has to be typed under it before anything is attached.
 
 ### The designed description column
 
