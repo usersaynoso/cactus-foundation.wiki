@@ -704,6 +704,17 @@ The answer was a second, **additive** point beside the claim-and-replace one, no
 
 The general lesson: when a point is winner-takes-all and you find yourself wanting a second winner, the answer is usually a second point with different semantics, not a bigger claim.
 
+### The same contribution as data, for a view that cannot render components
+
+`shop.product-detail-images` (`modules/shop/lib/detail-images.ts`) is the additive point above with the components taken out: a provider's `load(productId)` returns plain image URLs and a placement (`'before'` or `'after'` the product's own), and the host does the rendering. Its live consumer is `shop-variations`, which contributes the variations an owner has promoted onto the parent's gallery, and its live host is the chrome-free `/shop/products/<slug>/details` view that a companion module's "Learn more" modal iframes.
+
+It exists because `shop.gallery-media` could not serve that view. That point hands over a thumbnail strip and a stage, both of which assume an interactive gallery with a notion of what the shopper has picked; the details view is a row of `<img>`s inside someone else's modal, with no stage and no selection, so there was nothing for those components to render into.
+
+- **Ask for data when the host has more than one kind of renderer.** A component contribution binds the contributor to one host UI. The same facts as data serve a gallery, a bare strip, and whatever the host builds next.
+- **Placement is the contributor's to state, not the host's to guess.** Whether promoted variations sit in front of or behind the product's own photographs is a per-product setting the contributor owns; the host would have to learn about variations to work it out, which is the thing these points exist to avoid.
+- **Reproduce the host-visible rule, not just the data.** The provider applies the product page's own rules - enabled and promoted only, matrix order, one representative picture each - so the two views cannot drift apart. A second implementation of the *selection* is the part worth being careful about; the rendering was never the risk.
+- **De-duplicate at the join.** A promoted variation may carry a photograph the parent also has, and the same picture twice in a short strip reads as a fault. First occurrence wins, so the requested order survives.
+
 ### A tab in a host's tab strip
 
 `shop.product-detail-tabs` (`modules/shop/lib/detail-tabs.ts`, shop v0.1.50) lets a module add a tab to the product page's own strip, beside Description and Specification. Its live consumer is `product-downloads-for-shop`, whose **Downloads** tab lists a product's manuals and spec sheets.
