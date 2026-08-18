@@ -183,12 +183,13 @@ are, and they are shown to shoppers the same way too: if Shop is set to
 beside it does. Nothing about what you charge changes - only what is printed.
 
 A price row says where the service is offered and what it costs there. Rows can
-apply to everything, to one supplier, one category, or one range (a product
-attribute you nominate, e.g. Hyphen or Aero), and the most specific row that fits
-the product wins: range beats category, category beats supplier, supplier beats
-the everywhere row. **No matching row means the service simply is not offered on
-that product** - which is also how you keep a service to one supplier: give it a
-single supplier row and nothing else.
+apply to everything, to one supplier, one category, or one value of your
+**shipping attribute** (a product attribute you nominate, e.g. Hyphen or Aero),
+and the most specific row that fits the product wins: shipping attribute beats
+category, category beats supplier, supplier beats the everywhere row. **No
+matching row means the service simply is not offered on that product** - which
+is also how you keep a service to one supplier: give it a single supplier row
+and nothing else.
 
 A price row can also carry **different timing for just that scope**: tick
 "Different timing here" and fill in only what differs. So one Standard delivery
@@ -270,17 +271,23 @@ lead-time wording is the honest thing to leave behind anyway.
 Everything lives on the shop's **Tax & shipping** page - **Shop → Sales** in the
 admin sidebar, then the **Tax & shipping** tab across the top. (It used to have a
 sidebar link of its own; the old link still works.) Alongside the shop's own tax
-and shipping tab you get three more tabs:
+and shipping tab you get four more tabs:
 
 - **Delivery services** - your delivery-and-assembly options: name, description,
   delivery time, floor, and the price rows that say where each is offered.
+- **Missing shipping rules** - every value of your shipping attribute that no
+  delivery service prices, with how many live products use it, plus a second
+  list of the values only some of your services price. Nothing here is broken:
+  those products fall back to the category, supplier or everywhere price. It is
+  simply the list of places where the fallback is deciding for you.
 - **Holidays** - import the official bank-holiday calendar for your region
   (England & Wales, Scotland, or Northern Ireland). It refreshes itself weekly.
 - **Delivery settings** - the shop-wide dispatch timing (cut-off, days to
   dispatch, ship days, with a live "an order placed now would dispatch…"
   preview so you can spot a wrong cut-off before a shopper does), which
-  attribute means "range", which attribute holds a **person count** for
-  per-person pricing, your holiday region, the default service shown before the
+  attribute is your **shipping attribute** (the one that usually means "range"),
+  which attribute holds a **person count** for per-person pricing, your holiday
+  region, the default service shown before the
   shopper changes it, and how the basket shows the picker: the **chosen service
   with the rest as chips** (the default), a compact **dropdown**, or **radio
   buttons** that list every option at once.
