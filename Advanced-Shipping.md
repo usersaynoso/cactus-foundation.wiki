@@ -199,6 +199,12 @@ one awkward range - no second service with the same name, no mental arithmetic.
 Anything left blank keeps the service's usual timing, and setting "Never sooner
 than" to 0 on a row lifts the service's floor just there.
 
+Every price row has an **Edit** button beside it, so a price rise, a longer lead
+time or a switch to per-person pricing is a change in place rather than a remove
+and a retype. The one thing Edit does not change is *where* the row applies - a
+row is defined by its scope, so to move a price somewhere else, remove it and
+add a new one.
+
 If a product falls under no service at all, it shows no delivery estimate - by
 design, not by accident.
 
