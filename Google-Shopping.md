@@ -11,7 +11,7 @@ Requires the [Shop](Shop) module (0.1.243 or later) and the [Shop Variations](Sh
 1. Install the module, then go to **Shop → Settings → Google Shopping** and switch **Serve the product feed** on.
 2. Copy the **Feed address**. It carries its own key, so only you and Google know it.
 3. In [Google Merchant Center](https://merchants.google.com): **Products → Data sources → Add product source → Add a file with a link**, paste the address, and choose a daily fetch.
-4. Back in the settings tab, set a default **Brand** - Google wants a brand on nearly everything, and this is the one used wherever a product doesn't name its own.
+4. Back in the settings tab, check the **Brand** settings. Google wants a brand on nearly everything, and out of the box each listing takes the name of the supplier the shop files the product under. The default **Brand** covers whatever is left - products filed under no supplier at all.
 
 That is the whole job. Merchant Center takes a day or so to process a new feed the first time.
 
@@ -30,12 +30,22 @@ That is the whole job. Merchant Center takes a day or so to process a new feed t
 
 Each product's editor gains a **Google Shopping** tab (on the parent product - variations inherit it):
 
-- **Brand** - overrides the shop-wide default for this product.
+- **Brand** - overrides everything else for this product.
 - **GTIN** - the product's barcode, where it has one. Variations don't need this: each variation's own **Barcode** field (on the Variations tab) is used automatically, whenever it holds a real 8, 12, 13 or 14 digit code.
 - **MPN** - the manufacturer's part number, if the maker publishes one.
 - **Google product category** - a value from Google's own category list, if you want to file it yourself. Optional; Google usually manages on its own.
 - **Condition** - New, Refurbished or Used, when it differs from the shop default.
 - **Keep this product out of the feed** - the product and all its variations sit Google Shopping out.
+
+### Where the brand comes from
+
+Three places, in this order, first one that has an answer wins:
+
+1. The **Brand** on the product's own Google Shopping tab.
+2. The **Supplier** the product is filed under on its main editor tab - on by default, and switched with **Use the supplier as the brand** in the settings tab. Each variation uses its own supplier, falling back to the parent product's. Worth switching off if your suppliers are middlemen rather than the names on the box.
+3. The shop-wide default **Brand** in the settings tab.
+
+Most shops file everything under a supplier already, so in practice nobody types a brand on anything.
 
 Left entirely alone, the feed still works: products with no GTIN or MPN are marked for Google as having no standard identifiers, which is normal for made-to-order furniture and the like.
 
