@@ -76,6 +76,8 @@ The same 50 MB ceiling covers 3D model files. They go the same way photos do - b
 > **Necessary, not merely worth doing, if you want 3D models.** A Worker deployed before this release will turn every 3D file away, because accepting them is new and your Worker only learns new things when you send it a fresh copy. Redeploy and they upload as normal. Photos are unaffected either way.
 >
 > **And once more, if you would rather people didn't help themselves to your 3D models.** A redeployed Worker will only hand out a model file to someone whose link carries a valid pass, and Cactus expires those passes after a day or so. Copied links go stale, and other websites can't point at your models at all. Photographs are deliberately left alone, so nothing else on your site changes. Until you redeploy, models are served to anyone who has the address - which is what every Worker did before now.
+>
+> **Once more still, if your pictures are feeding a shopping comparison site.** Storage occasionally fumbles a perfectly good request - once or twice in a hundred, more when something is working through your whole catalogue at speed - and the old Worker passed the fumble straight on as an error. A person's browser shrugs and asks again; a shopping feed does not, it simply marks the product as having a picture it cannot read. A redeployed Worker quietly asks storage again, twice, before giving up, and it also answers the "is this really there?" question that link checkers and shopping feeds ask before they download anything, which the old one refused outright. If Google Merchant Center has been turning products down over their images, this is very likely why.
 
 ---
 
