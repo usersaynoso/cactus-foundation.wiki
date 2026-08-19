@@ -128,7 +128,7 @@ Zipped exports aren't supported directly yet - unzip first, then pick the files.
 
 Two Gazette blocks are available anywhere in the ordinary Cactus page builder, under the **Modules** category:
 
-- **Gazette Feed** - a grid, list or compact roundup of recent posts, optionally filtered by tag.
+- **Gazette Feed** - a grid, list or compact roundup of recent posts, optionally filtered by tag. Whichever layout you pick applies on a full-size screen; the cards drop to two abreast on a tablet and one on a phone, the same way your post listing pages behave, so a three-across roundup on your homepage stays readable on a handset.
 - **Gazette Featured** - a single spotlighted post (latest, or your pinned one) in a hero, card or minimal layout.
 
 Any page that includes one of these blocks always shows the very latest posts on every visit, even if the page itself is normally cached - so a scheduled post appearing on time isn't held up by an old cached copy of your homepage.
