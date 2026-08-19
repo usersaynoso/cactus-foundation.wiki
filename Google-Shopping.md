@@ -55,6 +55,23 @@ The feed lives at `/google-shopping/feed.xml` with a key in the address. Without
 
 If the address ever ends up somewhere it shouldn't, press **New address** in the settings tab. The old address stops working immediately; give Merchant Center the new one.
 
+## Delivery times
+
+If you have the [Advanced Shipping](Advanced-Shipping) module, the feed also tells Google how long each product takes to arrive, so a shopper sees "get it by Thursday" against your listings instead of nothing at all. There is nothing to switch on: install both modules and it happens.
+
+Google is told two numbers per product, both in working days:
+
+- **How long you take to send it** - your dispatch lead time from Delivery settings.
+- **How long it then takes to arrive** - the delivery service that product is offered, which on a catalogue with different rules per supplier, department or range is a different answer for different products. That is rather the point: a stocked chair and a made-to-order bench get told apart.
+
+Where a product is offered several services, the feed quotes your default one, or the first one it is offered where the default does not reach it. Where a service is never quicker than some minimum, that minimum is honoured, so the sums never promise sooner than you would.
+
+Pre-ordered and back-ordered products also carry the date you can first send them, which Google insists on for both and which used to be missing.
+
+Products your delivery rules do not cover say nothing at all, and Google falls back to whatever your Merchant Center account says. Same on a shop without Advanced Shipping installed.
+
+**Worth knowing:** Google counts working days by its own calendar, set in Merchant Center under your shipping settings. The shop counts them by your shipping days and the bank holidays it syncs. Set the two to match, or dates can differ by a day around a bank holiday.
+
 ## Duplicate pages, canonicals and structured data
 
 Two things ship in the Shop module itself to keep Google happy about all those variation links:
@@ -64,4 +81,4 @@ Two things ship in the Shop module itself to keep Google happy about all those v
 
 Neither needs any setting up; they are simply how the Shop behaves from 0.1.243.
 
-**Wiki:** [Home](Home) · [Shop](Shop) · [Shop Variations](Shop-variations) · [Modules](Modules) · [Configuration reference](Configuration-reference)
+**Wiki:** [Home](Home) · [Shop](Shop) · [Shop Variations](Shop-variations) · [Advanced Shipping](Advanced-Shipping) · [Modules](Modules) · [Configuration reference](Configuration-reference)

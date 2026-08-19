@@ -313,6 +313,17 @@ short-lived copy of your services and prices (about ten seconds). An edit in the
 admin can therefore take up to ten seconds to show on product pages and in the
 basket - blink and you'll miss it, but it is not a bug.
 
+## Other modules can read your delivery times
+
+From 0.1.42 the module publishes each product's delivery time - working days to
+send, then working days on the road - for any other module that wants it. It
+publishes nothing about who is asking, and needs no setting up.
+
+The first taker is [Google Shopping](Google-Shopping): install both and your
+product feed tells Google how long each product takes, so shoppers see "get it by
+Thursday" against your listings. Nothing changes for a shop running Advanced
+Shipping on its own.
+
 ## Changed in 0.1.18
 
 Earlier versions kept **delivery rules** (base timing per range, category or
