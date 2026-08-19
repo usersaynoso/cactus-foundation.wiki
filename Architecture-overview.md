@@ -494,16 +494,37 @@ A module can optionally own a top-level public URL segment by declaring `publicB
 - `resolveModulePublicPage(base, path)` - resolves a module's `page.tsx` for a given base + path, matching literal segments before dynamic `[param]` segments so resolution is deterministic.
 - `dispatchModulePublicRoute(base, path, method, req)` - resolves and invokes a module's `route.ts` handler.
 - `getModulePublicBases()` - the list of all installed bases.
+- `resolveModuleRootSlugPage(slug)` - asks each module that declared `publicRootSlug` whether it owns a bare top-level slug (see below).
 - `collectModuleSitemapEntries(siteUrl)` - calls `getPublicSitemapEntries(siteUrl)` from each module's `lib/sitemap.ts` (if present), swallowing per-module errors.
 - `collectModuleRobotsDisallow()` - calls `getPublicRobotsDisallow()` from each module's `lib/robots.ts` (if present), swallowing per-module errors. `app/robots.ts` merges the returned paths into its `disallow` list. Shop uses this to pull every shop URL out of both `sitemap.xml` and `robots.txt` while `shopStatus` is set to Closed in Settings - no redeploy needed, both routes are `force-dynamic`.
 
 Core resolves requests to a module's public base through three routes, in order:
 
-1. `app/(public)/[slug]/page.tsx` - the existing InfoPage-by-slug route. It looks up an `InfoPage` first (InfoPage always wins a slug collision); on a miss, it falls back to `resolveModulePublicPage(slug, [])` for the module's index page.
+1. `app/(public)/[slug]/page.tsx` - the existing InfoPage-by-slug route. It looks up an `InfoPage` first (InfoPage always wins a slug collision); on a miss, it falls back to `resolveModulePublicPage(slug, [])` for the module's index page, and then to `resolveModuleRootSlugPage(slug)` for a module claiming the bare slug for content of its own.
 2. `app/(public)/[slug]/[...path]/page.tsx` - a generic catch-all for a module's sub-pages (`/<base>/<...path>`), added specifically for this mechanism.
 3. `app/(public)/[slug]/feed.xml/route.ts` - a dedicated literal-segment delegate to `dispatchModulePublicRoute(slug, ['feed.xml'], 'GET', req)`, since a `route.ts` can't share a folder with the `[...path]` page catch-all.
 
 All three are `force-dynamic`. The index fallback in particular calls `getSessionFromCookie()` (a dynamic API) before rendering the module component - without that, the route would be cached forever under the InfoPage route's `revalidate = false` after its first render, and content like Gazette's scheduled posts would never go live on time. This was the riskiest part of the mechanism to get right; it's covered by an explicit build-time acceptance check (`/gazette` renders fresh on each request) rather than relying on convention alone.
+
+#### Bare top-level slugs (`publicRootSlug`)
+
+A module can also put its own content on a bare slug - `/my-post` rather than `/gazette/my-post` - by declaring `publicRootSlug` in its manifest:
+
+```json
+"publicRootSlug": {
+  "page": "./app/root/[slug]/page",
+  "claimImport": "./lib/root-slug",
+  "claimExport": "gazetteClaimsRootSlug"
+}
+```
+
+`claimExport` names a `(slug: string) => Promise<boolean>`; `page` names a page component receiving `params: { slug }`. `generate-module-router.mjs` emits both as lazy `() => import(...)` loaders into `PUBLIC_ROOT_SLUG_CLAIMS`, for the same reason every other loader in that file is lazy: `app/(public)/[slug]/page.tsx` imports the router statically, so an eager import would pull the claiming module into the public bundle.
+
+Precedence is fixed and deliberate: **InfoPage, then module index, then claim.** Core content always wins, and the claim is only consulted on what would otherwise have been a 404 - so the cost on a genuine 404 is one claim call per declaring module. A claim that returns `false` (the gazette's does whenever the site is on the default URL style) short-circuits after a single settings read.
+
+The page must live **outside** `app/public/<base>/`, since everything under that directory is also mounted at `/<base>/...`. Gazette keeps its root-slug page at `app/root/[slug]/page.tsx` and leaves the `app/public/gazette/[slug]/page.tsx` in place as a `permanentRedirect` to the new address, so URLs indexed under the old shape keep working.
+
+Unlike `publicBasePath` there is no uniqueness check to make: two modules may both declare a claim, and they are asked in registry order until one says yes. A module whose claimed slug also matches an InfoPage or another module's base simply never gets asked - so a claiming module should keep its own slugs clear of those (gazette's `ensureUniquePostSlug` reads `getInstalledPublicBasePaths()` and the `InfoPage` slugs and numbers the post's slug rather than letting it be shadowed).
 
 `publicBasePath` uniqueness is enforced twice: at build time (`generate-module-router.mjs` fails the build if two modules declare the same base) and at module-install time (`POST /api/admin/modules` rejects a colliding base, and also rejects one that matches an existing InfoPage slug). The reverse direction is enforced in the pages API: creating or renaming an `InfoPage` to a slug reserved by an installed module's `publicBasePath` (via `lib/modules/public.ts`'s `getInstalledPublicBasePaths()`) returns 409.
 

@@ -802,6 +802,29 @@ Most modules only need admin pages and API routes. A module that also needs a pu
 
 `publicBasePath` must be a single lowercase URL segment (letters, digits, hyphens). It is validated for uniqueness at install time against every other installed module's `publicBasePath`, and against existing InfoPage slugs - installing a module whose base collides with an existing page, or creating/renaming a page to match an installed module's base, is rejected with a 409. **An InfoPage always wins a collision that slips through** (e.g. a page created before the module was installed) - this never causes data loss, it just hides the module's public index until the page is renamed or removed.
 
+### Putting content on a bare slug
+
+A module that wants its content at `/<slug>` rather than `/<base>/<slug>` - a blog whose posts sit at the top level, say - can additionally declare:
+
+```json
+"publicRootSlug": {
+  "page": "./app/root/[slug]/page",
+  "claimImport": "./lib/root-slug",
+  "claimExport": "myModuleClaimsRootSlug"
+}
+```
+
+`claimExport` names a `(slug: string) => Promise<boolean>` that answers whether your module owns that slug; `page` names the page component core renders when it says yes, receiving `params: { slug }` like any other page. Both are imported lazily, so neither may pull client code in at the top level.
+
+Core asks the claim **last** - after it has ruled out an `InfoPage` and a module index at that slug - so core content always wins and your claim only ever runs on what would otherwise be a 404. Keep it cheap and make it return `false` fast when the feature is switched off.
+
+Two things to get right:
+
+- **Put the page outside `app/public/<base>/`.** Everything in that directory is also mounted under `/<base>/`, so a page kept there would answer at both addresses. Gazette uses `app/root/[slug]/page.tsx`.
+- **Keep the old address alive.** Leave a page at `app/public/<base>/[slug]/page.tsx` that `permanentRedirect`s to the new one, or every link already out in the world breaks the day you switch.
+
+Because a bare slug shares its space with pages and other modules' bases, your slug generator should treat `getInstalledPublicBasePaths()` and the existing `InfoPage` slugs as taken - otherwise a colliding slug simply never resolves to your content.
+
 ### Conventions
 
 Place public pages and routes under `app/public/<base>/` in your module, mirroring the Next.js App Router conventions you'd use for `app/`:
