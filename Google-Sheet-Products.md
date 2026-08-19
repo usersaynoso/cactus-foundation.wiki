@@ -229,6 +229,8 @@ Each Value cell now reads **`(slug)Name`** - `(black-mfc)Black`, say. The bracke
 
 The Products and Variations tabs cover the bulk of a catalogue: names, web addresses, prices (the main price plus the sale, retail and trade prices), stock, size and weight, categories, tags, collections, images and videos, SEO fields, pre-order settings, download rules for digital products, the related-products and upsell settings, both kinds of description (the plain one you type and the one you lay out in the designer), and the size/colour options with their per-variant prices (the main price plus the sale, RRP, trade and cost prices, exactly as on the Products tab), stock and SKU.
 
+Both tabs also carry the **smallest order** - `min_order_quantity` on Products, **Min Qty** on Variations - for anything you will not sell one of. A blank cell means one at a time on the Products tab, and on the Variations tab it means "whatever the product itself says". A 1 means the same as a blank in both places, so a sheet written before these columns existed Pulls back without changing a thing.
+
 Stock and trade price are the two you can switch off if you'd rather they weren't in there - see **What goes in the sheet**.
 
 ### Attribute columns
