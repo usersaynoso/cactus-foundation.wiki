@@ -735,7 +735,16 @@ It is single-winner, like `shop.product-detail-parts` and unlike `shop.product-d
 
 The panel props also carry an optional layout hint, `autoSort?: boolean`, fed from the Sections block's **Auto-sort specification groups** field. It is a hint, not a contract: a provider whose body is a set of groups may re-order them for the tightest column fill, and a provider with no notion of groups ignores it.
 
-### A whole-page tab beside a host's list
+### Answering a metadata question for the host's page
+
+`shop.product-social-image` (`modules/shop/lib/product-social-image.ts`) is the smallest shape yet: a single-winner point whose provider is a plain server-safe function answering one question - *which picture will this product's page open on for THIS request?* Shop's `generateMetadata` asks it before falling back to the product's own first photograph, and the answer becomes the page's `og:image`, so a shared link's social preview shows the configuration the link carries rather than the stock photo. Its live consumer is `shop-variations`, whose provider replays the gallery's own opening-image derivation against the request's picks.
+
+Two request-scoped conventions make it work, both the same `cache()` slot trick as shop-variations' bootstrap:
+
+- **`modules/shop/lib/product-page-params.ts`** - shop parks the product page's raw `searchParams` here (from `generateMetadata` *and* the page component, whichever runs first), and any companion module reads back the parameters it owns. Shop never learns what `seat-colour=oxford-blue` or `pad=...` mean; it only holds the map. This is also how a shared link's selection reaches `getVariationBootstrap` during the page render, so the option controls arrive in the first HTML already set.
+- **The deep-link preselection slot** (`rememberPreselectOptionValues`) - already written by the `shop.product-page-resolver` provider before the social-image point is asked, so a variant's own URL and a parametered parent URL resolve through one code path.
+
+The provider runs inside `generateMetadata`, so everything it touches must be server-safe, and it must never throw for a malformed parameter - an unreadable pick means "no answer", never a broken page. Note the resolution order in shop's `generateMetadata`: park the search params, resolve the product (running the page resolver for a deep link), *then* ask this point - a provider asked before the deep link is recorded would answer for the wrong configuration.
 
 `shop.products-tabs` (`modules/shop/app/cactus-admin/shop/products/page.tsx`, shop v0.1.92) lets a module add a whole-page tab beside the built-in list on the Products admin page. Its live consumer is `shop-variations`, whose **Variations** tab lists every variation across the shop with per-product and missing-image/missing-file filters. Use it when a module has a *catalogue-wide* view that belongs next to Products rather than as its own sidebar entry.
 

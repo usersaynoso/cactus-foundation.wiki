@@ -593,6 +593,12 @@ Selling something a photograph struggles with - furniture, a lamp, anything with
 
 Want your customers saying why the thing was good, where the next shopper will read it? Install the **[Reviews](Reviews)** module. It adds a Reviews tab to every product page, holds each new review until you have read it (unless you would rather it went straight up), badges the ones written by people who actually bought the thing, lets you reply underneath, and will email past customers to ask if you want it to.
 
+## Sharing a product page
+
+Paste a product's address into WhatsApp, Facebook, LinkedIn or most anywhere else and the preview now arrives with the product's main photo on it, along with its name and short description - the same details search engines are shown. Nothing to switch on; every product page does it.
+
+Better still, the link remembers what was chosen. On a product with options, the address bar quietly updates as the shopper picks - colour, width, whatever you offer - so the address they copy carries those choices with it. Whoever opens it lands on the page with the same options already selected, the price to match, and the preview picture showing the chosen combination's own photo rather than the general one. Ticked add-ons ride along in the link too, choices and quantities included. See [Shop variations](Shop-variations) and [Product Add-ons](Product-Add-ons) for the details.
+
 ## Quoting instead of selling
 
 Price every job on its own merits, quote trade against list, or simply have customers who want a figure in writing before they commit? Install the **[Quotes](Quotes)** module.

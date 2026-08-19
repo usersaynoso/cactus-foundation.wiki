@@ -239,6 +239,14 @@ A product with five options is a small form, and a page that treats it as a loos
 
 **And which one to order.** Sat with it is a second dashed **staff only** box giving the chosen combination's own **SKU**, and its **Sale SKU** where the supplier has that one on clearance. Like the stock figure it says nothing until the whole combination is settled, and for the same reason: a half-finished choice matches no single variation, so there is no code to give - and a leftover one from the last complete choice would be worse than none, since it's the code you'd go and order. Once the last option is answered it's the code for exactly what's on screen. Customers see neither, and neither is sent to their browser.
 
+### The link keeps up with the choices
+
+As the customer picks their way through the options, the address in their browser quietly keeps up: each choice is written into the address as a readable little note of its own - `?seat-colour=oxford-blue&width=1600mm`, named after your options and their values. Copy the address at any point - fully chosen, half chosen, it doesn't matter - and whoever opens it lands on the page with exactly those choices already made: same options selected, same price showing, same photo up. **Reset options** clears the address back to the plain one along with everything else.
+
+Sharing is rather the point. Paste the address into WhatsApp or anywhere else that shows link previews and the preview's picture is the chosen combination's own photograph - the same one the page opens on - not the general catalogue shot. A customer can send "this one, in this colour" and the message shows precisely that.
+
+It plays nicely with the addresses that already existed. Every variation has always had a tidy link of its own (the one the basket uses), and those still work exactly as before - open one and every option is answered for you. Make a different choice on such a page and the address simply switches to the parent product's own address with your choices written on it, so what you copy always says what you're looking at. And the back button is left alone throughout: changing a colour never piles up history to click back through.
+
 ## On your category pages
 
 A shopper scrolling a category sees a photo, a name and a price. What they don't see is that the chair comes in eleven colours, which is quite often the thing that would have made them click.
