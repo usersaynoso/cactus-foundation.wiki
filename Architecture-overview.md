@@ -807,6 +807,8 @@ The lazy-load switch (below) is the current example of (2). Every RSC `Render` c
 
 **The Image block included, deliberately.** It carried an exemption when the setting first landed, on the grounds that an Image block can be the first thing on a page and lazy-loading the LCP element measurably delays it. That reasoning is still true, and the trade is real - with the switch on (the default) a hero Image block is lazy. It is exposed rather than decided in code because it is the site owner's call: the help text names the cost and points at the switch as the first thing to try if the top of a page feels slow. A blanket exemption also made the switch quietly untrue to its own label.
 
+**Per-panel override.** The Image + Floating Chips block has an "Image loading" field (default "Site default") whose "Load immediately (above the fold)" option opts that one image out of the site-wide switch: it renders `loading="eager"` plus `fetchPriority="high"`, the same treatment the Hero block's side image has always had. It exists because that block is the designed hero-panel, so its image is usually the largest thing above the fold and the page's LCP element - lazy-loading it is exactly the cost the paragraph above describes, but flipping the whole site to eager to fix one hero is the wrong trade. Other image blocks stay governed by the switch alone.
+
 Module blocks render their own `<img>` tags in their own repos and do not consult this setting.
 
 ### Starter templates
