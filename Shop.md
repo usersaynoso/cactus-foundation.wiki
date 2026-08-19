@@ -4,6 +4,8 @@
 
 The shop lives at `/shop` on your site (`/shop/products/your-product` for a product, `/shop/categories/mugs` for a category, and so on).
 
+**Product page address.** If you would rather a product lived at the very top of your site - `/your-product` instead of `/shop/products/your-product` - flip **Product page address** in **Settings → Shop → General → SEO**. Only the product page itself moves; categories, collections, the cart and checkout all stay under `/shop`. The old address keeps working and quietly tells search engines where the page now lives (its canonical points at the new form), so nothing already shared, bookmarked or indexed breaks, and links you or your customers made years ago still land on the product. A page of your own with the same address always wins the spot - the shop only answers where nothing else does (technically: core resolves an info page first, then a module index, then a module's `publicRootSlug` claim; shop claims a bare slug only when the style is set to root and a product row carries that slug). The sitemap, menus, product grids, and the Google Shopping feed all follow the setting on their own.
+
 > **Where things live now.** The shop used to spread nine links across your sidebar, and each add-on you installed took another. It now takes two: **Catalogue** and **Sales**.
 >
 > - **Catalogue** - Products, Categories, Collections, and a tab for each catalogue add-on you have installed (Variations, Attributes, Add-ons, Filters, Reviews).
