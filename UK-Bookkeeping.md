@@ -136,6 +136,12 @@ call, and keeps a record of.
 **HMRC take up to ten working days**, and they do come back with questions. Do not
 leave this to the week your return is due.
 
+Before you apply, use **Have HMRC check the details we send** in Settings →
+Bookkeeping. HMRC run a checker for exactly this, and it answers in seconds
+rather than in ten working days. It only works against the practice service,
+which is where you should be at this point anyway. A clean result is worth
+screenshotting for the application.
+
 ---
 
 ## 11. Going live
