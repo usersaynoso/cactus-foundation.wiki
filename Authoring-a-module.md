@@ -756,6 +756,16 @@ Two request-scoped conventions make it work, both the same `cache()` slot trick 
 
 The provider runs inside `generateMetadata`, so everything it touches must be server-safe, and it must never throw for a malformed parameter - an unreadable pick means "no answer", never a broken page. Note the resolution order in shop's `generateMetadata`: park the search params, resolve the product (running the page resolver for a deep link), *then* ask this point - a provider asked before the deep link is recorded would answer for the wrong configuration.
 
+`shop.product-canonical-query` (`modules/shop/lib/product-canonical.ts`, shop v0.1.261) is the same shape again, answering a different metadata question: *do these query parameters name something worth indexing on its own?* Shop's `generateMetadata` normally emits the bare product URL as the canonical, which is right - option choices in a query string describe the same page, and folding them onto one address is the tag's job. It stops being right the moment a module both (a) publishes those addresses in the sitemap and (b) can say which of them resolve to a real, buyable thing. A provider returns the canonical query string for the configuration this request names, or null to decline, and shop keeps the bare URL. Its live consumer is `shop-variations`, whose `lib/sitemap.ts` lists one URL per enabled combination and whose provider hands back exactly the address that file published.
+
+Three rules make this point safe to answer, and they are the interesting part:
+
+- **Decline for a partial selection.** A half-chosen listing *is* the listing with some controls pre-set, and there is no end to the number of half-chosen addresses a crawler can invent. Only a complete combination that resolves to a real variation gets an address of its own.
+- **Answer from the thing, not from the request.** The variations provider spells its answer from the variation's own option values in display order, never from what was typed - so an alias value and a hand-reordered query string both fold onto the one address, which is what a canonical is for.
+- **Publish and declare from one function.** Both sides call `buildVariationQuery` in `lib/url-selection.ts`. A sitemap advertising one spelling while the page declares another is worse than having neither: the page would be disowning the exact URL the sitemap just recommended.
+
+Shop only asks the point when the request actually carries a query string, so an ordinary product page pays nothing for the mechanism existing.
+
 `shop.products-tabs` (`modules/shop/app/cactus-admin/shop/products/page.tsx`, shop v0.1.92) lets a module add a whole-page tab beside the built-in list on the Products admin page. Its live consumer is `shop-variations`, whose **Variations** tab lists every variation across the shop with per-product and missing-image/missing-file filters. Use it when a module has a *catalogue-wide* view that belongs next to Products rather than as its own sidebar entry.
 
 It is the simplest tab point of the lot, because there is no shared form to save into (unlike `shop.product-editor-sections`): a contribution is just a self-contained screen.

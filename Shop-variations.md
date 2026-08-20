@@ -253,6 +253,17 @@ Sharing is rather the point. Paste the address into WhatsApp or anywhere else th
 
 It plays nicely with the addresses that already existed. Every variation has always had a tidy link of its own (the one the basket uses), and those still work exactly as before - open one and every option is answered for you. Make a different choice on such a page and the address simply switches to the parent product's own address with your choices written on it, so what you copy always says what you're looking at. And the back button is left alone throughout: changing a colour never piles up history to click back through.
 
+### Every combination in your sitemap
+
+From **0.1.154**, each buyable combination is listed in your site's sitemap at its own address - the same readable one described above. So `?headrest=with-headrest&upholstery-colour=rivet-forge` is not merely a link a customer can share; it is a page search engines are told about and can send people straight to, arriving on the exact chair in the exact fabric.
+
+A few things worth knowing before you go looking at the numbers:
+
+- **Only whole combinations count.** A half-chosen address is the plain listing with a couple of controls pre-set, so it is left out. Switched-off variations are left out too, as are sold-out ones on a shop set to hide sold-out stock.
+- **It gets big.** A catalogue of a few hundred products with a colour chart each becomes tens of thousands of addresses. That is the intended effect, but it does mean search engines now have a great deal more of your shop to work through, and they may take their time deciding which of it deserves a place in results. Sitemaps have a hard ceiling of 50,000 addresses, so the module stops at 45,000 and says so in the deployment log rather than quietly producing a file nothing will read.
+- **The page now agrees with the sitemap.** A product page used to tell search engines that the plain listing was the real page and every configured address was just a copy of it. It still says that for a half-chosen address - but for a whole combination it now stands behind the address you are actually on. Typing the options in a different order, or using one of the alternative value names, still folds onto the one official address.
+- **The basket's own variation links are unchanged.** Those keep pointing at the plain listing as the real page, exactly as before.
+
 ## On your category pages
 
 A shopper scrolling a category sees a photo, a name and a price. What they don't see is that the chair comes in eleven colours, which is quite often the thing that would have made them click.
