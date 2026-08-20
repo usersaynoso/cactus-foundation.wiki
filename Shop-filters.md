@@ -121,6 +121,63 @@ So this module separates the two:
    block's settings (or a tag), pick columns, filter position, whether counts show and
    whether the Sort by dropdown appears.
 
+## Filter collections - a page of its own for a filtered view
+
+Shoppers search for "green office chairs", not for "office chairs, then colour, then
+green". A **filter collection** turns any filtered view into a page in its own right:
+the same products, the same panel, the filters you pick already ticked, at its own
+address with its own page title, description and intro.
+
+`/green-office-chairs` shows what `/shop/categories/office-chairs?colour=green` shows,
+but it is a page - so it can be linked to, shared, put in a menu, and found.
+
+**Admin > Shop > Catalogue > Filter Collections.**
+
+1. **Add a page.** Give it a name ("Green Office Chairs") and say what it starts from -
+   a category, a collection, a tag, or the whole shop. The address is made from the
+   name; you can change it, and an address already spoken for by a page or a product
+   quietly gets a number on the end rather than saving a page nobody can reach.
+2. **Tick what arrives ticked.** Every filter you have set up is offered, grouped as it
+   is on the panel. Tick Colour: Green and that is the page.
+3. **Write it up.** A short description sits under the heading. **Design the intro**
+   opens the full-screen page builder for the longer piece - the same builder your
+   product and category descriptions use.
+4. **Fill in the search bits.** Page title and description for search results, a
+   sharing picture, and a tick to keep the page out of search engines entirely if it is
+   only there to be linked to from a campaign.
+5. **Publish.** Until you do, only staff can see it, and it says so across the top.
+
+Published pages are added to your sitemap automatically, at their own address, unless
+they are marked as hidden from search.
+
+**Nothing is locked.** The panel is the ordinary panel: a shopper who lands on Green
+Office Chairs and unticks green sees every office chair, exactly as they would have on
+the category page. That is deliberate - a filter page is a good starting point, not a
+cul-de-sac.
+
+**The filters stay one set.** A collection only names a starting selection. Add a new
+colour to the Colour group next month and every page built on Colour picks it up with
+no revisiting.
+
+### How the pages look
+
+All filter collection pages share one design, so you build forty of them without
+designing forty layouts.
+
+Out of the box they arrive plain but working: breadcrumb, heading, your intro, the
+filter panel and grid. To dress them up, go to **Design > Layouts**, add a layout of
+type **Filters > Filter collection page**, and build the arrangement you want from
+three blocks:
+
+- **Filter Page: Heading** - the page's name, its short description and the trail back
+  to where its products come from.
+- **Filter Page: Intro** - whatever that page's own designed intro says. Pages with
+  nothing written yet simply leave no gap.
+- **Shop: Filters & Product Grid** - the usual grid. It needs no settings here: the
+  page tells it which products to start from and which filters to tick.
+
+Publish it and every filter collection wears it, present and future.
+
 ## Settings
 
 Under **Settings > Shop > Filters**:
@@ -161,6 +218,9 @@ you re-tick the new name in the picker.
 - Products with no variations can't match variation filters, so they hide once any filter
   is ticked. Rather the point, but worth knowing. Price bands and spec rules read the
   product itself too, so those still work for variation-less products.
+- On a filter collection page, unticking a preselected filter sticks: come back to the
+  page, refresh it, share the link, and it stays unticked. Arriving at the plain address
+  again is what puts the page's own starting selection back.
 - Filtering and pre-selection read Shop and Shop Variations' existing data and deep
   links. The photo behaviour uses a small contract the Shop module's card carousel
   offers for exactly this: the filter names which variations' pictures are allowed and
