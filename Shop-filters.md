@@ -84,6 +84,16 @@ So this module separates the two:
   **"Show N products"** button - the count updates live as filters are ticked - which
   drops the shopper back at the top of the results. Reduced-motion settings are
   respected.
+- **Sharing the bottom of a phone screen.** A live chat bubble parks itself in a
+  bottom corner and sits above more or less everything, which used to include the
+  filter controls: it covered most of the "Show N products" button, and all but a
+  sliver of the "Filter" button behind it. The open sheet now sits above the chat
+  bubble, as a panel demanding an answer should, and on phones the closed "Filter"
+  button has moved from the middle of the bottom edge to the left of it, well clear
+  of the corner - and nicely under a thumb while it is there. On tablets there is
+  room for both, so it stays in the middle. If you also use Quotes, a quote opened
+  from behind the sheet still comes up on top: the pecking order is quote, then
+  filter sheet, then chat.
 - The selection is mirrored into the page address, so a filtered view can be shared,
   bookmarked, or returned to with the back button.
 - **The cards dress for the occasion.** With Blue ticked, a product that comes in blue
