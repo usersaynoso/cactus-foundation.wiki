@@ -1,0 +1,250 @@
+# UK Bookkeeping
+
+Keep your books on your own site, and file your VAT return straight to HMRC from
+the same place you keep the receipts.
+
+---
+
+## 1. What this does, and what it does not
+
+**It does:** records what you spend and what you take, keeps the receipt with the
+entry, works out your VAT return from those records, and files it with HMRC. It
+keeps a frozen copy of every return you file, and it locks the entries behind a
+filed return so nobody can quietly change history.
+
+**It does not:** run payroll, track stock, or send invoices to your customers. It
+does not handle the Flat Rate Scheme, partial exemption, margin schemes or bad
+debt relief. It is not Making Tax Digital for Income Tax. It handles one VAT
+registration per site.
+
+The important bit: **you never type a VAT box figure.** Every one of the nine
+boxes is worked out from your entries, and there is no box on any screen you can
+type into. That is what HMRC means by digital links, and it is the whole reason
+this exists in the shape it does.
+
+---
+
+## 2. Before you start
+
+You will want:
+
+- Your VAT number.
+- To know whether you are on the standard scheme (VAT counts when you invoice) or
+  cash accounting (VAT counts when the money moves).
+- To know how often you file - usually every three months.
+- A Government Gateway login for the business, if you want to file from here.
+
+---
+
+## 3. Getting started without HMRC
+
+You do not need HMRC to start, and it is worth not bothering with them until you
+have seen this working.
+
+Go to **Settings → Bookkeeping** and fill in your business name, VAT number,
+scheme and how often you file, plus the date your first VAT period starts. Then
+open **Bookkeeping** in the sidebar and start recording.
+
+From here everything works except the actual filing: entries, receipts, the nine
+boxes, reports, exports, and marking a return as filed once you have sent it some
+other way. Most people run it like this for a few weeks first, and some people
+run it like this forever.
+
+---
+
+## 4. Why you need your own HMRC credentials
+
+Short and honest: Cactus is open source and you host it yourself, so we cannot
+ship a shared key. HMRC issues credentials to the business that runs the
+software, and that is you rather than us.
+
+It is about ten minutes of forms, then a wait. Do it well before a return is due.
+
+---
+
+## 5. Creating a Developer Hub account
+
+Register at HMRC's developer portal. You will get a confirmation email; click the
+link in it, set a password, and you land on an applications list which is empty.
+
+---
+
+## 6. Creating a sandbox application
+
+Create an application and name it after your site. Subscribe it to **VAT (MTD)**,
+version 1.0 - that is the only thing this module talks to.
+
+You will be given a **Client ID** and a **Client Secret**. The secret is shown
+once. Copy it somewhere safe before you leave the page; if you lose it you can
+issue a new one, but you cannot see the old one again.
+
+---
+
+## 7. The redirect URI
+
+HMRC needs to know exactly where to send people back to after they sign in.
+Register this, exactly:
+
+```
+https://<your-domain>/api/m/uk-bookkeeping/hmrc/callback
+```
+
+The settings tab prints the correct one for your site with a copy button next to
+it. Use that rather than typing it: a trailing slash, or `www.` where you have
+none, is enough for HMRC to refuse the connection with a message that will not
+tell you why.
+
+It does not contain your admin address, on purpose. Rename that whenever you like
+and this keeps working.
+
+---
+
+## 8. Putting the credentials on your site
+
+Add two environment variables to your hosting, then redeploy:
+
+- `HMRC_CLIENT_ID`
+- `HMRC_CLIENT_SECRET`
+
+Never paste them into a page, an email or a support ticket. They are not stored in
+your site's database and they are never shown back to you anywhere in the admin.
+If a secret leaks, revoke it on the Developer Hub and issue a new one.
+
+---
+
+## 9. Testing against the practice service
+
+HMRC runs a practice service - a complete copy of the real thing that files
+nothing. Create a **test user** on the Developer Hub and it hands you a fake
+Government Gateway login and a fake VAT number.
+
+Leave the environment set to the practice service in Settings, connect, fetch
+your obligations, and file a test return. An amber banner sits across every
+bookkeeping page while you are in practice mode, and it will not go away until you
+switch. That is deliberate: the one genuinely dangerous thing this software could
+let you do is believe you have filed when you have filed against a test service.
+
+---
+
+## 10. Applying for production access
+
+Once you are happy, apply for production credentials on the Developer Hub. They
+will ask what your software does, want a demonstration, and want evidence that you
+send fraud prevention headers correctly - which this module does on every single
+call, and keeps a record of.
+
+**HMRC take up to ten working days**, and they do come back with questions. Do not
+leave this to the week your return is due.
+
+---
+
+## 11. Going live
+
+Add the production Client ID and Secret to your hosting environment variables and
+redeploy. Switch the environment setting to the real service, then **reconnect** -
+production credentials mean a fresh sign-in, the practice connection does not
+carry over.
+
+Check the amber banner has gone, and that the VAT number and the obligations you
+can see are your real ones.
+
+---
+
+## 12. Filing a return
+
+Open **Bookkeeping → VAT returns** and pick a period. You will see all nine boxes,
+and you can expand any of them to see exactly which entries made that number and
+click through to each one.
+
+1. **Finalise.** This freezes the figures and takes a copy of the workings. You
+   can still reopen it.
+2. **Send it to HMRC.** Before anything is sent, the figures are worked out again
+   and compared with what you froze. Any difference at all stops the submission
+   and tells you which figures moved - so what goes to HMRC is provably what you
+   approved.
+3. **Keep the receipt.** HMRC give you a reference number, which is stored on the
+   period, and we email you a copy.
+
+That email is worth keeping. As well as the figures, it carries a **records
+fingerprint** - a short code worked out from every entry behind the return. It
+only stays the same for as long as those entries do. Sitting in your inbox, where
+this software cannot reach it, it is what would catch anyone quietly rewriting
+your history later.
+
+**Filed it somewhere else?** Use "I filed this somewhere else" instead. It records
+the fact and locks the entries exactly as if it had gone from here, which keeps
+your books honest even if production access never arrives.
+
+---
+
+## 13. Fixing a mistake
+
+Once a return is filed, everything on it locks and stays locked. There is no undo,
+by design, and it is enforced deep enough that no amount of clicking will get
+round it.
+
+Corrections are new entries in your current period. Open the locked entry, press
+**Post a correction**, and record what should have happened; it lands on the
+current return and is linked back to the original.
+
+HMRC let you put a mistake right on your next return when the net value of your
+errors is £10,000 or less, or is between £10,000 and £50,000 and no more than 1%
+of your box 6 sales figure. Above that they want telling separately, through their
+online error correction service. The VAT returns page keeps a running total of
+your corrections and tells you which side of the line you are on. Those thresholds
+are settings rather than fixed numbers, so if HMRC change them it is a quick edit
+rather than waiting for an update.
+
+---
+
+## 14. Keeping your records
+
+HMRC expect six years. Two things follow.
+
+**Your receipts are never tidied away.** The media clean-up that offers to remove
+unused files knows these are in use and leaves them alone. It also does not matter
+if somebody deletes one from the media library by hand - the download still works.
+
+**Take copies.** Under **Reports** there are spreadsheet exports of everything:
+entries, their lines, the evidence list, VAT periods and the full history log.
+Worth doing at year end, and the thing to do before you ever remove this module
+from your site - removing it takes its tables with it.
+
+---
+
+## 15. When something goes wrong
+
+**"Your HMRC connection has expired."** Connections last around eighteen months
+and then need renewing. Go to Settings → Bookkeeping and press Reconnect.
+Everything except filing carries on working meanwhile. You will also see this
+straight after restoring a backup onto a different site, which is expected -
+reconnect and carry on.
+
+**No obligations come back.** Either HMRC genuinely has nothing outstanding for
+that VAT number, or the VAT number is wrong, or the Government Gateway account you
+connected is not the one authorised for it. Check the number first.
+
+**HMRC refused the return.** Their own message is shown, along with a reference
+number they will ask for if you ring them. The period stays finalised and nothing
+has been filed, so nothing is lost - fix what they are complaining about and try
+again.
+
+**"HMRC says this period has already been filed."** Usually an earlier attempt
+reached them and the answer never got back to us. Press **Check with HMRC**: it
+asks what they are holding, and if it matches your figures exactly it tidies the
+record up here without sending anything again. If it does not match, it says so
+and changes nothing - that one needs a phone call rather than another button.
+
+**"Your records are not being protected."** A red banner meaning the safeguards
+that stop a filed return being edited are missing or switched off in your
+database. Redeploying your site puts them back. Until then, treat anything filed
+as unprotected, and if you did not switch them off yourself, find out who did.
+
+**A receipt will not upload.** PDFs, JPEGs, PNGs and WebP up to 15 MB. iPhone
+photos in HEIC format are refused with instructions - share the photo as a JPEG,
+or set Camera to Most Compatible. Files are checked against their actual contents
+rather than their name, so something renamed to `.pdf` is turned away.
+
+**"That date falls in a VAT period already filed."** Exactly what it says. Record
+it in the current period as a correction instead; the button to do that is right
+there.
