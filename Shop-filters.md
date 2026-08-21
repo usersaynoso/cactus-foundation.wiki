@@ -152,6 +152,15 @@ but it is a page - so it can be linked to, shared, put in a menu, and found.
 Published pages are added to your sitemap automatically, at their own address, unless
 they are marked as hidden from search.
 
+**Listing them all in one place.** Shop's **Collection Browser** block - the one behind
+an "all our collections" page - grows an **Include Filter collections** switch once this
+add-on is installed. Turn it on and your published filter collections appear on that
+page beside the shop's own collections, using the same tiles: name, short description
+and sharing picture, each linking to its own address. Drafts are left off, since a
+shopper following that link would only find a page they are not allowed to see. The
+tiles carry no product count, because working one out means running the whole filtered
+query for every page on the list, and that is a slow page for the sake of a number.
+
 **Nothing is locked.** The panel is the ordinary panel: a shopper who lands on Green
 Office Chairs and unticks green sees every office chair, exactly as they would have on
 the category page. That is deliberate - a filter page is a good starting point, not a
