@@ -1,7 +1,8 @@
 # UK Bookkeeping
 
-Keep your books on your own site, and file your VAT return straight to HMRC from
-the same place you keep the receipts.
+Keep your books on your own site, file your VAT return straight to HMRC from the
+same place you keep the receipts, and get a proper set of accounts and a
+corporation tax computation out of the same records at the end of the year.
 
 ---
 
@@ -10,21 +11,37 @@ the same place you keep the receipts.
 **It does:** records what you spend and what you take, keeps the receipt with the
 entry, works out your VAT return from those records, and files it with HMRC. It
 reads a bank statement - CSV or PDF - and ties it back to what you have already
-recorded, so you can see whether the two agree. It keeps journals for the things
-that are not money moving, and a director's loan account for money you put in and
-take out. It keeps a frozen copy of every return you file, and it locks the
-entries behind a filed return so nobody can quietly change history.
+recorded, so you can see whether the two agree. Behind all that it keeps one
+proper set of double-entry books, which is what lets it give you a profit and
+loss account, a balance sheet that adds up, a trial balance, and the full history
+of any single account down to the receipt. It keeps a register of your equipment
+and spreads the cost over the years you use it. It closes the year off when you
+are ready, and then works out your corporation tax and hands you every box number
+for the company tax return. It keeps journals for the things that are not money
+moving, and a director's loan account for money you put in and take out. It keeps
+a frozen copy of every return you file, and it locks the entries behind a filed
+return so nobody can quietly change history.
 
 **It does not:** run payroll, track stock, or send invoices to your customers. It
 does not handle the Flat Rate Scheme, partial exemption, margin schemes or bad
 debt relief. It is not Making Tax Digital for Income Tax. It handles one VAT
-registration per site. It does not work out anybody's tax, including on a
-director's loan - it shows you the position and points you at your accountant.
+registration per site. It does not work out anybody's personal tax, including on
+a director's loan - it shows you the position and points you at your accountant.
+
+**And it does not file your corporation tax return.** That is not an oversight.
+HMRC has an interface software can use to file a VAT return; it does not have one
+a small company can use to file its company tax return. So the module does all
+the working out and gives you every figure with the box number beside it, and the
+last step is copying those into HMRC's own online service, or handing the page to
+whoever does that for you.
 
 The important bit: **you never type a VAT box figure.** Every one of the nine
 boxes is worked out from your entries, and there is no box on any screen you can
 type into. That is what HMRC means by digital links, and it is the whole reason
-this exists in the shape it does.
+this exists in the shape it does. The corporation tax computation follows the
+same rule: every figure on it comes from something you can go and look at. What
+you type there is a judgement - "£340 of that lunch was entertaining a client" -
+never an answer.
 
 ---
 
@@ -109,6 +126,20 @@ what happens to them:
 
 Each sale is recorded once and once only, against its invoice number, so the
 shop can hand the same invoice over twice without it landing twice.
+
+**The invoice comes with it.** The shop's own PDF is filed against the entry as
+evidence, in Media under Bookkeeping with the rest of your receipts, so the
+document behind a sale is a click away when somebody asks. If it could not be
+printed at the time, the shop's order screen says so and its "send to the books
+again" button files it later.
+
+**A voided invoice takes its sale back out.** When the shop withdraws an
+invoice, the entry here goes with it - removed outright if the VAT return it
+belongs to is still open, since it was never a sale. If that return has already
+been filed, or the money has been matched to a bank line, the entry stays where
+it is and a reversing entry is recorded in the open period instead: that is a
+credit note, and it is the only way a filed return is ever put right. Nothing is
+quietly rewritten either way, and both are in the audit trail.
 
 Two things worth knowing. A sale dated inside a VAT period you have already
 filed cannot be posted - it would sit in a return nobody recomputes - so it is
@@ -234,6 +265,145 @@ position and not tax advice - check it with your accountant, whose job that is.
 
 Set your year end under **Settings → Bookkeeping**, since that is what the
 year-end position is worked out against.
+
+### Reports
+
+**Bookkeeping → Reports** has six tabs sharing one set of dates at the top, so
+you can move between them without losing your place.
+
+- **Profit and loss.** What you took, what it cost, and what was left, in the
+  order a set of company accounts puts them: turnover less cost of sales gives
+  gross profit, less the overheads gives operating profit, then the bits that
+  are not trading, then the tax. The same period a year earlier sits in the
+  column beside it, because "is that good?" is a question about last year.
+- **Balance sheet.** What the business owns, what it owes, and what is left over
+  as at the end of your dates. If it ever does not balance it says so, in red,
+  and tells you by how much - both sides come from the same entries, so that can
+  only happen if something has been changed in the database directly.
+- **Trial balance.** Every account with anything in it, debits one side, credits
+  the other, and the two totals that should agree. Mostly of interest to your
+  accountant, and the first thing they will ask for.
+- **Account history.** Every single thing that went to one account, oldest
+  first, with a running balance. You can get here by clicking any figure on the
+  profit and loss account, the balance sheet or the trial balance, which is
+  usually how the question "why is that number that?" gets answered.
+- **Who owes what.** Customers who have not paid you and suppliers you have not
+  paid, in age brackets, oldest at the top. Anything with no paid date against
+  it counts as outstanding.
+- **Take a copy.** Spreadsheet files of everything, one per kind of record.
+
+All of it is worked out from your entries and journals together, so a
+depreciation charge or a year-end adjustment shows up in exactly the same place
+a receipt does.
+
+### Equipment and other things you own
+
+**Bookkeeping → Assets** is for anything the business bought that it will still
+have next year: a van, computers, machinery, furniture. Two entirely separate
+things follow from owning one, and this screen handles both from a single entry.
+
+**For your accounts**, the cost gets spread over the years you use the thing
+for, which is called depreciation. You choose whether that is the same amount
+every year or a percentage of what is left, and at what rate - a quarter a year
+over four years is the usual sort of answer for equipment. Then run the
+depreciation for a period and it posts the lot as one journal. It only charges
+for the days you actually owned the thing, so a van bought in the last week of
+the year gets a week's worth rather than a year's, and it will not charge the
+same period twice.
+
+**For your tax**, the taxman ignores depreciation completely and gives capital
+allowances instead, on his own rules - which in the first year are usually a
+good deal more generous. What you have to tell it is which sort of allowance the
+thing qualifies for. If you are not sure, the annual investment allowance is the
+right answer for most things most of the time. Cars are the big exception: they
+always go in the special rate pool, whatever they cost.
+
+When you sell something, say so on this screen. That takes it out of the
+allowances pool, which is what the tax computation needs to know. The money
+coming in is an ordinary entry and should be recorded as one as well.
+
+### Closing the year off
+
+**Bookkeeping → Year end** is where you tell it what your financial years are.
+A financial year is not the same thing as a VAT quarter and does not have to line
+up with one: the VAT quarter decides what goes on a return, the financial year
+decides what goes on a set of accounts and on your company tax return.
+
+Add a year and it fills the dates in for you from the year end in your settings
+and the last year on the books. Pick one and you get the profit it made, the
+balance sheet at the end of it, and exactly what closing it would post, before
+you close anything.
+
+**Closing a year** does two things. It moves every income and cost balance into
+retained profit, so the new year starts from zero and last year's profit shows on
+the balance sheet where it belongs. And it freezes the year: nothing dated inside
+it can be added, changed or removed.
+
+That freeze is not the same as the one on a filed VAT return. A filed return is
+something you have told HMRC and its entries are locked permanently. A closed
+year is a decision you made and can unmake - your accountant finding something in
+March that belongs to the year to December is completely ordinary, and the answer
+is to reopen the year, post it, and close it again. Reopening takes the closing
+journal back out with it.
+
+Years close oldest first, for the sensible reason that the profit carried forward
+into a later year depends on the earlier one being right.
+
+### Corporation tax
+
+**Bookkeeping → Corporation tax** works out what your company owes and gives you
+every figure the company tax return asks for, with the box number beside it.
+
+Start a computation for a financial year and it works down the page the way an
+accountant would:
+
+1. **The profit in your accounts**, before tax.
+2. **Things added back.** Depreciation comes back on in full, because capital
+   allowances replace it. So does client entertaining, because it is simply not
+   allowed. Both of those happen on their own from what your accounts already
+   say. Anything else - a fine, a bit of a bill that was really personal - you
+   add as a named adjustment with a reason, and it appears on the computation
+   under that name.
+3. **Things taken out of the trade.** Bank interest and rent are taxed under
+   their own headings rather than as part of your trade, so they come out here
+   and go back in further down.
+4. **Capital allowances**, worked out from your asset register: the annual
+   investment allowance, full expensing, and what is written down off each pool.
+5. **Losses** brought forward from earlier years, used against this year's
+   profit.
+6. **The rates.** Under £50,000 of profit you pay 19%. Over £250,000 you pay
+   25%. Between the two you pay 25% less marginal relief, which works out
+   somewhere in between. If your financial year straddles the 1st of April the
+   two halves are worked out separately at their own rates, and both are shown.
+
+**The one thing worth being careful about is associated companies.** If the same
+people control another company - even a dormant one that has never traded - those
+two thresholds are shared between you, so £50,000 becomes £25,000 and tax starts
+biting a good deal sooner. The module cannot know about the other company, so it
+asks. Getting it wrong is the single most common way a small company's
+corporation tax comes out wrong.
+
+A period of account longer than twelve months is two tax periods, not one, and
+the module splits it for you. That happens to most companies in their first year
+and to anyone who has moved their year end. It means two returns, and missing the
+second one is how a penalty turns up for a return nobody knew about.
+
+Expand **the boxes to copy onto the return** at the bottom for the list, box
+number by box number. Mark the computation finished when you are happy with it
+and the workings freeze, so a computation you printed in June still reads the
+same in November.
+
+**It does not file it**, and it says so on the screen. The last step is yours or
+your accountant's.
+
+Some things are deliberately left out rather than half done: research and
+development relief, patent box, group relief, ring fence trades, Northern Ireland
+rates, loans to participators, structures and buildings allowance. Each of those
+is a specialism with its own extra pages, and a half-answer would look like an
+answer. You can still put any of them on the computation as a named adjustment,
+which records the figure with your reason beside it and leaves the working out to
+whoever knows it. As with everything else here, this is a computation and not tax
+advice - check it with your accountant, whose job that is.
 
 ---
 
