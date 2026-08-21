@@ -46,7 +46,9 @@ So this module separates the two:
 - **Live counts** next to each filter, recalculated as they tick (a tick never counts
   against its own siblings, so options don't vanish while you're choosing between them).
 - Ticks within a group widen the results (Blue *or* Green); ticks across groups narrow
-  them (Blue *and* Oak).
+  them (Blue *and* Oak), and where both ticks describe a variation, **the same
+  variation has to answer both**. Red and Leather asks for a red leather chair, not a
+  chair sold in red fabric and, separately, in black leather.
 - A **Selected** summary at the very top of the filter panel, above every group: one
   removable chip per tick, each naming the group it came from ("Seat colour Black"),
   so a shopper can see and undo what they have chosen without scrolling or opening a
@@ -198,6 +200,14 @@ the parent product's page with that combination pre-selected.
 Spec rules work the same way but read Product Attributes values instead, from the
 product itself or any of its variations. Spec and price matches don't swap the card
 photo - there is no single variation to borrow one from.
+
+Ticks in two different groups are checked against a single variation wherever they
+can be. A listing sold in red fabric and in black leather satisfies Red on one chair
+and Leather on another, so it is not a red leather chair and no longer answers both
+ticks at once. Filters that belong to the whole listing rather than to any one
+variation stay listing-wide: a price band, a sub-category, and a spec stamped on the
+parent product rather than on its variations. Those never rule a listing out on the
+grounds that some other variation carries them.
 
 Because rules match by name and label, they survive re-imports that recreate option rows.
 The flip side: rename an option value everywhere and the filter stops covering it until
