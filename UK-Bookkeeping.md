@@ -9,13 +9,17 @@ the same place you keep the receipts.
 
 **It does:** records what you spend and what you take, keeps the receipt with the
 entry, works out your VAT return from those records, and files it with HMRC. It
-keeps a frozen copy of every return you file, and it locks the entries behind a
-filed return so nobody can quietly change history.
+reads a bank statement - CSV or PDF - and ties it back to what you have already
+recorded, so you can see whether the two agree. It keeps journals for the things
+that are not money moving, and a director's loan account for money you put in and
+take out. It keeps a frozen copy of every return you file, and it locks the
+entries behind a filed return so nobody can quietly change history.
 
 **It does not:** run payroll, track stock, or send invoices to your customers. It
 does not handle the Flat Rate Scheme, partial exemption, margin schemes or bad
 debt relief. It is not Making Tax Digital for Income Tax. It handles one VAT
-registration per site.
+registration per site. It does not work out anybody's tax, including on a
+director's loan - it shows you the position and points you at your accountant.
 
 The important bit: **you never type a VAT box figure.** Every one of the nine
 boxes is worked out from your entries, and there is no box on any screen you can
@@ -87,15 +91,120 @@ Pressing Enter saves.
 
 ### Importing a bank statement
 
-**Bookkeeping → Import** reads a CSV from your bank - the common banks are
-recognised by their column headings, and anything else can be mapped by hand.
-Drop the file anywhere on the card, or choose it. Everything lands as a draft:
-nothing counts towards a VAT return until you have reviewed it and said so.
+First, tell it where your money sits. **Settings → Bookkeeping → Bank accounts**
+is where you add your current account, your card, or petty cash. A statement is
+imported *against* an account, so there has to be one before anything can come
+in.
 
-To review a batch, follow the link the import gives you (or filter the entries
-list to "Waiting for review"). Tick boxes appear when the list shows only
-drafts, so you can record or remove a whole statement's worth in one go - rows
-that look like copies of something already recorded arrive unticked.
+Then **Bookkeeping → Import**. Drop a statement anywhere on the card, or choose
+it.
+
+**A PDF works as well as a CSV.** Download the statement from your online
+banking as either and it will be read: the table is found by looking at where
+the columns sit on the page, the same way you would, so a bank we have never
+seen still works. What will not work is a photograph or a scan of a paper
+statement - there is no text in one of those to read, and it will say so rather
+than guessing. Password-protected PDFs are refused too; save an unprotected copy
+and import that.
+
+Where the statement prints its own totals, they are checked against what was
+read and shown back to you before anything is written: if the statement says
+£261.95 went out and we only found £185.46, a line was missed and you will see
+that on the screen rather than at the year end. The running balance down the
+right-hand side is checked line by line for the same reason.
+
+Then you review, one line at a time, and each one can go three ways:
+
+- **Record it as a new entry.** It becomes a draft, with a category suggested
+  from what you filed that name under last time. Drafts count towards nothing
+  until you have been through them.
+- **Tick it off against an entry I already have.** Most lines on most statements
+  are things you have already recorded, and entering them again is the commonest
+  way a set of books goes wrong. Where something in your books matches on amount,
+  and on date and name closely enough to be sure, it is offered - with the reason
+  it was offered, so you can disagree.
+- **Leave it alone.** Anything already brought in from an earlier statement
+  arrives set to this, so importing an overlapping range does not create January
+  twice.
+
+To review the drafts afterwards, follow the link the import gives you (or filter
+the entries list to "Waiting for review"). Tick boxes appear when the list shows
+only drafts, so a whole statement's worth can be recorded or removed in one go.
+
+### Reconciling
+
+**Bookkeeping → Reconcile** is the question "does what the bank says match what
+the books say", and it is worth asking every month rather than every year.
+
+The statement lines are kept exactly as the bank wrote them - that is the point,
+because once the bank's version has been thrown away the question cannot be
+answered. Each one is either ticked off against the entries that explain it, or
+still open. A line is only ticked off when the entries matched to it account for
+**all** of it, to the penny; a line that is half explained stays open and says
+so, because "£2 of this is unexplained" has a habit of turning out to be a
+£2,000 typo.
+
+Lines that genuinely need no entry - a transfer between two accounts you own,
+where the other side is already recorded - can be set aside with a note saying
+why.
+
+The top of the screen shows where you stand: what the bank last said the account
+held, how many lines nobody has explained, and how much they come to. It also
+tells you the other way round: entries in your books with no statement line
+behind them at all, which usually means the statement they belong to has not
+been imported yet.
+
+### Journals
+
+**Bookkeeping → Journals** is for the entries that are not money moving.
+Depreciation. A cost that belongs in this year but will not be billed until
+next. A bill paid in advance, part of which belongs to next year. Something
+posted against the wrong thing. Money a director put in or took out other than
+through the bank.
+
+A journal has two sides and they have to add up - the database refuses a posted
+one that does not, and says how many pounds apart the two sides are. There are
+starting points for the handful most small companies actually need, which fill
+in the wording and the two accounts and leave the amounts and the date to you.
+
+**A journal never touches a VAT return.** Nothing posted here reaches any of the
+nine boxes, under either scheme. Anything with VAT on it is a purchase or a sale
+and belongs under Entries, where the VAT return can see it. That is not a gap to
+be filled in later: "you never type a VAT box figure" is the promise the whole
+thing rests on, and a journal that could reach box 1 would be exactly such a
+figure.
+
+Once posted, a journal is put right by reversing it rather than by editing it -
+the same lines the other way round, on a date you choose. Both stay on the
+record, which is what an accountant expects to see.
+
+### The director's loan account
+
+**Bookkeeping → Director's loan** keeps track of money you have put into the
+company and money you have taken out that is not wages and not a dividend.
+
+Two things move it, and both show on the one statement: transfers between you
+and the company on a bank statement, coded to the director's loan category, and
+journals posted to the loan account.
+
+It is stated in words rather than in plus and minus signs, because which way
+round it is matters rather a lot:
+
+- **The company owes you.** The harmless direction. It can pay you back whenever
+  it has the money, and there is no tax on doing so.
+- **You owe the company.** The direction worth watching. If you still owe it at
+  the company's year end and have not repaid it within nine months and a day, the
+  company pays tax on it under section 455 and only gets that back once the loan
+  is repaid. Owing more than £10,000 at any point in the year can also be a
+  benefit in kind.
+
+The screen shows where the account stood at your last year end and what the
+dates mean, so it is a question you get asked in good time rather than one your
+accountant raises when it is too late to do anything. It is a summary of your
+position and not tax advice - check it with your accountant, whose job that is.
+
+Set your year end under **Settings → Bookkeeping**, since that is what the
+year-end position is worked out against.
 
 ---
 
@@ -297,10 +406,12 @@ unused files knows these are in use and leaves them alone. It also does not matt
 if somebody deletes one from the media library by hand - the download still works.
 
 **Take copies.** Under **Reports** there are spreadsheet exports of everything:
-entries, their lines, the evidence list, VAT periods, the frozen figures and
-workings of every filed return, the log of every call made to HMRC, and the full
-history log. Worth doing at year end, and the thing to do before you ever remove
-this module from your site - removing it takes its tables with it.
+entries, their lines, the evidence list, your journals and their lines, the
+ledger accounts, the bank statement lines as the bank wrote them, what each one
+was matched to, VAT periods, the frozen figures and workings of every filed
+return, the log of every call made to HMRC, and the full history log. Worth
+doing at year end, and the thing to do before you ever remove this module from
+your site - removing it takes its tables with it.
 
 Reports also show a **month-by-month** view of the range - money in, money out,
 profit and the VAT position for each month - alongside the profit and loss.
@@ -334,6 +445,32 @@ and changes nothing - that one needs a phone call rather than another button.
 that stop a filed return being edited are missing or switched off in your
 database. Redeploying your site puts them back. Until then, treat anything filed
 as unprotected, and if you did not switch them off yourself, find out who did.
+
+**"There is no readable text in that PDF."** The statement is a scan or a
+photograph of a paper one rather than a file downloaded from your online
+banking. There is nothing in it to read, so it is refused rather than guessed at.
+Download the statement itself from your bank, as a PDF or a CSV, and import that.
+
+**"That PDF is password protected."** Some banks send statements locked. Open it,
+save an unprotected copy, and import the copy.
+
+**"We could not find a table of transactions in that PDF."** Usually the file is
+a summary, a certificate of balance, or an annual statement of interest rather
+than the statement itself. If it genuinely is a statement, import the CSV
+version instead and say so - an unusual layout is worth knowing about.
+
+**The statement totals do not agree with what was read.** The import says so
+before writing anything. Check the lines on the screen against the PDF: it means
+a line was missed or a column was read wrongly. Importing the CSV from the same
+bank is the quick way past it.
+
+**"This journal does not balance."** The two sides have to add up to the same
+figure, and the message says how far apart they are. Save it as a draft if it is
+half typed - a draft can sit unbalanced for as long as you like.
+
+**A journal will not let you edit it.** Once posted it is put right by reversing
+it, not by editing it, so both what was posted and what took it back stay on the
+record. The Reverse button does the whole thing for you.
 
 **A receipt will not upload.** PDFs, JPEGs, PNGs and WebP up to 15 MB. iPhone
 photos in HEIC format are refused with instructions - share the photo as a JPEG,
