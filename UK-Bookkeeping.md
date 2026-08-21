@@ -106,6 +106,57 @@ you pick one it pre-fills the category their entries usually go under - a
 suggestion only, and it never overrides a category you have already chosen.
 Pressing Enter saves.
 
+### Categories
+
+Categories are the choices in the "What was it for" box on every entry, and
+twenty-odd of them arrive ready made, covering every box of the
+self-assessment pages. Most people never touch them.
+
+Add one when a cost is big enough, or regular enough, that you would rather see
+it on its own line in the reports than lumped in with everything else. Hosting
+and domain names are the usual example: they land in "Phone, stationery and
+office costs" by default, alongside the phone bill and the printer paper, which
+is correct but tells you nothing.
+
+**Settings → Bookkeeping → Categories** is where you do it. A new category needs
+three things:
+
+- **Name.** What you want to see in the list when you record something.
+- **Money in or money out.** Or either way, for the handful of things that go
+  both directions.
+- **Where it belongs on the accounts.** Which box of the tax return it counts
+  towards, in HMRC's own wording. Pick the one it would have gone in if you had
+  not given it a category of its own.
+
+That last one is the one that matters. A category is a way of seeing your own
+figures, not a way of changing them: splitting hosting out of office costs shows
+you what the site costs to run, and still adds up to exactly the same box 24
+total on the return. If you are not sure which to pick, pick the one the cost is
+sitting in today.
+
+New categories arrive at the bottom of their list. The arrows move one up or
+down, and the order you put them in is the order they appear in on every entry
+form, so it is worth putting a new one next to the thing it was split out of.
+
+**Change** renames a category, or moves one you made yourself to a different box
+if you filed it wrong to begin with. Renaming is safe at any time, on any
+category: entries already recorded follow the new name rather than keeping the
+old one.
+
+The ready-made ones keep the box they came with, and the dropdown is not offered
+for them. If yours needs to count somewhere else, put the ready-made one away and
+add your own filed where you want it. That is the better answer anyway: it leaves
+everything you have already recorded pointing at a category that still says what
+it always said, which is rather the point of keeping records for six years.
+
+**Put away** takes a category off the list without touching anything filed under
+it, which is what you want when a category has had its day. **Show the put-away
+ones** brings them back into view, with a button to put them back on the list.
+**Remove** only genuinely removes a category that nothing has ever been filed
+under and that did not arrive ready made. Anything else is put away instead,
+whatever the button says, because a return from six years ago can only explain
+itself if the categories it points at are still there.
+
 ### Sales handed over by your shop
 
 If this site also runs the Shop module and you have switched invoicing on there,
@@ -173,23 +224,16 @@ read and shown back to you before anything is written: if the statement says
 that on the screen rather than at the year end. The running balance down the
 right-hand side is checked line by line for the same reason.
 
-Then you review, one line at a time, and each one can go three ways:
+Then you look at what was read and bring it in. **You are not asked what any of
+it was for at this point.** Saying that about two hundred lines, in one sitting,
+before a single one of them is saved, is the job nobody finishes - and an import
+abandoned halfway has kept nothing at all. So importing keeps the bank's lines,
+exactly as the bank wrote them, and hands over to **Reconcile**, where they can
+be explained a few at a time, in any order, and in bulk where they are alike.
 
-- **Record it as a new entry.** It becomes a draft, with a category suggested
-  from what you filed that name under last time. Drafts count towards nothing
-  until you have been through them.
-- **Tick it off against an entry I already have.** Most lines on most statements
-  are things you have already recorded, and entering them again is the commonest
-  way a set of books goes wrong. Where something in your books matches on amount,
-  and on date and name closely enough to be sure, it is offered - with the reason
-  it was offered, so you can disagree.
-- **Leave it alone.** Anything already brought in from an earlier statement
-  arrives set to this, so importing an overlapping range does not create January
-  twice.
-
-To review the drafts afterwards, follow the link the import gives you (or filter
-the entries list to "Waiting for review"). Tick boxes appear when the list shows
-only drafts, so a whole statement's worth can be recorded or removed in one go.
+Anything already brought in from an earlier statement is recognised and left
+alone, so importing an overlapping range does not create January twice. The
+screen says how many that is before you commit to anything.
 
 ### Reconciling
 
@@ -204,9 +248,37 @@ still open. A line is only ticked off when the entries matched to it account for
 so, because "£2 of this is unexplained" has a habit of turning out to be a
 £2,000 typo.
 
-Lines that genuinely need no entry - a transfer between two accounts you own,
-where the other side is already recorded - can be set aside with a note saying
-why.
+Each line can go three ways, and every one of the three works on one line or on
+a whole selection at once:
+
+- **Tick it off against an entry you already have.** Most lines on most
+  statements are things already recorded - a supplier invoice, a sale - and
+  entering them again is the commonest way a set of books goes wrong. Where
+  something in your books matches on amount to the penny, and on date and name
+  closely enough to be sure, it is offered with the reason it was offered, so you
+  can disagree. Where two entries are equally plausible, nothing is offered at
+  all: a wrong match looks explained, so nobody ever looks at it again.
+- **Record it as a new entry.** The date, the name, the reference and the amount
+  come straight off the bank's own line, so the only thing to supply is what it
+  was for. The category comes pre-picked from what you filed that name under last
+  time. Entries are recorded properly unless you tick **Leave them for review**,
+  in which case they go in as drafts and reach no VAT return until you post them.
+- **Set it aside.** For the lines that genuinely need no entry - a transfer
+  between two accounts you own, where the other side is already recorded - with a
+  note saying why, because "why is this one ignored" is the question somebody
+  will ask in a year.
+
+**Doing a lot of them at once.** This is the point of the **Find** box. Type part
+of what the bank prints on your director's loan payments, tick the ones that come
+back (or tick the box in the table header to take the lot), choose the category
+once, and record them all in one go. The same works for a year of the same
+subscription, or a run of internal transfers to set aside together.
+
+If one line in a selection will not take what you chose - it is money in and the
+category is for money out, or its date falls inside a VAT return you have already
+filed - it comes back named, with the reason, beside the count of the ones that
+went through. One awkward line never strands the other thirty-nine, and it is
+never quietly skipped either.
 
 The top of the screen shows where you stand: what the bank last said the account
 held, how many lines nobody has explained, and how much they come to. It also
@@ -662,6 +734,17 @@ version instead and say so - an unusual layout is worth knowing about.
 before writing anything. Check the lines on the screen against the PDF: it means
 a line was missed or a column was read wrongly. Importing the CSV from the same
 bank is the quick way past it.
+
+**"3 lines were left alone" after coding a batch.** Every line that would not
+take what you chose is named underneath, with the reason. Usually one of three
+things: it is money in and the category is for money out (or the other way
+round), its date falls inside a VAT return you have already filed, or it was
+already explained. Deal with those few by hand; the rest went through.
+
+**"Nothing in the books is a sure enough match for this one."** Either there is
+genuinely nothing recorded for that amount, or there are two entries that fit
+equally well and guessing between them would do damage. Pick the right one
+yourself from the list on the line, or record a new entry from it.
 
 **"This journal does not balance."** The two sides have to add up to the same
 figure, and the message says how far apart they are. Save it as a draft if it is
