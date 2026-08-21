@@ -42,8 +42,31 @@ You do not need HMRC to start, and it is worth not bothering with them until you
 have seen this working.
 
 Go to **Settings → Bookkeeping** and fill in your business name, VAT number,
-scheme and how often you file, plus the date your first VAT period starts. Then
-open **Bookkeeping** in the sidebar and start recording.
+scheme and how often you file, plus the dates your first VAT period starts *and
+ends* - both are on your HMRC registration letter and in your VAT account.
+
+The end date matters more than it looks. HMRC ends every return period on the
+last day of a calendar month (quarterly filers sit in one of three "stagger
+groups": periods ending Mar/Jun/Sep/Dec, Apr/Jul/Oct/Jan or May/Aug/Nov/Feb),
+so the first period runs from the day your registration took effect to the end
+of your first stagger month, and is rarely a neat three months. Registering on
+10 July with periods ending in October gives a first period of 10 July to
+31 October; every period after that follows calendar months. If you leave the
+end date empty we assume the nearest month end, which is right for most people
+but can be a month out either way - HMRC's letter settles it.
+
+Each period is laid out with its due date: one calendar month and 7 days after
+the period ends (the 31 October period is due 7 December), which is also the
+day the payment must have cleared. Annual accounting differs - two months after
+the period ends - and any period matched to a real HMRC obligation shows HMRC's
+own due date instead.
+
+Changed the dates after periods were already laid out? Press **Lay out periods
+from my settings** on the VAT returns screen: untouched periods (open, nothing
+finalised or filed against them) are re-laid to match; anything with history is
+left exactly where it is.
+
+Then open **Bookkeeping** in the sidebar and start recording.
 
 The first tab is an **Overview**: where the VAT stands so far this period, when
 the next return is due and how many days you have, this month's money in and
@@ -96,7 +119,9 @@ link in it, set a password, and you land on an applications list which is empty.
 ## 6. Creating a sandbox application
 
 Create an application and name it after your site. Subscribe it to **VAT (MTD)**,
-version 1.0 - that is the only thing this module talks to.
+version 1.0, and to **Test Fraud Prevention Headers** - the first is the API this
+module files through, the second is what lets the settings tab ask HMRC to check
+the details we send before you apply for production access.
 
 You will be given a **Client ID** and a **Client Secret**. The secret is shown
 once. Copy it somewhere safe before you leave the page; if you lose it you can
@@ -125,10 +150,16 @@ and this keeps working.
 
 ## 8. Putting the credentials on your site
 
-Add two environment variables to your hosting, then redeploy:
+Paste the client ID and client secret into **Settings → Bookkeeping**, in the
+HMRC card - the same numbered steps are printed there, with links to the
+Developer Hub pages they happen on. Saving stores them with the site's other
+credentials (they are environment variables, `HMRC_CLIENT_ID` and
+`HMRC_CLIENT_SECRET`, managed exactly like the rest); they take hold on the
+next deployment, which the site will prompt you for. Storing them needs a site
+administrator - the form saves through the same door as every other credential.
 
-- `HMRC_CLIENT_ID`
-- `HMRC_CLIENT_SECRET`
+Running locally, environment variables come from `.env.local` instead: set the
+two names above and restart the dev server.
 
 Never paste them into a page, an email or a support ticket. They are not stored in
 your site's database and they are never shown back to you anywhere in the admin.
