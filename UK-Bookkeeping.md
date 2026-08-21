@@ -142,6 +142,31 @@ rather than in ten working days. It only works against the practice service,
 which is where you should be at this point anyway. A clean result is worth
 screenshotting for the application.
 
+### Checking it end to end
+
+Once your sandbox credentials are in and you have a test user, work through this
+in order. Each step proves the one after it is worth attempting.
+
+1. **Connect.** Settings → Bookkeeping → Connect to HMRC. Sign in as your test
+   user. You should land back on the settings page with the connection showing
+   as live and the test user's VAT number beside it.
+2. **Check the details we send.** The button described above. Aim for no errors;
+   warnings about values a website cannot see are expected and fine.
+3. **Fetch your obligations.** Bookkeeping → VAT returns → Refresh from HMRC.
+   Periods should appear with real due dates. If nothing arrives, the VAT number
+   is the first thing to check.
+4. **Record something** in the earliest open period, with a receipt attached.
+5. **Finalise it** and look at the nine boxes. Expand a couple and check the
+   entries listed are the ones you expect.
+6. **File it.** You should get a reference number back and an email receipt.
+7. **Try to edit the entry you just filed.** It should refuse, and offer you a
+   correction instead. If it lets you, stop and report it - that is the one
+   thing this software must never do.
+8. **Post that correction** and confirm it lands on the *next* period rather
+   than the one you just filed.
+
+Steps 1, 3, 6 and 7 are the ones worth repeating after any update.
+
 ---
 
 ## 11. Going live
