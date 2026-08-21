@@ -266,6 +266,65 @@ If you're on "hold everything" and the stock has actually arrived, take the prod
 
 ---
 
+## Invoices
+
+A receipt says what somebody paid. An invoice says who charged them, at what VAT rate, under what registration number, and against a number that has to stay unique for as long as the business exists. The shop has always printed the first. It can now raise the second.
+
+Invoicing is **off** until you switch it on, under **Settings → Shop → Invoices**. That is deliberate: turning it on is a decision about paperwork, not a display preference, and nobody should inherit one by updating.
+
+### Switching it on
+
+Tick **Raise invoices for orders**, then answer three things:
+
+- **When to raise one.** Completed, dispatched, paid for, or never (you raise each one yourself). Completed is the default: it is the point at which you have finished your side of the bargain. Whichever you pick, there is a button on every order too.
+- **What they are called.** Invoice numbers look like `INV-000123`. You choose the prefix; the running number comes from the database and cannot be edited, which is rather the point of it. Change the prefix whenever you like and future invoices follow it. Nothing already issued is renumbered, because renumbering issued invoices is not a thing a business may do.
+- **Payment terms.** Days from the invoice date until payment is due, printed as a "due by" date. Leave it at 0 if you are paid at the checkout, and no due date is printed at all.
+
+Then fill in your own details: business name, trading address, VAT registration number, company number, accounts email and phone. The VAT number is the one that matters. Without it the document is a bill rather than a VAT invoice, and a customer trying to reclaim the tax will be back in touch. The settings screen says so if you leave it empty.
+
+The wording boxes underneath - the heading, an opening line, how to pay, your terms, a footer line - are copied onto each invoice as it is raised. Editing them later changes what future invoices say and never rewrites paperwork you have already sent out.
+
+### Designing what it looks like
+
+The invoice is a layout, like the shop's other pages. **Appearance → Layouts → New**, pick **Invoice document**, and you get the same builder you use everywhere else with six blocks made for the job:
+
+| Block | What it prints |
+| --- | --- |
+| Heading | Your logo, the heading, the invoice and order numbers, the date and any due date |
+| From and to | Your details and registration numbers, who it is for, and the delivery address when it differs |
+| Items | What was bought, with product codes, options and an optional rate column |
+| Totals | Subtotal, discount, delivery, tax and the total |
+| Tax summary | Net, tax and gross at each rate. This is the block that makes it a VAT invoice |
+| Payment and terms | How to pay, your terms and the footer line |
+
+Every block takes a font of its own and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Three starters come with it: a standard invoice, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+
+You do not have to design anything to start. Until you publish a layout of your own, invoices print with the standard arrangement above.
+
+### On the order
+
+Open an order and there is an **Invoice** panel on the right, once invoicing is on. Before one exists it says when invoices go out on this shop, with a **Raise the invoice now** button beside it. After one exists it shows the number, the date, the total, **View**, **PDF**, and what the books made of it.
+
+An invoice is never edited. If one is wrong, press **Void**, say why, and raise a fresh one. The wrong one stays on file marked void, its number stays spent, and the reason you typed is what explains the gap to anyone who asks later. Voiding needs the shop manager permission; raising one needs only the order permission.
+
+### What the customer sees
+
+If **Show it to the customer on their own order page** is ticked, the invoice appears as a link on their order in their account, beside the printable receipt. The link is signed, so it works from an email without anybody signing in, and it carries nothing personal in the address itself.
+
+**Download PDF** prints the layout you designed through a real browser, so the PDF and the page cannot drift apart. If your hosting cannot run the printer, switch the PDF off and the on-screen invoice carries on regardless.
+
+### Sending it to your books
+
+If the **UK Bookkeeping** module is installed, every invoice raised is handed to it as income the moment it is raised, split by VAT rate, ready for the VAT return. Nobody types anything twice. There is nothing to switch on in the shop for this: it happens because the books are there.
+
+The books decide what to do with it, under **Settings → Bookkeeping → Sales from elsewhere on this site**: whether to take them at all, which category they are filed under, and whether they land as records or as drafts for somebody to look at first.
+
+Whatever the books say comes back onto the order's invoice panel in words - "Recorded as income of £1,872.00 in the books", or the reason it could not be. If it failed (the books were mid-VAT-return, say), press **Send to the books again** once the cause is sorted. Sending the same invoice twice never records the sale twice.
+
+One thing to know: a **refund** does not take the sale back out of the books on its own. A credit note is a separate document and a separate decision, so a refunded order needs a matching entry made in Bookkeeping by hand for now.
+
+---
+
 ## Discounts
 
 **Shop → Discounts** has two kinds:
