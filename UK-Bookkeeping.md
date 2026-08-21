@@ -89,6 +89,35 @@ you pick one it pre-fills the category their entries usually go under - a
 suggestion only, and it never overrides a category you have already chosen.
 Pressing Enter saves.
 
+### Sales handed over by your shop
+
+If this site also runs the Shop module and you have switched invoicing on there,
+every invoice the shop raises arrives here on its own, as income, split by VAT
+rate. Nobody types a sale in twice, and the rate split is the one the shop
+actually charged rather than one worked out again afterwards.
+
+**Settings → Bookkeeping → Sales from elsewhere on this site** is where you say
+what happens to them:
+
+- **Take sales handed over automatically.** On to start with. Switch it off if
+  you also bring the same money in from a bank statement, because counting a
+  sale twice makes a wrong return rather than an untidy one.
+- **File them under.** Sales and turnover unless you say otherwise. Any income
+  category you have made will do.
+- **Record them as.** Records straight away, or drafts for somebody to look at
+  before they count towards a return.
+
+Each sale is recorded once and once only, against its invoice number, so the
+shop can hand the same invoice over twice without it landing twice.
+
+Two things worth knowing. A sale dated inside a VAT period you have already
+filed cannot be posted - it would sit in a return nobody recomputes - so it is
+saved as a draft instead and left for you to put right as a correction in the
+open period. And a zero-rated sale is filed as zero-rated rather than exempt or
+outside the scope of VAT: all three carry no VAT, but only the shop's own tax
+table knows which it meant, and it only records the rate. If you sell something
+genuinely outside the scope, record that one by hand.
+
 ### Importing a bank statement
 
 First, tell it where your money sits. **Settings → Bookkeeping → Bank accounts**
