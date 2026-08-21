@@ -192,6 +192,27 @@ it is and a reversing entry is recorded in the open period instead: that is a
 credit note, and it is the only way a filed return is ever put right. Nothing is
 quietly rewritten either way, and both are in the audit trail.
 
+**A refund credits part of it back.** When the shop refunds something it raises a
+credit note, and that arrives here too. It is not treated as a void: the sale
+stood, most of it still stands, and nothing about it was wrong - what has changed
+is that some of the money has gone back, so that part is no longer turnover and
+the VAT inside it is no longer owed. The original entry stays exactly where it
+is and the credit is recorded against it, dated the day the money went back
+rather than the day of the sale, so a return you have already filed is never
+reopened. The rates are the ones the shop charged on the lines that were
+refunded, which on a mixed basket is not a proportion of anything - handing back
+the zero-rated half of an order and the standard-rated half are the same money
+and completely different VAT.
+
+The credit note's own PDF is filed against it as evidence, and each one is
+recorded once and once only against its credit note number.
+
+The one thing this refuses is crediting an invoice that was never handed over -
+if the sale is not here, there is nothing to correct, and filing the credit on
+its own would push turnover below what was actually sold. The shop's order
+screen says so and points you at its own "send to the books again" button for
+the invoice first.
+
 Two things worth knowing. A sale dated inside a VAT period you have already
 filed cannot be posted - it would sit in a return nobody recomputes - so it is
 saved as a draft instead and left for you to put right as a correction in the

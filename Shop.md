@@ -292,12 +292,14 @@ The invoice is a layout, like the shop's other pages. **Appearance → Layouts �
 | --- | --- |
 | Heading | Your logo, the heading, the invoice and order numbers, the date and any due date |
 | From and to | Your details and registration numbers, who it is for, and the delivery address when it differs |
-| Items | What was bought, with product codes, options and an optional rate column |
+| Items | What was bought, with options and an optional rate column. Product codes are off unless you turn them on |
 | Totals | Subtotal, discount, delivery, tax and the total |
 | Tax summary | Net, tax and gross at each rate. This is the block that makes it a VAT invoice |
-| Payment and terms | How to pay, your terms and the footer line |
+| Payment and terms | How to pay, your terms and the footer line, which sits centred unless you move it |
 
 Every block takes a font of its own and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Three starters come with it: a standard invoice, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+
+Two things the invoice leaves out on purpose. Your **business name in words** is printed only where there is no logo, since most logos have the name drawn into them already and printing it twice beside itself looks like a mistake - the Heading block will print it always, or never, if you would rather. And **delivery dates never appear on an invoice**. They belong on the confirmation email, where they are still a live question; an invoice is read months later by an accountant, by which time "by Wednesday the 2nd" is either history or wrong.
 
 You do not have to design anything to start. Until you publish a layout of your own, invoices print with the standard arrangement above.
 
@@ -306,6 +308,8 @@ You do not have to design anything to start. Until you publish a layout of your 
 Open an order and there is an **Invoice** panel on the right, once invoicing is on. Before one exists it says when invoices go out on this shop, with a **Raise the invoice now** button beside it. After one exists it shows the number, the date, the total, **View**, **PDF**, and what the books made of it.
 
 An invoice is never edited. If one is wrong, press **Void**, say why, and raise a fresh one. The wrong one stays on file marked void, its number stays spent, and the reason you typed is what explains the gap to anyone who asks later. Voiding needs the shop manager permission; raising one needs only the order permission.
+
+Voiding also tells your books, so the sale and the VAT on it come back out. See below.
 
 ### What the customer sees
 
@@ -321,7 +325,55 @@ The books decide what to do with it, under **Settings → Bookkeeping → Sales 
 
 Whatever the books say comes back onto the order's invoice panel in words - "Recorded as income of £1,872.00 in the books", or the reason it could not be. If it failed (the books were mid-VAT-return, say), press **Send to the books again** once the cause is sorted. Sending the same invoice twice never records the sale twice.
 
-One thing to know: a **refund** does not take the sale back out of the books on its own. A credit note is a separate document and a separate decision, so a refunded order needs a matching entry made in Bookkeeping by hand for now.
+**The invoice itself goes with it.** The books keep the PDF against the entry as evidence, so the document behind a line is a click away rather than a hunt through the shop. If the PDF could not be printed at the time, the panel says so and **Send to the books again** attaches it.
+
+**Voiding takes it back out.** Press **Void** and the books are told in the same breath: if the VAT return it belongs to is still open, the entry is removed outright; if that return has been filed, or the money has been matched to a bank line, the entry stays and a reversing entry goes into the open period, which is what a credit note is. Either way the panel says which happened. If the books were down at that moment, the button beside a voided invoice reads **Tell the books it is void** and says it again.
+
+---
+
+## Credit notes
+
+An invoice says what you charged. A credit note says how much of it you have since handed back. They are two documents and both belong in the file: a customer with a refund on their card statement and nothing on paper has nothing to give their own accountant, and a set of books still carrying the whole sale is a set of books paying VAT on money you no longer have.
+
+Credit notes are **on** wherever invoicing is on. **Settings → Shop → Invoices → Credit notes** if you would rather they were not, or want to change what they are called.
+
+### When one is raised
+
+Whenever a refund actually goes through. That covers all three ways money goes back: the **Refund** button on an order, approving a return request with the refund ticked, and the hourly tidy-up that settles a refund whose outcome was not confirmed at the time.
+
+Nothing is raised for a refund that failed or is still in flight - only money that has genuinely moved gets a document - and an order that was never invoiced has nothing to credit, so it gets nothing.
+
+Part refunds are the ordinary case, and the arithmetic is the point of the exercise. Send back one £261.60 chair from a £3,673.20 order and the credit note credits that £261.60, of which £43.60 is VAT, at the rate that chair was actually sold at. On a mixed basket each rate is credited at its own rate: handing back the zero-rated half of an order and the standard-rated half are the same money and completely different tax.
+
+### What they are called
+
+Credit note numbers look like `CN-000001`, and they run in a sequence of their own. They never borrow invoice numbers - an accountant who finds a gap in your invoice numbering deserves a better answer than "one of those was a refund".
+
+### What it looks like
+
+The same as your invoice, because it **is** your invoice layout. There is nothing else to design: the credit note is drawn by the same six blocks on the same **Invoice document** layout, so an afternoon spent on your letterhead does the job twice. It leads with its own number, names the invoice it credits underneath, prints no due date because nothing is due, and where an invoice says "Paid in full - thank you" this says the money has gone back. That last line is yours to word.
+
+Figures are printed as positive amounts under a "Credit note" heading, which is how a credit note is written and what your customer expects to read. A column of minus signs looks like a mistake.
+
+### What the customer sees
+
+Credit notes appear beside the invoice on their own order page in their account, and they get emailed a copy when one is raised - both switchable, the email under **Settings → Shop → Invoices → Credit notes** and the on-page link under **Who can see it**. The wording of that email lives with every other email on the site, under **Settings → Emails**. **Download PDF** works exactly as the invoice's does.
+
+### On the order
+
+A **Credit notes** panel appears on the order once there is something to show, listing each one with its number, the amount, the tax, the invoice it credits and what the books made of it. **View** and **PDF** beside each.
+
+There is no void here, and none coming. An invoice can be withdrawn because it may be wrong before anybody acts on it. A credit note follows money that has already left your account and arrived in somebody else's, and there is no document that undoes that - if one is raised in error the answer is to invoice again, which is what an accountant would tell you too.
+
+If a refund somehow has no credit note against it - the books were down, or credit notes were switched off at the time - the panel says so and offers **Raise the credit note**. Pressing it twice does not make two.
+
+### Sending it to your books
+
+If the **UK Bookkeeping** module is installed, every credit note goes to it as it is raised, split by VAT rate, and the sale is reduced by exactly that much. The original sale stays where it is - it did happen - and the credit is recorded against it in the period the money went back, which is what a credit note is and where it belongs. The books never date it back into a quarter you have already filed.
+
+The credit note PDF goes with it as evidence, exactly as the invoice does. What the books say comes back onto the panel in words, and **Send to the books again** repeats it if they were down. Sending the same credit note twice never credits the books twice.
+
+One thing the books will refuse: crediting an invoice they have never seen. If the sale was never handed over - invoicing was switched on after the fact, say - the panel says so and tells you to send that invoice to the books first. Filing a credit against nothing would push your turnover below what you actually sold, which is a worse fault than the one being fixed.
 
 ---
 
