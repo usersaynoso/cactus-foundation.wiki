@@ -117,6 +117,23 @@ for three things reads as all three rather than the first one.
 Entries recorded before this changed keep their wording: the text that sat at the
 top is handed down to the lines the first time you open one to edit it.
 
+**Buying something that lasts: tick the box on that line.** When you pick a
+capital category - "Equipment and other capital purchases" - a tickbox appears on
+that line saying **Put this one on the asset register**, ticked already. Leave it
+ticked and the purchase starts an entry under **Bookkeeping - Assets** for you to
+finish off later. Untick it if the line is a deposit or a part payment towards
+something that is already on the register.
+
+The tick is on the **line**, not on the entry, and each ticked line starts its
+own asset. A receipt with a desk and a chair on it is two things that wear out at
+their own pace, so it becomes two entries in the register, not one. The box of
+pens on the same receipt is not ticked and stays an ordinary cost.
+
+This matters more than it looks. A capital purchase that never reaches the asset
+register claims no capital allowances, so your corporation tax bill is bigger
+than it needs to be by roughly the cost of the thing - and nothing anywhere else
+on the site would ever have mentioned it.
+
 ### Categories
 
 Categories are the choices in the "Category" box on every line of an entry, and
@@ -457,9 +474,23 @@ same period twice.
 **For your tax**, the taxman ignores depreciation completely and gives capital
 allowances instead, on his own rules - which in the first year are usually a
 good deal more generous. What you have to tell it is which sort of allowance the
-thing qualifies for. If you are not sure, the annual investment allowance is the
-right answer for most things most of the time. Cars are the big exception: they
-always go in the special rate pool, whatever they cost.
+thing qualifies for. The six choices are spelled out on the screen with the case
+for picking each one, rather than hidden in a dropdown of phrases you would have
+to already understand: pick one, and only one. If you are not sure, the annual
+investment allowance is the right answer for most things most of the time. Cars
+are the big exception: they always go in the special rate pool, whatever they
+cost.
+
+**Purchases waiting to be finished off.** Anything you ticked as an asset when
+you recorded it appears in a panel at the top of this screen, with what it cost
+and who you bought it from already filled in from the receipt. All that is left
+is how to spread the cost and which allowances it qualifies for. Until you do
+that it sits there doing nothing at all: it is not depreciated and it claims
+nothing, because both of those are your judgement to make and the site will not
+make one up on your behalf. The count also shows on the overview page under
+"Waiting on you", which is the bit people actually look at. If you ticked
+something by mistake, "Not an asset after all" removes it and leaves the entry
+itself untouched.
 
 When you sell something, say so on this screen. That takes it out of the
 allowances pool, which is what the tax computation needs to know. The money
