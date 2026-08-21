@@ -106,9 +106,20 @@ you pick one it pre-fills the category their entries usually go under - a
 suggestion only, and it never overrides a category you have already chosen.
 Pressing Enter saves.
 
+**"What it was for" is asked on each line, not once at the top.** The top of the
+form is who it was with, when, and their invoice number; underneath, "What it was
+made up of" is where you say what you actually bought or sold. One line is
+usually plenty, but a receipt with a tank of fuel and a sandwich on it is two
+things, taxed differently, and one box at the top could only ever hold one of
+them. The entries list shows the lines folded into one line of text, so a receipt
+for three things reads as all three rather than the first one.
+
+Entries recorded before this changed keep their wording: the text that sat at the
+top is handed down to the lines the first time you open one to edit it.
+
 ### Categories
 
-Categories are the choices in the "What was it for" box on every entry, and
+Categories are the choices in the "Category" box on every line of an entry, and
 twenty-odd of them arrive ready made, covering every box of the
 self-assessment pages. Most people never touch them.
 
@@ -160,9 +171,17 @@ itself if the categories it points at are still there.
 ### Sales handed over by your shop
 
 If this site also runs the Shop module and you have switched invoicing on there,
-every invoice the shop raises arrives here on its own, as income, split by VAT
-rate. Nobody types a sale in twice, and the rate split is the one the shop
-actually charged rather than one worked out again afterwards.
+every invoice the shop raises arrives here on its own, as income, itemised.
+Nobody types a sale in twice, and the figures are the ones the shop actually
+charged rather than ones worked out again afterwards.
+
+**Itemised means itemised.** The entry lists what was on the invoice - each
+product with its quantity and stock code, and delivery as a line of its own -
+each one with its own "what it was for" and its own VAT rate, exactly as if you
+had typed it. An entry always comes to the penny what the invoice came to; where
+the shop cannot break something down that far, that part is filed by VAT rate
+instead. Older shops that do not send the detail yet are filed by VAT rate
+throughout, which is what everything did before, and nothing is lost by it.
 
 **Settings → Bookkeeping → Sales from elsewhere on this site** is where you say
 what happens to them:
@@ -203,6 +222,9 @@ reopened. The rates are the ones the shop charged on the lines that were
 refunded, which on a mixed basket is not a proportion of anything - handing back
 the zero-rated half of an order and the standard-rated half are the same money
 and completely different VAT.
+
+A credit note is itemised the same way the sale is: the entry names the things
+that were handed back, each as a negative line, rather than one lump per rate.
 
 The credit note's own PDF is filed against it as evidence, and each one is
 recorded once and once only against its credit note number.

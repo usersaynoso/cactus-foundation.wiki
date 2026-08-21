@@ -319,7 +319,9 @@ If **Show it to the customer on their own order page** is ticked, the invoice ap
 
 ### Sending it to your books
 
-If the **UK Bookkeeping** module is installed, every invoice raised is handed to it as income the moment it is raised, split by VAT rate, ready for the VAT return. Nobody types anything twice. There is nothing to switch on in the shop for this: it happens because the books are there.
+If the **UK Bookkeeping** module is installed, every invoice raised is handed to it as income the moment it is raised, ready for the VAT return. Nobody types anything twice. There is nothing to switch on in the shop for this: it happens because the books are there.
+
+What goes over is itemised: each product with its quantity and stock code, delivery as a line of its own, every one at the rate it was actually charged at. The books record it that way, so the entry reads as the list of what was sold rather than one lump per VAT rate, and it comes to the penny what the invoice came to. Credit notes go over itemised in the same way.
 
 The books decide what to do with it, under **Settings → Bookkeeping → Sales from elsewhere on this site**: whether to take them at all, which category they are filed under, and whether they land as records or as drafts for somebody to look at first.
 
