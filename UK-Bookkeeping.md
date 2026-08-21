@@ -45,10 +45,34 @@ Go to **Settings → Bookkeeping** and fill in your business name, VAT number,
 scheme and how often you file, plus the date your first VAT period starts. Then
 open **Bookkeeping** in the sidebar and start recording.
 
+The first tab is an **Overview**: where the VAT stands so far this period, when
+the next return is due and how many days you have, this month's money in and
+out, anything still waiting for review, and your latest entries. Every figure on
+it links to the screen where you can act on it.
+
 From here everything works except the actual filing: entries, receipts, the nine
 boxes, reports, exports, and marking a return as filed once you have sent it some
 other way. Most people run it like this for a few weeks first, and some people
 run it like this forever.
+
+### Recording entries
+
+The entry form suggests names you have dealt with before as you type, and when
+you pick one it pre-fills the category their entries usually go under - a
+suggestion only, and it never overrides a category you have already chosen.
+Pressing Enter saves.
+
+### Importing a bank statement
+
+**Bookkeeping → Import** reads a CSV from your bank - the common banks are
+recognised by their column headings, and anything else can be mapped by hand.
+Drop the file anywhere on the card, or choose it. Everything lands as a draft:
+nothing counts towards a VAT return until you have reviewed it and said so.
+
+To review a batch, follow the link the import gives you (or filter the entries
+list to "Waiting for review"). Tick boxes appear when the list shows only
+drafts, so you can record or remove a whole statement's worth in one go - rows
+that look like copies of something already recorded arrive unticked.
 
 ---
 
@@ -189,12 +213,17 @@ click through to each one.
 
 1. **Finalise.** This freezes the figures and takes a copy of the workings. You
    can still reopen it.
-2. **Send it to HMRC.** Before anything is sent, the figures are worked out again
-   and compared with what you froze. Any difference at all stops the submission
-   and tells you which figures moved - so what goes to HMRC is provably what you
-   approved.
+2. **Send it to HMRC.** You will be shown HMRC's declaration - that the
+   information is true and complete - and asked to agree before anything moves.
+   Then the figures are worked out again and compared with what you froze. Any
+   difference at all stops the submission and tells you which figures moved - so
+   what goes to HMRC is provably what you approved.
 3. **Keep the receipt.** HMRC give you a reference number, which is stored on the
    period, and we email you a copy.
+
+The VAT returns page can also show **Money with HMRC**: what HMRC says is owed
+and the payments it has received over the last year. Their figures, shown beside
+yours for comparison - never merged with them.
 
 That email is worth keeping. As well as the figures, it carries a **records
 fingerprint** - a short code worked out from every entry behind the return. It
@@ -237,9 +266,13 @@ unused files knows these are in use and leaves them alone. It also does not matt
 if somebody deletes one from the media library by hand - the download still works.
 
 **Take copies.** Under **Reports** there are spreadsheet exports of everything:
-entries, their lines, the evidence list, VAT periods and the full history log.
-Worth doing at year end, and the thing to do before you ever remove this module
-from your site - removing it takes its tables with it.
+entries, their lines, the evidence list, VAT periods, the frozen figures and
+workings of every filed return, the log of every call made to HMRC, and the full
+history log. Worth doing at year end, and the thing to do before you ever remove
+this module from your site - removing it takes its tables with it.
+
+Reports also show a **month-by-month** view of the range - money in, money out,
+profit and the VAT position for each month - alongside the profit and loss.
 
 ---
 
@@ -278,4 +311,16 @@ rather than their name, so something renamed to `.pdf` is turned away.
 
 **"That date falls in a VAT period already filed."** Exactly what it says. Record
 it in the current period as a correction instead; the button to do that is right
-there.
+there. On cash accounting the same applies to the date the money moved, not just
+the invoice date - a payment cannot land inside a return that has already gone.
+
+**"The scheme cannot simply be flipped."** Changing between standard and cash
+accounting is refused while an open VAT period already holds entries, because the
+changeover affects which return those entries land on. File the open period
+first, then change the scheme; periods that are still empty follow the new
+setting on their own.
+
+**The connection drops mid-filing.** If the line goes down while HMRC is being
+called, the page says so plainly and offers **Check with HMRC** - which asks what
+they are holding without sending anything again. Use that rather than pressing
+submit twice.
