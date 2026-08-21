@@ -289,6 +289,34 @@ a whole selection at once:
   note saying why, because "why is this one ignored" is the question somebody
   will ask in a year.
 
+### When the amount does not match: card payouts
+
+A card processor does not pay you what you invoiced. GoCardless and Square batch
+a day's takings into one payout, take their cut out of the middle of it, and net
+off any refunds as well. So a single line of £201.85 is two invoices worth
+£215.00, less a £10.00 refund, less £3.15 of fees - and it matches nothing, to
+the penny, because there is nothing to match.
+
+Nothing is offered for a line like that, on purpose. Press **It paid several
+invoices** on the line and pick the ones it covers. A running total sits
+underneath: what you have picked, what actually arrived, and the difference
+between them. Say what the difference was - **Bank and card charges**, already
+chosen for you - and settle it.
+
+What that does is record the fee as the expense it actually is: on the right
+category, deductible, and visible in your accounts, rather than quietly lost by
+matching an invoice at the wrong amount. Merchant fees are exempt from VAT rather
+than zero rated, so that is what is filled in.
+
+Refunds netted off a payout come out as a **minus** in the list, because that is
+how the bank saw it. Tick one and it pulls the total down.
+
+Nothing is guessed about which invoices make up a payout. Working that out from
+the total is the kind of arithmetic a machine is confidently wrong at, and a
+confidently wrong reconciliation is worse than none. If the picked entries and
+the difference do not add up to the line exactly, nothing at all is written - you
+get told, and the line is left as it was.
+
 **Doing a lot of them at once.** This is the point of the **Find** box. Type part
 of what the bank prints on your director's loan payments, tick the ones that come
 back (or tick the box in the table header to take the lot), choose the category
@@ -761,6 +789,15 @@ take what you chose is named underneath, with the reason. Usually one of three
 things: it is money in and the category is for money out (or the other way
 round), its date falls inside a VAT return you have already filed, or it was
 already explained. Deal with those few by hand; the rest went through.
+
+**A card payout matches nothing at all.** Expected: it is several invoices less
+the processor's cut, so it equals none of them. Use **It paid several invoices**
+on the line - see the section above.
+
+**"Those entries and that difference do not add up to this line."** The picked
+entries plus the difference did not come to what arrived, so nothing was written.
+Usually one of the entries is already partly matched to something else. Open it
+and look at what is already tied to it.
 
 **"Nothing in the books is a sure enough match for this one."** Either there is
 genuinely nothing recorded for that amount, or there are two entries that fit
