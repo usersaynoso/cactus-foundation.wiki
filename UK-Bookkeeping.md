@@ -117,6 +117,18 @@ for three things reads as all three rather than the first one.
 Entries recorded before this changed keep their wording: the text that sat at the
 top is handed down to the lines the first time you open one to edit it.
 
+**"Date it was paid" starts empty, and empty means not paid yet.** Fill it in
+when the money actually moves. Until you do, the entry counts as outstanding: it
+sits under **Who owes what**, aged from the invoice date, and it shows in what
+you are owed or what you owe on the balance sheet. Filling it in is what settles
+the entry and moves the money through a bank account.
+
+It used to arrive pre-filled with today's date, which meant a bill typed in on
+the day it landed recorded itself as already paid unless you noticed and cleared
+the box. If you have entries from before this changed that you have not actually
+paid, open them and clear the date - they will move onto **Who owes what** where
+they belong, and the bank figure they were wrongly taken out of goes back up.
+
 **"Paid from" says which account the money moved through.** It only appears once
 you have set up an account under **Settings → Bookkeeping → Bank accounts**, and
 it is set to your main current account until you say otherwise, which is where
