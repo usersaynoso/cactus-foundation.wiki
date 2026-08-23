@@ -287,7 +287,7 @@ lead-time wording is the honest thing to leave behind anyway.
 
 ## Setting it up
 
-Everything lives on the shop's **Tax & shipping** page - **Shop → Sales** in the
+Everything lives on the shop's **Tax & shipping** page - **Shop → Trading** in the
 admin sidebar, then the **Tax & shipping** tab across the top. (It used to have a
 sidebar link of its own; the old link still works.) Alongside the shop's own tax
 and shipping tab you get four more tabs:

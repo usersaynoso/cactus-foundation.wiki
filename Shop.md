@@ -6,10 +6,10 @@ The shop lives at `/shop` on your site (`/shop/products/your-product` for a prod
 
 **Product page address.** If you would rather a product lived at the very top of your site - `/your-product` instead of `/shop/products/your-product` - flip **Product page address** in **Settings → Shop → General → SEO**. Only the product page itself moves; categories, collections, the cart and checkout all stay under `/shop`. Each product then has exactly one address: the old `/shop/products/…` one stops existing and returns a not-found page, so there is no chance of the same product sitting at two addresses and search engines having to pick. Everything on your own site follows the setting on its own - the sitemap, menus, product grids, search results, reviews, the accessories panel and the Google Shopping feed - but anything pointing at the old address from **outside** your site (a link a customer bookmarked, an old post elsewhere, a search result not yet recrawled) will land on a not-found page, so it is worth switching deliberately rather than on a whim. If you use the site search, run a reindex afterwards so its results carry the new addresses. A page of your own with the same address always wins the spot - the shop only answers where nothing else does (technically: core resolves an info page first, then a module index, then a module's `publicRootSlug` claim; shop claims a bare slug only when the style is set to root and a product row carries that slug). The sitemap, menus, product grids, and the Google Shopping feed all follow the setting on their own.
 
-> **Where things live now.** The shop used to spread nine links across your sidebar, and each add-on you installed took another. It now takes two: **Catalogue** and **Sales**.
+> **Where things live now.** The shop used to spread nine links across your sidebar, and each add-on you installed took another. It now takes two: **Catalogue** and **Trading**.
 >
 > - **Catalogue** - Products, Categories, Collections, and a tab for each catalogue add-on you have installed (Variations, Attributes, Add-ons, Filters, Reviews).
-> - **Sales** - Orders, Cancellations & returns, Customers, Discounts, Reports, Tax & shipping, and Quotes if you have that module.
+> - **Trading** - Orders, Cancellations & returns, Customers, Discounts, Reports, Tax & shipping, Suppliers if you keep them, and Quotes if you have that module.
 >
 > Nothing was taken away and nothing moved house without leaving a forwarding address: every old link still works, it just carries you to the right tab.
 
@@ -217,7 +217,7 @@ There's no Save button on that tab, and that isn't an oversight: every add, remo
 
 ## Orders
 
-**Shop → Sales** is the screen you'll live on. Across the top sit four counters: how many orders are waiting on money, how many are paid and haven't gone out yet, how many are waiting on pre-order stock, and what you've taken in the last thirty days. The first three are buttons: click one and the list below shows exactly those orders, so "three to send" always turns into three orders and never four.
+**Shop → Trading** is the screen you'll live on. Across the top sit four counters: how many orders are waiting on money, how many are paid and haven't gone out yet, how many are waiting on pre-order stock, and what you've taken in the last thirty days. The first three are buttons: click one and the list below shows exactly those orders, so "three to send" always turns into three orders and never four.
 
 Refunds go back through whichever payment method the customer used automatically for Stripe and PayPal; bank transfer and cash refunds are a manual job outside Cactus, since there's no card or account to refund back to automatically.
 
@@ -779,13 +779,13 @@ Second, whether shoppers see it. Leave that off and the name is yours alone, sit
 
 Third, where the box appears: **Products only**, or **Products and variations**. The second option adds a column to the variations grid, which is what you want when the red ones come from one place and the blue ones from another. Products and variations both carry their own name, so a variation only shows one if you've actually filled it in - and if shoppers can see it, the line on the product page follows whichever one they've picked, falling back to the product's own if that particular variation hasn't got one.
 
-Switching the whole thing back off hides the Suppliers menu entry and the boxes, but keeps every supplier and every name you'd recorded, ready for when you change your mind. The same goes for narrowing the field back to products only: variation suppliers are left where they are, not scrubbed.
+Switching the whole thing back off hides the Suppliers tab and the boxes, but keeps every supplier and every name you'd recorded, ready for when you change your mind. The same goes for narrowing the field back to products only: variation suppliers are left where they are, not scrubbed.
 
 Supplier names travel with your product spreadsheet as well, in a **supplier** column on the products export and a **Supplier** column on the variations one, so you can fill in a hundred of them in a spreadsheet rather than one at a time. A spreadsheet exported before the field existed imports perfectly happily - a missing column leaves the names alone rather than wiping them.
 
 ### The Suppliers screen
 
-**Shop → Suppliers** is the address book behind that box. Each entry holds a name, your account number with them, the trade discount you're on, whether they're enabled or disabled, a contact person with their phone number, email address and postal address, and a notes field for everything that fits nowhere else.
+**Shop → Trading → Suppliers** is the address book behind that box. Each entry holds a name, your account number with them, the trade discount you're on, whether they're enabled or disabled, a contact person with their phone number, email address and postal address, and a notes field for everything that fits nowhere else.
 
 Two columns on the list are worked out for you rather than typed: how many products carry that supplier's name, and how many variations do. Handy for the moment somebody stops trading and you need to know how much of the shop that actually affects.
 
