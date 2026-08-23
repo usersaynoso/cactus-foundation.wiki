@@ -317,9 +317,13 @@ Voiding also tells your books, so the sale and the VAT on it come back out. See 
 
 ### What the customer sees
 
-If **Show it to the customer on their own order page** is ticked, the invoice appears as a link on their order in their account, beside the printable receipt. The link is signed, so it works from an email without anybody signing in, and it carries nothing personal in the address itself.
+If **Show it to the customer on their own order page** is ticked, the invoice appears as a link on their order in their account, beside the printable receipt. Clicking it saves the PDF straight away - somebody opening their own paperwork wants the file, not another page to save it from. The link is signed, so it works from an email without anybody signing in, and it carries nothing personal in the address itself.
 
-**Download PDF** prints the layout you designed through a real browser, so the PDF and the page cannot drift apart. If your hosting cannot run the printer, switch the PDF off and the on-screen invoice carries on regardless.
+Before an invoice has been raised, that spot says when one is coming - "Your VAT invoice will be available on completion of your order", or whichever moment you issue on. It saves the email asking where it is.
+
+**Download PDF** prints the layout you designed through a real browser, so the PDF and the page cannot drift apart. If your hosting cannot run the printer, switch the PDF off and the link goes back to the on-screen invoice, which carries on regardless.
+
+The **printable receipt** beside it opens in its own tab and prints as a receipt and nothing else: your site header, menu and footer come off the paper, which is what everybody assumed it did all along. The customer's order is still sitting where they left it when they're done.
 
 ### Sending it to your books
 
@@ -363,7 +367,7 @@ Figures are printed as positive amounts under a "Credit note" heading, which is 
 
 ### What the customer sees
 
-Credit notes appear beside the invoice on their own order page in their account, and they get emailed a copy when one is raised - both switchable, the email under **Settings → Shop → Invoices → Credit notes** and the on-page link under **Who can see it**. The wording of that email lives with every other email on the site, under **Settings → Emails**. **Download PDF** works exactly as the invoice's does.
+Credit notes appear beside the invoice on their own order page in their account - and, like the invoice, save as a PDF when clicked - and they get emailed a copy when one is raised - both switchable, the email under **Settings → Shop → Invoices → Credit notes** and the on-page link under **Who can see it**. The wording of that email lives with every other email on the site, under **Settings → Emails**. **Download PDF** works exactly as the invoice's does.
 
 ### On the order
 
@@ -503,6 +507,8 @@ Which does mean the shop's own tickbox is not the whole story: with accounts swi
 The useful part is what happens next: sign up with the same email address and the order they just placed joins the new account by itself, so their order history isn't empty on the day they make it. Orders are claimed this way only once the customer has confirmed their email address, for the obvious reason - anyone can type someone else's address into a sign-up form, and an unconfirmed match would hand over that person's order history and delivery addresses along with it. If you've turned email confirmation off in the Members settings, nothing is claimed.
 
 Anyone can look up an order's status without an account too, using their order number and the email address it was placed under.
+
+**Orders** and **Addresses & Phone Numbers** appear as tabs inside the customer's account, after **Account & Security**. If you've switched on **Put the whole account on one page** (under **Users → Settings → Account sections**), they come onto that page instead, in the same order the tabs run in, and the tabs scroll to them. An individual order still opens on a page of its own either way.
 
 ### Order updates by text message
 
@@ -720,6 +726,8 @@ The thank-you page used to be a heading, a bare list of items and a couple of gr
 It opens with the answer: a tick and a thank you by name, and one line saying where the confirmation email is going - which is the last moment anyone can spot a typo in their own email address. Then the order itself: every item with its picture, quantity, unit price and any choices made at the time, followed by a proper totals block that shows the discount and the coupon that earned it, the delivery charge and which service it was (free delivery says so out loud, rather than leaving a row missing), and the VAT. Underneath sit the delivery address, the delivery method and how it was paid - side by side on a computer, stacked on a phone. It prints sensibly too, since a receipt is one of the few web pages people genuinely do print.
 
 The page still says the right thing for every ending: paid, still clearing at the bank, waiting on a bank transfer you've asked them to make, or a payment that fell over. And it still waits with the shopper while a bank payment clears, announcing the moment it does.
+
+It also, quietly, reports the sale. Nothing in the shop knows or cares who is listening - if you have installed something that measures your site, such as [Google Tag](Google-Tag), it hears the order number, the total, the tax, the delivery, the coupon and every line, and does whatever it does with them. If you have not, nothing happens at all. An order is reported when it is paid, or when it has been placed on a bank transfer or cash and is waiting for the money; a payment still going through, or one that failed, is not reported. It is reported exactly once, however many times that page is refreshed or revisited.
 
 ### The slide-out basket
 

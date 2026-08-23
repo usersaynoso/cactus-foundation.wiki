@@ -1068,7 +1068,7 @@ Every decision is appended to `ConsentRecord` (append-only audit log). Current c
 
 ### Module contract
 
-Any module that sets non-necessary cookies **must** declare those categories in its manifest `cookieCategories` array, using the same key shape the banner enforces: lowercase, starting with a letter, letters/numbers/hyphens/underscores only (`live-chat`). It **must not** load tracking scripts unconditionally - use `loadIfConsented(category, fn)` to gate them. The admin consent banner editor surfaces the module's declared categories as one-click suggestions; a category worded loosely in a manifest is folded into a valid key there, with the module's wording kept as the label, so an older module still adds cleanly. See [Authoring a module](Authoring-a-module) for details.
+Any module that sets non-necessary cookies **must** declare those categories in its manifest `cookieCategories` array, using the same key shape the banner enforces: lowercase, starting with a letter, letters/numbers/hyphens/underscores only (`live-chat`). It **must not** load tracking scripts unconditionally - use `loadIfConsented(category, fn)` to gate them. The admin consent banner editor surfaces the module's declared categories as one-click suggestions; a category worded loosely in a manifest is folded into a valid key there, with the module's wording kept as the label, so an older module still adds cleanly. A manifest may also declare the long form - `{ "key": "analytics", "label": "Analytics", "description": "…" }` - so the accepted suggestion arrives with its description already written rather than as an unexplained switch on the visitor's banner. Where two modules suggest the same key, whichever brought a description wins. See [Authoring a module](Authoring-a-module) for details.
 
 A module whose visible UI is itself the processing - a chat launcher, a video embed, a map - should not merely gate the script behind the category, but **do none of the processing until the category is granted**. A visitor who has not answered the banner has no decision recorded, so the same check covers "has not chosen yet" and "chose no".
 
@@ -1077,6 +1077,47 @@ Rendering nothing at all is the safe default, but for a feature the visitor migh
 ### Known limitation
 
 Cactus can only gate scripts it injects itself. Third-party snippets pasted directly into page HTML (e.g. raw GA `<script>` tags) cannot be suppressed by this system. Document this to site operators.
+
+---
+
+## Conversion seam
+
+`lib/analytics/conversion.ts` is how one module tells another that something worth measuring happened - an order placed, a lead left, a quote asked for - **without either module knowing the other exists**. The shop must not depend on a measurement module being installed, and a measurement module must not depend on the shop. Both talk to core.
+
+### Announcing
+
+```ts
+import { announceConversion } from '@/lib/analytics/conversion'
+
+announceConversion({
+  type: 'purchase',              // 'purchase' | 'lead' | 'quote' | 'signup' | your own string
+  transactionId: order.number,   // supply wherever one exists - see dedup below
+  value: 249.5,                  // major units (pounds, not pence)
+  currency: 'GBP',               // ISO 4217, required whenever value is set
+  tax: 41.58,
+  shipping: 0,
+  coupon: 'SPRING10',
+  items: [{ id: 'SKU-1', name: 'Desk', quantity: 1, price: 249.5, variant: 'Oak, 1600mm' }],
+})
+```
+
+The field names are receipt-shaped rather than shaped after any one advertising platform. Translating into a platform's payload is the listening module's job, which is what lets a second one (Meta, Bing, plain server logging) listen on the same event with no change to core.
+
+### Listening
+
+```ts
+import { onConversion } from '@/lib/analytics/conversion'
+
+const unsubscribe = onConversion((c) => { if (c.type === 'purchase') /* … */ })
+```
+
+`onConversion` **replays anything announced before this listener existed**, then subscribes. That is not a nicety: a tag module loads its script asynchronously and will usually subscribe after the confirmation page has already announced the sale. The buffer lives on `window.__cactusConversions` rather than in module scope, because core, the announcing module and the listening module are three separate bundles and a module-scope array would be three arrays.
+
+### Dedup is core's job, not the listener's
+
+A conversion carrying a `transactionId` is announced **once**, in this visit and in every later one - the key is stored in `localStorage` (`cactus-conversions-seen`, most recent 40). A confirmation page that polls for a payment to settle, or that a shopper refreshes or bookmarks and returns to next week, therefore cannot count one order twice, and no listener has to remember to check. A conversion with no `transactionId` is never suppressed: without one there is nothing to tell two genuine events apart.
+
+If two copies of a listening block can end up on one page, the listener must claim its subscription globally (a `window` flag) rather than per component instance. Core dedupes announcements, not subscribers - two subscribers each receive the replay.
 
 ---
 
