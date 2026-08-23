@@ -323,7 +323,7 @@ Before an invoice has been raised, that spot says when one is coming - "Your VAT
 
 **Download PDF** prints the layout you designed through a real browser, so the PDF and the page cannot drift apart. If your hosting cannot run the printer, switch the PDF off and the link goes back to the on-screen invoice, which carries on regardless.
 
-The **printable receipt** beside it opens in its own tab and prints as a receipt and nothing else: your site header, menu and footer come off the paper, which is what everybody assumed it did all along. The customer's order is still sitting where they left it when they're done.
+The **printable receipt** beside it opens in its own tab and prints as a receipt and nothing else: your site header, menu and footer come off the paper, which is what everybody assumed it did all along. The customer's order is still sitting where they left it when they're done. It also says **"This is not a VAT invoice"** on the face of it, so nobody files the wrong piece of paper.
 
 ### Sending it to your books
 
