@@ -442,6 +442,18 @@ a whole selection at once:
   note saying why, because "why is this one ignored" is the question somebody
   will ask in a year.
 
+**Ticking a line off fills in two things on the entries behind it.** The date it
+was paid, and which account it was paid from - both taken from the bank's own
+line, and both only where the entry does not already say. A date you typed
+yourself is never overwritten. This matters because an entry with no paid date
+still shows as owed to the supplier however green the statement line looks, and
+on cash accounting its VAT stays out of your return until it says it was paid.
+
+**Deleting an entry puts its statement line back on the pile.** The line goes
+back to unexplained rather than staying ticked off against something that no
+longer exists. If you need to undo a match without deleting anything, open the
+line and use **Not that one** beside the entry.
+
 ### When the amount does not match: card payouts
 
 A card processor does not pay you what you invoiced. GoCardless and Square batch
