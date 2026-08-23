@@ -131,15 +131,25 @@ they belong, and the bank figure they were wrongly taken out of goes back up.
 
 **"Paid from" says which account the money moved through.** It only appears once
 you have set up an account under **Settings → Bookkeeping → Bank accounts**, and
-it is set to your main current account until you say otherwise, which is where
-every entry has always settled. Change it when the money came from somewhere
-else: the card, the petty cash tin, or a balance you hold with a supplier. On a
-sale it reads "Paid into" and means the same thing the other way round.
+a new entry starts on the first account in that list. Change it when the money
+came from somewhere else: the card, the petty cash tin, or a balance you hold
+with a supplier. On a sale it reads "Paid into" and means the same thing the
+other way round.
 
 Getting this right is what keeps the bank column honest. An invoice paid out of
 a prepaid balance never touched the bank, and saying so is the difference
 between a bank figure that matches your statement and one that quietly does
 not.
+
+The box used to start on "Main current account", which sounds like one of yours
+and is not: it is a built-in account that exists so entries have somewhere to
+settle before you have set any accounts up. Leaving the box alone therefore put
+the payment somewhere you never reconcile, and the balance sheet grew a **Bank
+current account** line for money that had actually left your real account. If
+you have entries from before this changed, the reports page now names them - it
+says how many there are and what they add up to - and the fix is to open each
+one and set the account it was paid from or into. An older entry keeps whatever
+it was saved with until you do; nothing is moved behind your back.
 
 **Changing the VAT rate re-splits the figure you typed.** Type a total and put
 the line on 20%, and the VAT comes out of that total: £20.00 becomes £16.67 plus
