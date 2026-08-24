@@ -572,9 +572,13 @@ Signing in joins the two baskets rather than picking a winner: whatever they'd p
 
 Changes are sent up as they're made, so a phone put in a pocket mid-shop has already saved. If two devices are open at once, the one being used wins, and the other picks the change up the next time it's brought back to the front.
 
-Guests carry on exactly as before, basket kept in their own browser, nothing sent anywhere. It's worth saying that a basket is a list of what somebody fancied, not a promise about the price: what things cost, what's in stock and what delivery comes to are all worked out fresh when the basket is opened and again at the checkout, so a basket left for a fortnight can't hold you to a fortnight-old price.
+Guests get the same safety net on the machine they're using. Their basket is kept on the shop as well as in the browser, so a cleared cache, a crashed tab or a browser having a tidy-up doesn't take the shopping with it. It doesn't hop between their devices - there's no account to hang it on and the shop has no business guessing - but it survives on the one they've got.
 
-There's nothing to switch on. If you've got [Members](Members) running, it's running.
+Nothing personal goes with it. The basket kept for a guest is a list of what they picked and nothing else: no name, no email, no phone number, no delivery address. Anything typed into the checkout stays in their own browser until they actually place an order. The shop sets one small cookie so it knows which basket is theirs, which is the shopping-basket cookie the cookie rules specifically say you don't have to ask about - and it earns that by doing nothing else. A guest basket nobody comes back to is thrown away after a couple of months.
+
+It's worth saying that a basket is a list of what somebody fancied, not a promise about the price: what things cost, what's in stock and what delivery comes to are all worked out fresh when the basket is opened and again at the checkout, so a basket left for a fortnight can't hold you to a fortnight-old price.
+
+There's nothing to switch on, for either kind of shopper. The account-to-account part needs [Members](Members) running; the rest is simply how baskets work now.
 
 ### Cancellations and returns
 
