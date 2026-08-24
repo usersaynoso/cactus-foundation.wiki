@@ -540,6 +540,25 @@ Unlike `publicBasePath` there is no uniqueness check to make: two modules may bo
 
 `publicBasePath` uniqueness is enforced twice: at build time (`generate-module-router.mjs` fails the build if two modules declare the same base) and at module-install time (`POST /api/admin/modules` rejects a colliding base, and also rejects one that matches an existing InfoPage slug). The reverse direction is enforced in the pages API: creating or renaming an `InfoPage` to a slug reserved by an installed module's `publicBasePath` (via `lib/modules/public.ts`'s `getInstalledPublicBasePaths()`) returns 409.
 
+## Scheduled work
+
+The site registers exactly **one** cron job with Vercel: `/api/cron/dispatch`, hourly, declared in a committed `vercel.json` at the repository root. Everything else core or a module wants scheduled hangs off that single tick.
+
+`vercel.json` has to be committed rather than generated. Vercel reads it when it **creates** a deployment, out of the pushed commit - so a `vercel.json` written during `npm run build` is written after the only moment anything would have read it. Core writes the file into an install's own repository as part of the core update (`lib/updates/core.ts`) and the module registry sync (`lib/modules/github.ts`), which is a one-off repair on the first sync after this shipped and a no-op afterwards. `isSkippedCorePath` keeps the generic core reconcile off it, so an upstream tag can never delete the install's copy.
+
+There is one entry rather than one per job because Vercel's Hobby plan allows two cron jobs per project. Core plus the shipped modules declare more than twenty, so a per-job list would stop a Hobby site deploying at all, and choosing two of them on the owner's behalf is not a decision core can make.
+
+`app/api/cron/dispatch/route.ts` is the dispatcher. On each tick it:
+
+1. Assembles the job list - core's own four (`CORE_CRON_JOBS` in `lib/cron/jobs.ts`) plus every installed module's manifest `cronJobs`, read from `Module.manifest`, which `scripts/sync-module-manifests.mjs` rewrites from the deployed `cactus.module.json` on every build. Modules in `failed` or `inactive` status are excluded, as they are from `modules.json`. A manifest entry pointing outside `/api/m/<module-name>/`, or carrying a schedule core cannot evaluate, is logged and skipped - it is never scheduled and never silently half-scheduled.
+2. Asks, per job, whether its expression would have fired since that job's `CronRun.lastRunAt` (`firedBetween` in `lib/cron/schedule.ts`, a five-field UTC matcher supporting `*`, numbers, ranges, lists and steps). Asking about the window rather than the current minute is what gives the same answer whether the dispatcher is woken hourly on a paid plan or once a day on Hobby. The lookback is capped at eight days, so a job missed for a month runs once, not thirty times.
+3. Runs the due jobs longest-waiting first, calling each with `Authorization: Bearer $CRON_SECRET` - the same header Vercel used to send, so no core or module cron route needed changing. `lastRunAt` is stamped **before** the call, so a job that hangs costs the ones behind it one tick rather than every tick for ever. The dispatcher stays inside Vercel's Hobby `maxDuration` ceiling of 60s and defers whatever it cannot reach to the next tick.
+4. Records the outcome on `CronRun` (`lastStatus`, `lastError`) and prunes rows for jobs that no longer exist.
+
+A job seen for the first time is **recorded, not run**: installing a module does not fire its cron immediately, and the first tick after this shipped does not fire every job on the site at once. Each starts on its own schedule from the following tick.
+
+The practical cost is that a schedule is honoured to the tick rather than to the minute - `30 6 * * *` runs at the 07:00 tick on a paid plan, and once a day on Hobby, which is all Hobby ever allowed.
+
 ## Info pages and the Puck builder
 
 Info pages (`InfoPage` model) always use the Puck builder. `bodyFormat` is always `'builder'` for new pages - the admin UI offers no markdown option. Legacy rows with `bodyFormat: 'markdown'` are auto-migrated to `'builder'` the first time they are opened in the admin editor (a PATCH is sent in the background; the public render still falls back to the markdown pipeline for any rows that haven't been migrated yet).
