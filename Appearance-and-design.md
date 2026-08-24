@@ -195,6 +195,10 @@ Your favicon is used for everything the site serves, not only its pages. Ask a b
 
 Changing the favicon takes up to an hour to show everywhere, since browsers hold on to tab icons rather firmly. A hard refresh hurries it along.
 
+### Your logo in emails
+
+Email programs are fussier than browsers. Gmail refuses to draw an SVG logo at all, and Outlook has never understood the WebP format your pictures are usually saved in - so a logo that looks perfect on your site can arrive as an empty space at the top of your order confirmations. Cactus now makes a plain PNG copy of your logo for emails on its own, the moment one is needed, and keeps it in step whenever you change your logo. Nothing to switch on and nothing to upload twice.
+
 Uploading a logo or favicon requires a media storage provider to be set up. See [Managing media](Managing-media) for how to set that up.
 
 ---
