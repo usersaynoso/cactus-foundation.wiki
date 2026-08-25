@@ -692,6 +692,34 @@ From shop 0.1.198 the blocks that used to take life as they found it carry setti
 - On the **product card**, the name and the short description can each be capped at one, two or three lines, so one long-winded product can't make its card twice the height of its neighbours; anything longer trims off with an ellipsis. The **badge** piece can switch each kind of badge - New, stock, trade - on or off individually, for shops that find "Low stock" a bit much on a browsing page.
 - The **related products** strip can lie down as a sideways-scrolling carousel instead of a grid, and the **you might also like** strip takes a cap on how many suggestions it offers.
 
+### Paging a long shelf
+
+A grid pointed at a big category does not have to put the lot on one page. **When there
+are more products than fit** offers a **Show more** button, **numbered pages**, or
+**load more as the shopper scrolls**, with **Products per page** deciding how many are on
+screen at a time. Leave it off and the grid shows the number you set and stops, exactly as
+it always did.
+
+Beneath that, **Where the later pages come from** decides how the extra products get to
+the shopper:
+
+- **Sent with the page** builds every product into the page when it loads, so paging
+  through them is instant. This is the default and it is right up to a couple of hundred
+  products.
+- **Fetched as the shopper reaches them** builds only the first page in and asks the shop
+  for the rest as they are needed. On a big shelf this is the difference between a page
+  that loads and one that does not - a live 432-product page was sending 14.6 MB before
+  it drew a single word.
+
+The trade with fetching as needed is that a search engine reads the page as it arrives,
+so only the first page of products is linked from it. Your sitemap still carries every
+product, so nothing is hidden from search - but on a shelf you rely on for internal links,
+weigh that up. And if a page fails to arrive, the grid says so and offers a **Try again**
+rather than quietly stopping.
+
+The same pair of settings appear on the **Filters & Product Grid** block, where filtering
+and sorting carry on working instantly either way - see [Shop filters](Shop-filters).
+
 ### The cart, your way
 
 The basket page is now designable too, from its own **Cart** sub-tab - it no longer has to make do with one fixed look. Out of the box it shows a ready-made design built around a new **Cart** block: the full working cart - items, quantities, a remove button, a coupon box, the running total and the checkout button - with a suggestions row underneath. Two other starters come with it: a **two-column** layout with the items on the left and suggestions in a sidebar, and a **card list** that puts each item in its own tidy card.
