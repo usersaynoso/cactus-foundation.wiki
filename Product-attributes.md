@@ -53,6 +53,10 @@ New pictures get their small copy made automatically the moment you set them on 
 
 The copies are ordinary files in your media library, filed beside their originals with `-small` on the name, so you can see them, and they move home together when you file an attribute into a group. Swap a value's picture and the old small copy is retired with it; the new picture gets its own.
 
+Each value shows **both** pictures on the attributes screen: the full one on the left, its small copy on the right. The one with a ring round it is the one the shop actually puts in front of customers on a product's options, which is normally the small copy and falls back to the full picture when there isn't one. A dotted empty square on the right means no small copy exists yet.
+
+Hover over either square and it tells you which of the two you're looking at, what it weighs, how many pixels across it is, and whether it's the one doing the swatch job. That's also where you'll find out *why* a value has no small copy: because the original is already small enough that a copy would save nothing, because the picture lives outside your media library and there's nothing to shrink, or because it simply hasn't been made yet - in which case the hover points you at **Make small copies**. Clicking the left-hand square still changes the picture, exactly as before; the small copy is made from whatever you choose, so there's nothing to pick on the right.
+
 Untick **Show in filters** to keep an attribute for your own reference without offering it on the shop. Deleting an attribute takes its values with it, and removes it from every product - so it asks first.
 
 ### Attributes with a lot of values
