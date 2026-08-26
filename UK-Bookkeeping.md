@@ -295,10 +295,34 @@ sitting with them under "Debtors and prepayments". If it ever goes below zero,
 either a top-up has not been recorded or an invoice has been billed to the wrong
 place.
 
-One thing worth checking on the first invoice: some overseas suppliers do not
-charge you UK VAT at all and print "reverse charge" instead. If yours does, pick
-**Services bought from overseas (reverse charge)** as the VAT treatment rather
-than the ordinary one, and the return works itself out from there.
+### When your supplier charges no VAT and you account for it yourself
+
+Some suppliers do not charge you UK VAT at all. An overseas one selling you
+software or advertising, and a UK builder working under the construction rules,
+both print **reverse charge** on the invoice and leave the VAT off it. That does
+not mean there is no VAT on the purchase. It means **you** account for it, on
+both sides of your own return: it goes in box 1 as owed and in box 4 as
+reclaimed, so it costs you nothing and the two cancel out.
+
+Pick the right one under **VAT treatment** on the entry - *Services bought from
+overseas (reverse charge)* or *UK reverse charge* - and three things follow on
+their own:
+
+- **The VAT box goes to nothing and stays there.** Nothing is what your supplier
+  charged you, so nothing is what the entry records. Your supplier is shown owed
+  what they actually invoiced, and the entry matches the payment on your bank
+  statement, which means it reconciles like any other.
+- **The total is what you paid.** Not what you paid plus VAT that never changed
+  hands.
+- **The rate still matters.** Set it to the rate the purchase *would* have been
+  at in the UK, which is nearly always the standard rate. Your return is worked
+  out from that, so a wrong rate here is a wrong figure in boxes 1 and 4.
+
+A receipt dropped on the **Receipts** tab is read for this too: an invoice
+carrying the words "reverse charge", the EU wording, or the construction wording
+is spotted and comes back with the treatment already set and the rate set to
+standard. As with everything else it reads, you can change it before it becomes
+an entry.
 
 ### Looking at a receipt you have attached
 
@@ -324,8 +348,9 @@ filed against anything. Drop invoices and receipts on it the moment they land -
 one at a time or forty at once - and forget about them.
 
 **What it makes of a PDF.** As each one arrives it is read: who it is from, their
-invoice number, the invoice date, the total, and whether there was VAT on it and
-how much. Everything it works out is shown on the card, and everything is a
+invoice number, the invoice date, the total, whether there was VAT on it and how
+much, and - where the invoice says so - whether it is one of the ones where your
+supplier charges nothing and you account for the VAT yourself. Everything it works out is shown on the card, and everything is a
 guess you can change. **Fix details** opens the lot for editing.
 
 Putting a name right is worth the ten seconds. It is not a chore because the
