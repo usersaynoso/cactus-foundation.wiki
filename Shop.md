@@ -321,18 +321,30 @@ The wording boxes underneath - the heading, an opening line, how to pay, your te
 
 ### Designing what it looks like
 
-The invoice is a layout, like the shop's other pages. **Appearance → Layouts → New**, pick **Invoice document**, and you get the same builder you use everywhere else with six blocks made for the job:
+The invoice is a layout, like the shop's other pages. **Appearance → Layouts → New**, pick **Invoice document**, and you get the same builder you use everywhere else with ten blocks made for the job:
 
 | Block | What it prints |
 | --- | --- |
+| Document style | Nothing of its own. Sets the colours, the spacing and the rule thickness for every other block at once |
 | Heading | Your logo, the heading, the invoice and order numbers, the date and any due date |
 | From and to | Your details and registration numbers, who it is for, and the delivery address when it differs |
+| Notice panel | A sentence of your own before the figures - how to pay, what the order was, when it falls due |
 | Items | What was bought, with options and an optional rate column. Product codes are off unless you turn them on |
 | Totals | Subtotal, discount, delivery, tax and the total |
 | Tax summary | Net, tax and gross at each rate. This is the block that makes it a VAT invoice |
-| Payment and terms | How to pay, your terms and the footer line, which sits centred unless you move it |
+| Payment and terms | How to pay and your terms, one under the other or side by side |
+| Footer | The line at the foot of company paperwork: where to find you, your company number and your VAT number |
+| Divider | A rule, for the gaps the blocks either side of it do not rule themselves |
 
-Every block takes a font of its own and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Three starters come with it: a standard invoice, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+Every block takes a font of its own and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Four starters come with it: a standard invoice, a **designed** one with all the above in place, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+
+**Start with Document style.** Drop it in once, anywhere, and it sets the accent colour used by the rule under the heading, the rule above the total, the bar down the side of the notice panel and the contact line in the footer - along with the shading behind the item table's column headings, how thick the accent rules are, whether corners are square or rounded, and how roomy the whole thing is. One field instead of the same field on six blocks. Leave any of them blank and that part keeps the look it had.
+
+Then the blocks themselves take the details: how big the heading and the logo are, which way round they sit, whether the rule underneath is a hairline or thick in your colour, whether the dates read as two ruled columns or one line each ("Issued 6 April 2026"), whether the invoice number sits in that list or on its own above it, whether your details or the customer's come first, whether the table headings sit on a shaded band, whether the total is simply bold or set large above an accent rule, and whether "How to pay" and "Terms" stack or sit side by side. Every label on the document is a text box - "Description" can read "Item", "Unit price" can read "Unit ex VAT".
+
+**Placeholders.** The Notice panel and the Footer are sentences you write, and they take placeholders in double braces so one wording covers every invoice: `{{INVOICE_NUMBER}}`, `{{ORDER_NUMBER}}`, `{{INVOICE_DATE}}`, `{{TAX_POINT}}`, `{{DUE_DATE}}`, `{{TOTAL}}`, `{{CUSTOMER_NAME}}`, `{{CUSTOMER_COMPANY}}`, `{{BUSINESS_NAME}}`, `{{BUSINESS_EMAIL}}`, `{{BUSINESS_PHONE}}`, `{{BUSINESS_ADDRESS}}`, `{{VAT_NUMBER}}`, `{{COMPANY_NUMBER}}` and `{{SITE_URL}}`. A placeholder with nothing behind it on a particular invoice disappears and takes its stray comma or full stop with it, so an order with no payment terms does not go out reading "due by ." One you have mistyped stays on the page instead, so you can see it on the sample invoice in the builder and fix it before anybody is invoiced.
+
+**The tax summary knows when to keep quiet.** Set it to appear only when there is more than one rate and a shop selling everything at 20% drops the table - the totals row already says "VAT at 20%", if you have asked it to. The table comes back on its own the first time an invoice carries two rates, with nobody having to remember.
 
 Two things the invoice leaves out on purpose. Your **business name in words** is printed only where there is no logo, since most logos have the name drawn into them already and printing it twice beside itself looks like a mistake - the Heading block will print it always, or never, if you would rather. And **delivery dates never appear on an invoice**. They belong on the confirmation email, where they are still a live question; an invoice is read months later by an accountant, by which time "by Wednesday the 2nd" is either history or wrong.
 
