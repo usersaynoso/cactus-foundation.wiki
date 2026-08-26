@@ -154,6 +154,12 @@ A fresh site starts with three to choose from - **Default Email** (logo, message
 
 Colour boxes take either a colour name from your Styles page (`primary`, `text`) or a plain hex code. The first is the better habit: change your site's colours and your emails follow.
 
+**Background patterns work here too**, with the caveats email always brings. The wrapper's own settings (click the page background, not a block) take a **Background pattern**, a **Pattern size** in pixels, and a **Background pattern in dark mode**. The pattern tiles behind the message card, in the email itself rather than only in the builder. Three things worth knowing before you reach for one:
+
+- The picture has to come from your media library, so it has an address the recipient's email program can actually fetch. A pattern is a background, and many email programs block images until the reader clicks "show images" - so treat it as decoration, never as something the message needs to make sense.
+- **Pattern size is a request, not a promise.** Outlook on Windows tiles the picture at its own natural size and ignores the setting entirely. Pick a picture that already tiles at roughly the size you want and the setting becomes a nicety rather than a necessity.
+- **The dark mode pattern only reaches some programs** - Apple Mail, Mail on iPhone and iPad, and Outlook for Mac. Gmail does its own thing with dark mode and shows the light pattern regardless. Setting one also tells those programs that you have handled dark mode yourself, so they stop applying their own automatic darkening to the rest of the email. That is usually what you want if you have gone to the trouble, but it is a change to the whole email, not just the pattern - leave the dark box empty and nothing about your emails changes.
+
 There is no Conditions tab on an email wrapper. Which email uses which design is set per email on the Templates tab, not by a page rule.
 
 ---
