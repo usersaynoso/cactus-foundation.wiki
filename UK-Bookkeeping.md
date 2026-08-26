@@ -361,9 +361,20 @@ few times: a name it could not place on their first invoice is one it knows by
 their third. It leaves anything you have corrected by hand alone unless you ask
 it twice.
 
-**Throw away** removes the receipt from the pile. The file itself stays in your
-media library - deleting somebody else's file on their behalf is not this
-module's business.
+**Throw away** removes the receipt from the pile, and asks one more question
+before it does: whether to delete the file itself as well.
+
+Left unticked - which is how it starts - only the receipt leaves the list, and
+the file stays in your media library exactly where it was. Tick it and the file
+goes from the library and from storage for good, which is not something that can
+be undone, so the box says so.
+
+Two things will stop it even when you have ticked the box, and it tells you
+which: the same file being evidence on another entry as well, and anything else
+on your site still pointing at it. In both cases the receipt still leaves the
+list and only the file is spared. Deleting from the media library also needs
+permission to do that - if you have not got it, you are told before anything is
+removed rather than afterwards.
 
 ### Sales handed over by your shop
 
