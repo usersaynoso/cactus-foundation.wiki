@@ -294,7 +294,10 @@ Advanced Shipping handles that on its own, with nothing to switch on:
 - **Until the money arrives**, the order shows each item's delivery as a lead
   time instead of a date - "Standard Delivery - 5 working days from when your
   payment reaches us" - on the thank-you page, in the customer's account, and in
-  your admin. No date is promised, because none can be.
+  your admin. No date is promised, because none can be. If the shop sends
+  proforma invoices, the same lead time is printed against every line on the
+  proforma, which is where the person deciding whether to pay actually reads it
+  (see [Shop](Shop) → Proforma invoices).
 - **The moment the payment lands** - you marking a transfer received, or the bank
   confirming an authorised payment has cleared - every line is re-dated from that
   day and reads as a proper date again. The confirmation email only goes out at

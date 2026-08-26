@@ -326,7 +326,8 @@ The invoice is a layout, like the shop's other pages. **Appearance → Layouts �
 | Block | What it prints |
 | --- | --- |
 | Document style | Nothing of its own. Sets the colours, the spacing and the rule thickness for every other block at once |
-| Heading | Your logo, the heading, the invoice and order numbers, the date and any due date |
+| Site Logo | Your letterhead. This one is not the shop's block but the site's own, the same one your header uses |
+| Heading | The heading, the invoice and order numbers, the date and any due date |
 | From and to | Your details and registration numbers, who it is for, and the delivery address when it differs |
 | Notice panel | A sentence of your own before the figures - how to pay, what the order was, when it falls due |
 | Items | What was bought, with options and an optional rate column. Product codes are off unless you turn them on |
@@ -336,17 +337,23 @@ The invoice is a layout, like the shop's other pages. **Appearance → Layouts �
 | Footer | The line at the foot of company paperwork: where to find you, your company number and your VAT number |
 | Divider | A rule, for the gaps the blocks either side of it do not rule themselves |
 
-Every block takes a font of its own and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Four starters come with it: a standard invoice, a **designed** one with all the above in place, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+Every block takes a font of its own, a size in points for each run of text it prints, and its own labels, so an invoice can be made to look like your letterhead rather than like everyone else's. Four starters come with it: a standard invoice, a **designed** one with all the above in place, one with the tax rate against every line for a shop selling at more than one rate, and a plain one.
+
+**Your logo is its own block.** It used to be a switch on the Heading block; it is now the site's own **Site Logo**, dropped above the heading, which means it can be moved, resized, nudged, given a different picture for this document, or left off altogether without touching anything else. It takes the logo from **Settings → Identity**, so replacing the logo there changes every invoice, including old ones - which is what you want, since nobody reprints a two-year-old invoice hoping to see the old mark on it.
+
+**If you designed your invoice before this changed**, your published layout has a Heading block that no longer prints a logo, and no Site Logo block yet. Open the layout, drag **Site Logo** in above the heading, and publish. Nothing else moves.
+
+**Sizes in points.** Every run of text on the document has a size box beside it, measured in points the way printed paperwork is: the heading, the invoice number, the dates, the addresses, the registration lines, the table's column headings, the item rows, the product codes, the options under a line, the totals, the total itself, the tax summary, the payment wording, the notice panel and both lines of the footer. Leave a box empty and that text keeps the size it has always had, so an invoice you were happy with stays exactly as it was. Typing 9 into the small print and 11 into the item rows is how you get a long order onto one page.
 
 **Start with Document style.** Drop it in once, anywhere, and it sets the accent colour used by the rule under the heading, the rule above the total, the bar down the side of the notice panel and the contact line in the footer - along with the shading behind the item table's column headings, how thick the accent rules are, whether corners are square or rounded, and how roomy the whole thing is. One field instead of the same field on six blocks. Leave any of them blank and that part keeps the look it had.
 
-Then the blocks themselves take the details: how big the heading and the logo are, which way round they sit, whether the rule underneath is a hairline or thick in your colour, whether the dates read as two ruled columns or one line each ("Issued 6 April 2026"), whether the invoice number sits in that list or on its own above it, whether your details or the customer's come first, whether the table headings sit on a shaded band, whether the total is simply bold or set large above an accent rule, and whether "How to pay" and "Terms" stack or sit side by side. Every label on the document is a text box - "Description" can read "Item", "Unit price" can read "Unit ex VAT".
+Then the blocks themselves take the details: how big the heading is and which side it sits on, whether the rule underneath is a hairline or thick in your colour, whether the dates read as two ruled columns or one line each ("Issued 6 April 2026"), whether the invoice number sits in that list or on its own above it, whether your details or the customer's come first, whether the table headings sit on a shaded band, whether the total is simply bold or set large above an accent rule, and whether "How to pay" and "Terms" stack or sit side by side. Every label on the document is a text box - "Description" can read "Item", "Unit price" can read "Unit ex VAT".
 
 **Placeholders.** The Notice panel and the Footer are sentences you write, and they take placeholders in double braces so one wording covers every invoice: `{{INVOICE_NUMBER}}`, `{{ORDER_NUMBER}}`, `{{INVOICE_DATE}}`, `{{TAX_POINT}}`, `{{DUE_DATE}}`, `{{TOTAL}}`, `{{CUSTOMER_NAME}}`, `{{CUSTOMER_COMPANY}}`, `{{BUSINESS_NAME}}`, `{{BUSINESS_EMAIL}}`, `{{BUSINESS_PHONE}}`, `{{BUSINESS_ADDRESS}}`, `{{VAT_NUMBER}}`, `{{COMPANY_NUMBER}}` and `{{SITE_URL}}`. A placeholder with nothing behind it on a particular invoice disappears and takes its stray comma or full stop with it, so an order with no payment terms does not go out reading "due by ." One you have mistyped stays on the page instead, so you can see it on the sample invoice in the builder and fix it before anybody is invoiced.
 
 **The tax summary knows when to keep quiet.** Set it to appear only when there is more than one rate and a shop selling everything at 20% drops the table - the totals row already says "VAT at 20%", if you have asked it to. The table comes back on its own the first time an invoice carries two rates, with nobody having to remember.
 
-Two things the invoice leaves out on purpose. Your **business name in words** is printed only where there is no logo, since most logos have the name drawn into them already and printing it twice beside itself looks like a mistake - the Heading block will print it always, or never, if you would rather. And **delivery dates never appear on an invoice**. They belong on the confirmation email, where they are still a live question; an invoice is read months later by an accountant, by which time "by Wednesday the 2nd" is either history or wrong.
+One thing the invoice leaves out on purpose: **delivery dates never appear on an invoice**. They belong on the confirmation email, where they are still a live question; an invoice is read months later by an accountant, by which time "by Wednesday the 2nd" is either history or wrong.
 
 You do not have to design anything to start. Until you publish a layout of your own, invoices print with the standard arrangement above.
 
@@ -381,6 +388,52 @@ Whatever the books say comes back onto the order's invoice panel in words - "Rec
 **The invoice itself goes with it.** The books keep the PDF against the entry as evidence, so the document behind a line is a click away rather than a hunt through the shop. If the PDF could not be printed at the time, the panel says so and **Send to the books again** attaches it.
 
 **Voiding takes it back out.** Press **Void** and the books are told in the same breath: if the VAT return it belongs to is still open, the entry is removed outright; if that return has been filed, or the money has been matched to a bank line, the entry stays and a reversing entry goes into the open period, which is what a credit note is. Either way the panel says which happened. If the books were down at that moment, the button beside a voided invoice reads **Tell the books it is void** and says it again.
+
+---
+
+## Proforma invoices
+
+Somebody orders three desks on bank transfer. Their accounts department will not release the money without a document to file against it, and you cannot give them a VAT invoice, because a VAT invoice is a record of a payment and nobody has paid. The order sits there. Everybody waits.
+
+A **proforma invoice** is the document that unblocks that. It says what is owed, how to pay it, and how long each item takes once the money lands - and it says on its face that it is not a VAT invoice, so nobody tries to reclaim the tax on it. The real invoice still follows, in its own time, with its own number.
+
+Proformas are **off** until you switch them on: **Settings → Shop → Invoices → Send a proforma invoice on orders nobody has paid yet**. It is a switch of its own, not a sub-setting of invoicing - a shop can send proformas without invoicing anything, and the other way round.
+
+### Which orders get one
+
+Any order settled by hand: bank transfer, cash, and anything else where the money arrives later rather than at the checkout. Cards and the like are paid at the moment of ordering, so there is nothing to send a request for payment about.
+
+The proforma stays available after the money arrives, and restates itself as paid. A buyer who paid last spring still has it in their filing, and taking the link off them at the moment it cleared would be a strange thing to do to somebody's paperwork.
+
+### What is on it
+
+- **Numbered with the order number**, not an invoice number. It is not an invoice, so it does not eat one - a gap in your invoice numbering is a question you would rather not be asked.
+- **Your trading details and your VAT registration**, exactly as they appear on your invoices. Same business, same paper.
+- **How to pay**, taken straight from whatever you have written for that payment method on the **Payments** tab. The proforma, the thank-you page and the "here is how to pay" email therefore quote the same account details, and editing them in one place changes all three.
+- **Lead times against every line.** This is the one place they appear on paperwork, and deliberately: an unpaid line reads "5 working days from when your payment reaches us" rather than a date, because nothing is dispatched before it is paid for and a date would be a promise from a starting gun that has not fired. It needs the **Advanced Shipping** module to have anything to say; without it the lines simply carry their options as usual.
+- **Terms saying the clock has not started.** Your own words, in **Settings → Shop → Invoices → Proforma invoices**. The default says nothing is dispatched and no lead time begins until payment clears, which is the thing customers most often assume the opposite of.
+- **"This is not a VAT invoice"**, in the panel at the top, in whatever words you choose.
+
+Unlike an invoice, a proforma is **not frozen**. An invoice is a record of a day and is kept exactly as it was issued; a proforma is a live request against an order that can still change, so it is drawn fresh every time it is opened and always shows what is actually owed today.
+
+### Designing it
+
+Its own layout, under **Appearance → Layouts → Shop → Proforma document**. The same blocks your invoice is built from, so if you have laid one out you already know how - and there is a **Standard** and a **Designed** template to start from, exactly as there is for the invoice.
+
+It is a separate layout on purpose. The two documents disagree in half a dozen places at once, and editing the request-for-payment should never be able to disturb the document your accountant reads.
+
+The written blocks take one extra placeholder here: `{{PROFORMA_NOTICE}}`, which is the "this is not a VAT invoice" line from your settings. On an invoice it prints nothing at all, so it cannot go astray.
+
+Until you make a layout of your own, proformas print with the standard arrangement.
+
+### Where it turns up
+
+- **On the thank-you page**, under the bank details, as **Download your proforma invoice**.
+- **On the customer's own order page**, beside the printable receipt.
+- **Attached to the "we have your order, here is how to pay" email**, as a PDF. This is the one that matters: that email is what gets forwarded to whoever actually presses the button at the bank, and a file they can file beats a link they have to click. Switch it off in settings if you would rather it did not.
+- **On the order in the admin**, as a **Proforma** card with **View** and **PDF** - handy when somebody rings up asking for it again.
+
+Every link is signed, so it works from a forwarded email without anybody signing in, and it carries nothing personal in the address itself. If printing a PDF is not possible on your hosting, switch **Offer PDF downloads** off and every link falls back to the on-screen copy.
 
 ---
 
