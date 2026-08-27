@@ -92,7 +92,6 @@ Under **Appearance → Layouts → Quotes** you get two designable layouts.
 | Quote: Who it is between | The same, with your own trading address and details beside theirs |
 | Quote: From | Your own trading name, address and details on their own, to place where you like |
 | Quote: To | Who it is for on its own, with whatever they wrote |
-| Quote: Page number | "Page 2 of 3". Only says anything on a PDF footer layout - see below |
 | Quote: Notice panel | A sentence of your own before the figures - how long the price holds, and what to do about it |
 | Quote: Items | The list, with optional pictures and product codes |
 | Quote: Totals | Subtotal, any delivery or service charges, tax, total |
@@ -124,7 +123,7 @@ Then the blocks take the details: how big the heading is and which side it sits 
 
 **Page settings: paper, margins and scale.** Open the quote layout and click nothing, and the panel on the right is the sheet itself: paper size, portrait or landscape, a margin for each of the four edges, the scale everything prints at, and whether backgrounds and shading print at all. These apply to the PDF and to printing the page from your own browser, so the two finally agree. Deliberately the same settings the shop's invoice uses - a quote and the invoice it becomes end up in the same folder on somebody's desk.
 
-**A footer on every page, not just the last one.** The Footer block on the document prints once, after the last line - fine on a one-page quote and no use on a five-page one. So there is a layout type of its own: **Appearance → Layouts → New → Quote PDF footer**. Whatever you put there is printed into the bottom margin of every page of the PDF. Two starters: page numbers alone, and a company footer with your registration small print and the page number under a rule. The **Quote: Page number** block only works here - it is filled in by the thing doing the printing, which is the only thing that knows how many pages there were. If the footer comes out cramped, give the page a deeper bottom margin. Nothing is published for you: no footer layout means the PDF looks exactly as it did.
+**A footer on every page, not just the last one.** The Footer block on the document prints once, after the last line - fine on a one-page quote and no use on a five-page one. The repeating footer for this isn't a quote setting at all: it's the shop's own **PDF footer** layout (**Appearance → Layouts → New → PDF footer**, under Shop), and this module reuses it, so the quote that turns into an order carries the same footer the invoice does rather than a second one you'd have to keep in step. Design it once under Shop and it covers invoices, credit notes, proformas and quotes together. If it comes out cramped, give the quote's page a deeper bottom margin under its own page settings. Nothing is published for you: no footer layout means the PDF looks exactly as it did.
 
 **Quote request page** is where the checkout used to be. Two blocks - the shopper's list and the form - with a one-column and a two-column starter.
 

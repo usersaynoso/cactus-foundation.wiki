@@ -354,7 +354,7 @@ These used to be boxes you typed a number of points into. They are menus of pixe
 
 **Page settings: paper, margins and scale.** Open the invoice layout and click nothing, and the panel on the right is the sheet itself: paper size (A4, A5, A3, Letter, Legal, Tabloid), portrait or landscape, a margin for each of the four edges, and the scale everything prints at. Set the scale to 80% and a five-page order becomes a four-page one; leave it at 100% and nothing moves. You can also turn backgrounds and shading off entirely, which your ink budget may thank you for. These apply to the PDF **and** to printing the page from your own browser, so the two finally agree.
 
-**A footer on every page, not just the last one.** The Footer block on the document itself prints once, after the last line - which is right on a one-page invoice and no use at all on a four-page one. So there is a second layout type: **Appearance → Layouts → New → Invoice PDF footer**. Whatever you put there is printed into the bottom margin of every page of the PDF. Two starters: page numbers on their own, and a company footer with your registration small print and the page number under a rule. The **Page number** block is the one that counts the pages, and it only works here - it is filled in by the thing doing the printing, which is the only thing that knows how many pages there were.
+**One footer, on every page, on everything.** The Footer block on the document itself prints once, after the last line - fine on a one-page invoice, no use on a four-page one. So there is a separate layout, **Appearance → Layouts → New → PDF footer**, printed into the bottom margin of every page of the PDF. Design it once and it covers the lot - invoices, credit notes, proformas, and quotes too, if you have that module. Two starters: page numbers on their own, and a company footer with your registration small print and the page number under a rule. The **Page number** block is the one that counts the pages, and it only works here - it is filled in by the thing doing the printing, which is the only thing that knows how many pages there were.
 
 Two things worth knowing. The footer sits **in the bottom margin**, so if it comes out cramped, give the page a deeper bottom margin in the page settings. And nothing is published for you: no footer layout means the PDF looks exactly as it did.
 
@@ -443,7 +443,7 @@ It is a separate layout on purpose. The two documents disagree in half a dozen p
 
 The written blocks take one extra placeholder here: `{{PROFORMA_NOTICE}}`, which is the "this is not a VAT invoice" line from your settings. On an invoice it prints nothing at all, so it cannot go astray.
 
-It has page settings and a PDF footer of its own too - **Appearance → Layouts → New → Proforma PDF footer** - so a proforma can be on different paper, at different margins, with a different footer from the invoice that follows it.
+It has page settings of its own too, so a proforma can be on different paper or at different margins from the invoice that follows it. The **PDF footer** is the same one your invoice uses - one footer, designed once, on every document you send.
 
 Until you make a layout of your own, proformas print with the standard arrangement.
 
@@ -478,7 +478,7 @@ Credit note numbers look like `CN-000001`, and they run in a sequence of their o
 
 ### What it looks like
 
-The same as your invoice, because it **is** your invoice layout - page settings, PDF footer and all. There is nothing else to design: the credit note is drawn by the same six blocks on the same **Invoice document** layout, so an afternoon spent on your letterhead does the job twice. It leads with its own number, names the invoice it credits underneath, prints no due date because nothing is due, and where an invoice says "Paid in full - thank you" this says the money has gone back. That last line is yours to word.
+The same as your invoice, because it **is** your invoice layout - page settings and all, and the same shared **PDF footer** too. There is nothing else to design: the credit note is drawn by the same six blocks on the same **Invoice document** layout, so an afternoon spent on your letterhead does the job twice. It leads with its own number, names the invoice it credits underneath, prints no due date because nothing is due, and where an invoice says "Paid in full - thank you" this says the money has gone back. That last line is yours to word.
 
 Figures are printed as positive amounts under a "Credit note" heading, which is how a credit note is written and what your customer expects to read. A column of minus signs looks like a mistake.
 
