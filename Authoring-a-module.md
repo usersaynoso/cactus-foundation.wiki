@@ -352,6 +352,52 @@ A module with its own public "listing" and "single item" pages (Directory's cate
 | `types[].label` | yes | Sub-tab label (e.g. "Category"). |
 | `types[].starterImport`/`starterExport` | no | Module-relative path (no extension) and named export of a `() => Array<{id, name, description, data}>` function providing starter templates for this type. Omit if you don't want to ship any starters. |
 | `types[].editorPreview` | no | `{ "className"?: string, "maxWidth"?: number }`. Only for a **block-internal** layout type - one your own surface stamps into a container of its own rather than rendering as a whole page. Describes that container so the standalone editor and the preview page can reproduce it. See below. |
+| `types[].pageSettingsImport`/`pageSettingsExport` | no | Module-relative path (no extension) and named export of a `{ fields, defaultProps, before }` object giving this type **page settings** - the root-level fields the layout editor shows with nothing selected. See below. |
+
+### Page settings: `pageSettingsImport` / `pageSettingsExport`
+
+Some settings belong to the sheet rather than to any block on it. A PDF's paper
+size, its margins and the scale it prints at are the worked example: no block
+draws them, and putting them on one block would mean an owner who deleted that
+block lost the page.
+
+Declare an export shaped like Puck's own root config and core hands it to both
+the editor and the published render:
+
+```json
+{ "key": "shopInvoice", "label": "Invoice document",
+  "pageSettingsImport": "./lib/doc-page-settings", "pageSettingsExport": "shopDocPageSettings" }
+```
+
+```tsx
+export const shopDocPageSettings = {
+  fields: { pageSize: { type: 'select', label: 'Paper', options: [...] }, /* … */ },
+  defaultProps: { pageSize: 'a4' },
+  before: ShopDocPageStyle,   // optional
+}
+```
+
+- `fields` and `defaultProps` are ordinary Puck root config. The values land in
+  the layout's `builderData.root.props`, where your own server code can read them
+  back - `docPageSetupFromLayout()` in shop does exactly that on the way into the
+  PDF renderer.
+- `before` is an optional component handed the root props and rendered **ahead
+  of** the layout's blocks. It is where a document turns its page settings into an
+  `@page` rule; it wraps nothing, so a type with page settings and one without
+  produce the same tree around the blocks themselves.
+- A type that declares none keeps `root.fields` undefined, which is what the
+  layout editor reads to hide the root panel entirely - so a Product Card gains
+  nothing it has no use for.
+
+**It has to be client-safe.** The generated `lib/puck/module-layout-roots.ts` is
+imported by the editor config *and* the published RSC config, so anything
+reachable from this export that touches `next/headers`, Prisma or any other
+server-only API poisons the editor bundle. Keep it to plain data, plain functions
+and components that only ever emit markup.
+
+Defaults are the compatibility contract, as everywhere else: make them exactly
+what the layout did before the settings existed, or every published layout of the
+type changes the day you ship them.
 
 ### Hosting your types under another module's tab: `host`
 
@@ -407,7 +453,7 @@ Then tag any `puckBlocks[]` entries this layout type should offer, in addition t
 ]
 ```
 
-`scripts/generate-module-layout-types.mjs` runs on every `npm run build`/`npm run dev`, alongside the Puck block generator. It writes two gitignored files: `lib/layout/module-layout-types.ts` (pure data - the groups list and a flat type→group lookup, consumed by the admin Layouts list/picker, `LayoutPuckEditor.tsx`, `app/layout-preview/[id]/page.tsx`, and `DisplayConditionsPanel.tsx`) and `lib/setup/module-starter-layouts.ts` (the starter-template loader functions, merged into core's catalogue by `lib/layout/starter-templates.ts`). Your tagged blocks additionally appear in `moduleComponentsByLayoutType`/`moduleRscComponentsByLayoutType` (from `lib/puck/module-components.ts`), scoped per layout type - core's `getModuleLayoutPuckConfig(type)`/`getModuleLayoutPuckRscConfig(type)` build an editor config from those blocks plus the shared layout/typography/actions/media/content categories (no site/members chrome, which doesn't make sense on a module content page).
+`scripts/generate-module-layout-types.mjs` runs on every `npm run build`/`npm run dev`, alongside the Puck block generator. It writes two gitignored files: `lib/layout/module-layout-types.ts` (pure data - the groups list and a flat type→group lookup, consumed by the admin Layouts list/picker, `LayoutPuckEditor.tsx`, `app/layout-preview/[id]/page.tsx`, and `DisplayConditionsPanel.tsx`) and `lib/setup/module-starter-layouts.ts` (the starter-template loader functions, merged into core's catalogue by `lib/layout/starter-templates.ts`). Your tagged blocks additionally appear in `moduleComponentsByLayoutType`/`moduleRscComponentsByLayoutType` (from `lib/puck/module-components.ts`), scoped per layout type - core's `getModuleLayoutPuckConfig(type)`/`getModuleLayoutPuckRscConfig(type)` build an editor config from those blocks plus the shared layout/typography/actions/media/content categories, and one block out of the site category: `SiteLogo`. The rest of that category stays out (a menu, a login button, a theme toggle mean nothing on a module content page), but a module layout is not always a page - the invoice and the quote are paperwork, and paperwork has a letterhead. That letterhead is core's `SiteLogo` rather than a picture field inside each document module, so every document on the site draws the same logo the same way. Its published render (`SiteLogoWithSiteBranding` in `lib/puck/config.rsc.tsx`) fetches the site's logo itself through a React `cache()`d read, because module layouts never pass through `resolveTemplateData` - the step that fills `logoUrl`/`siteName` in on the header, the footer and the status pages. `lib/puck/module-layout-site-logo.test.tsx` covers both halves.
 
 **Keep your starter file pure data.** It must not import anything server-only (no prisma, no `next/headers`): the admin's new-layout picker imports the merged catalogue directly in the browser to draw a preview of each template. Plain object literals and local helpers, nothing more - which is what every existing module's `lib/starterLayouts.ts` already is.
 
