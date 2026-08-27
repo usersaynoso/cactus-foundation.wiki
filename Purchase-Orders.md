@@ -18,9 +18,10 @@ So far the module covers the writing, the sending and the checking in:
 - **Revisions** - change an order they already have and the copy they were sent is kept exactly as it was, for good.
 - **Receiving** - tick off what actually turned up against what you ordered, note what went back and why, and have your stock counts go up on their own if you keep them.
 - **Returns** - send goods back to a supplier, print and email them a returns note, and keep track of the credit you are owed until it turns up.
-- **A history** on every order and every return, saying who did what and when.
+- **Supplier bills** - enter their invoice, attach their PDF, have it checked against what you ordered and what turned up, query it or approve it for payment.
+- **A history** on every order, every return and every bill, saying who did what and when.
 
-Supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+Automatic reordering, a link suppliers can use to see their own order, the handoff into the books and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
 ---
 
@@ -31,8 +32,8 @@ Purchasing is a set of permissions on your core roles, set from **Users → Role
 - `purchase-orders.access` - see the Purchasing section at all.
 - `purchase-orders.create` - raise and edit orders, and manage the supplier list.
 - `purchase-orders.approve` - approve an order that is over your threshold, or send it back.
-- `purchase-orders.receive` - book deliveries in (from the next release).
-- `purchase-orders.bills` - enter and approve supplier invoices (from a later release).
+- `purchase-orders.receive` - book deliveries in, and send goods back.
+- `purchase-orders.bills` - enter, query and approve supplier invoices, and record a credit when it arrives.
 - `purchase-orders.settings` - change the settings.
 
 Anybody holding any one of the first five can see the section, so somebody whose only job is approving orders is not left staring at a page telling them off.
@@ -204,6 +205,71 @@ One setting covers both directions. A site where a delivery adds to a count but 
 
 ---
 
+## Supplier bills
+
+**Purchasing → Bills.** What your suppliers say you owe, checked against what you asked for and what actually turned up before anybody agrees to pay it.
+
+The tab opens with the figure that matters: how much is sitting on invoices nobody has agreed to yet, and how many of those have been queried with the supplier. Entering invoices is easy and everybody does it. Noticing that four of them have been queried since March is the thing this screen exists to stop.
+
+### Entering one
+
+Two ways in, because businesses buy things both ways:
+
+- **Against an order.** Open the purchase order and press **Enter a bill**. Every line comes across already filled in with what has been delivered and not yet invoiced, at the price on the order.
+- **On its own.** Press **Enter a bill** on the Bills tab and pick the supplier. The electricity does not arrive on a purchase order, and a module that refuses to record it is a module you keep a spreadsheet alongside.
+
+What you type is what is on their paperwork. That is the whole point of the exercise: their figures are allowed to differ from yours, and the module's job is to notice, not to stop you writing down what they actually sent.
+
+- **Their invoice number** is what everybody will quote. One supplier cannot bill you twice under the same number, however they capitalise it - the second attempt is refused, by name.
+- **The invoice date** is the date on their paperwork, not today. The due date is worked out from it and the supplier's terms, so an invoice dated the second and opened on the twentieth is due thirty days after the second. Paying it thirty days after the twentieth is how an account goes on stop.
+- **VAT** is worked out for you and can be overtyped. Suppliers who round line by line where we round once at the line land a penny or two out on a long invoice, and the figure that matters is the one on the document they would show anybody who asked.
+- **A charge that is not on the order** - a pallet fee, a fuel surcharge, a sundry - is added as its own line. It will be flagged, which is the point.
+- **Category and VAT treatment** can be set per line. Where you run the UK Bookkeeping module the categories are your own; where you do not, the boxes are simply not offered, and nothing is lost until the release that takes bills through to the books.
+
+### Checking it against the order
+
+Three things get compared, which is why it is called a three-way match: what you **ordered**, what was **delivered**, and what has been **invoiced**. Anything that does not agree is listed in plain words with what it is worth.
+
+- **A price that has drifted** past your tolerance - the order said one figure, the invoice says another.
+- **Being billed for more than turned up**, counting anything already invoiced on other bills against the same order.
+- **Being billed for something nothing has been delivered against at all.**
+- **A charge that is on no order line.**
+
+The tolerances are yours, in **Settings → Purchase Orders**. A price tolerance of 2% is the sensible default - suppliers round, and being told about every three pence would train everybody to stop reading.
+
+**None of it stops you approving the invoice.** Sometimes the supplier is right, the extra two arrived and are being kept. What matters is that the decision is written down rather than living in somebody's head, so the flags stay on the bill afterwards.
+
+A bill with no purchase order behind it says so and nothing more. There is nothing to check it against, and a green tick claiming otherwise would be a lie.
+
+The check is re-run every time you open a bill, so a delivery booked in an hour after the invoice was typed changes the answer straight away. Once somebody has approved it, it stops moving: what was approved is what was true at the time, and a later delivery does not get to tidy it away.
+
+### Their invoice, attached
+
+Drop the supplier's own PDF - or a photograph of it - onto the bill. It is kept in your media library under **Purchasing → Supplier invoices → the year**, so a folder of purchase invoices is something you can browse rather than a heap only this screen can see. PDF, JPEG, PNG or WebP, up to 15 MB.
+
+Files are checked for being what they claim to be. **They are not scanned for viruses** - nothing on this platform is, and saying so plainly beats implying otherwise.
+
+Replacing an attachment leaves the previous file in your library rather than deleting it. It stops being counted as in use, and you decide what happens to it.
+
+### Its life
+
+A bill goes **draft → approved**, with **queried** as the stop on the way and **void** as the exit.
+
+- **Query it with them** keeps the question you asked on the bill, so the next person to look can see what was asked and when.
+- **Approve it for payment** is the moment somebody says this is what we owe. The figures are fixed at that point - take the approval back, which is recorded, if it needs changing.
+- **Void it** for an invoice that should never have been entered. An approved one is voided rather than deleted, so the record survives.
+- Every move needs `purchase-orders.bills`. Agreeing to pay somebody is a different job from raising the order or booking the goods in, which is exactly why it is a permission of its own.
+
+**In the books** appears as a status but cannot be reached yet. The handoff into UK Bookkeeping arrives in a later release, and a status claiming an entry is in the books when nothing was ever written there would be the worst kind of lie.
+
+### Orders that close themselves
+
+Once an order is fully delivered, every line has been invoiced in full, and no supplier still owes you a credit, approving the last bill closes the order. It saves going round afterwards ticking off orders that finished weeks ago.
+
+It will not close one with a return still waiting on its money. Closing the order would file away the one screen showing that a supplier owes you.
+
+---
+
 ## The order itself
 
 Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
@@ -295,7 +361,7 @@ Two small things worth knowing:
 
 - **Numbering** - the prefix on order, goods-received and returns numbers. Changing a prefix only affects what comes next; everything already raised keeps the number it was given.
 - **Approvals** - whether, and over what.
-- **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. The over-delivery figure is in use now; the two invoice ones matter from the release that brings supplier bills.
+- **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. All three are in use.
 - **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. It covers both directions: deliveries add, returns take off. See [Checking goods in](#checking-goods-in).
 - **Where goods normally go** - your own address, filled in once.
 - **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate.
@@ -318,10 +384,11 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Automatic reordering becomes possible at all, since it works out what to buy from what you have left.
 
 **With the UK Bookkeeping module:**
+- Bill lines can be filed under your own expense categories as you type them.
 - From a later release, an approved supplier bill goes through to the books on its own, with the supplier's own invoice filed against it as evidence.
 
 **With neither:**
-- Everything above is either typed in by hand (lines, suppliers) or honestly switched off (stock, reordering, the books). Suppliers, orders, approvals, deliveries, returns, bills and the reports all work exactly as they do anywhere else. Approved bills simply stop at approved - a purchasing record you can export, rather than a ledger entry.
+- Everything above is either typed in by hand (lines, suppliers) or honestly switched off (stock, reordering, the books). Suppliers, orders, approvals, deliveries, returns, bills and the reports all work exactly as they do anywhere else. Approved bills simply stop at approved - a purchasing record with the supplier's own invoice attached, rather than a ledger entry.
 
 ---
 
