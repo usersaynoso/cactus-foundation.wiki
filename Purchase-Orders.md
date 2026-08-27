@@ -8,9 +8,9 @@ It stands on its own. You do not need the Shop module and you do not need UK Boo
 
 ---
 
-## What is in this release
+## What is in it
 
-So far the module covers the writing, the sending and the checking in:
+The module is finished: everything below is in it, and the buying side of a business is covered end to end.
 
 - **Suppliers** - who you buy from, how to reach them, and the terms.
 - **Purchase orders** - raise, edit, approve, send, acknowledge, hold, close, cancel.
