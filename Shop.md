@@ -366,9 +366,11 @@ Then the blocks themselves take the details: how big the heading is and which si
 
 **Rows that have nothing to say are no longer printed.** An invoice with no due date used to leave a gap in the heading where the "Due by" line would have been. It does not any more - a line with nothing beside it is not a line. The Date and Due by rows also have Show/Hide switches of their own now, for a shop that would rather not print either.
 
+**Their own reference gets a row.** Where a customer has given you their purchase order number, the heading prints it under the order number. It arrives switched on and needs nothing doing: an invoice raised before you started asking has no number on it, and a row with nothing beside it is not a row. Rename that row, or hide it, on the **Heading** block like any other - leave the label blank and it reads whatever you called the box in Shop settings.
+
 **Paid invoices can drop the payment details.** **Payment and terms** has an **Once it has been paid** setting: leave off how to pay and the terms, leave off just how to pay, or print both anyway. Money already in the bank does not need a set of bank details beside it, and a customer reading one on a settled invoice reasonably wonders whether they have been billed twice. New blocks leave both off; an invoice layout you designed earlier keeps printing them until you say otherwise.
 
-**Placeholders.** The Notice panel and the Footer are sentences you write, and they take placeholders in double braces so one wording covers every invoice: `{{INVOICE_NUMBER}}`, `{{ORDER_NUMBER}}`, `{{INVOICE_DATE}}`, `{{TAX_POINT}}`, `{{DUE_DATE}}`, `{{TOTAL}}`, `{{CUSTOMER_NAME}}`, `{{CUSTOMER_COMPANY}}`, `{{BUSINESS_NAME}}`, `{{BUSINESS_EMAIL}}`, `{{BUSINESS_PHONE}}`, `{{BUSINESS_ADDRESS}}`, `{{VAT_NUMBER}}`, `{{COMPANY_NUMBER}}` and `{{SITE_URL}}`. A placeholder with nothing behind it on a particular invoice disappears and takes its stray comma or full stop with it, so an order with no payment terms does not go out reading "due by ." One you have mistyped stays on the page instead, so you can see it on the sample invoice in the builder and fix it before anybody is invoiced.
+**Placeholders.** The Notice panel and the Footer are sentences you write, and they take placeholders in double braces so one wording covers every invoice: `{{INVOICE_NUMBER}}`, `{{ORDER_NUMBER}}`, `{{INVOICE_DATE}}`, `{{TAX_POINT}}`, `{{DUE_DATE}}`, `{{TOTAL}}`, `{{CUSTOMER_NAME}}`, `{{CUSTOMER_COMPANY}}`, `{{CUSTOMER_REFERENCE}}`, `{{BUSINESS_NAME}}`, `{{BUSINESS_EMAIL}}`, `{{BUSINESS_PHONE}}`, `{{BUSINESS_ADDRESS}}`, `{{VAT_NUMBER}}`, `{{COMPANY_NUMBER}}` and `{{SITE_URL}}`. A placeholder with nothing behind it on a particular invoice disappears and takes its stray comma or full stop with it, so an order with no payment terms does not go out reading "due by ." One you have mistyped stays on the page instead, so you can see it on the sample invoice in the builder and fix it before anybody is invoiced.
 
 **The tax summary knows when to keep quiet.** Set it to appear only when there is more than one rate and a shop selling everything at 20% drops the table - the totals row already says "VAT at 20%", if you have asked it to. The table comes back on its own the first time an invoice carries two rates, with nobody having to remember.
 
@@ -887,6 +889,22 @@ Two switches go with it. One makes the box compulsory, so an order can't be plac
 The organisation shows up on the order in the admin, in the customer's details, and it's what the orders list leads with so a trade order reads as "Acme Ltd" rather than as whoever in the office typed the card number. Search finds it too. Orders placed before this moved keep what they were given - nothing was lost in the shuffle, it simply moved column.
 
 Signed-in customers can change it themselves on their account page, beside their name.
+
+### Asking for their own order reference
+
+Sell to businesses and sooner or later somebody's accounts department will ask you to put their purchase order number on the invoice. Leave it off and the invoice tends to sit in a tray rather than get paid, which is a slow and thoroughly avoidable way to be out of pocket.
+
+**Settings → Shop → Checkout → Their own order reference** adds a box for it, directly under the organisation on the contact step. Same two switches as the organisation above: one makes it compulsory, the other lets you call it what your customers call it - Purchase order number, Job reference, Cost centre, whatever it is on your trade. Left off, nobody sees an extra box.
+
+Once it's on, that number follows the order about:
+
+- It's on the order in the admin, and you can **add or change it there** - which matters, because it usually turns up the morning after the order does, when somebody rings with the number their finance team has finally raised.
+- **Search finds it.** Type their number into the orders search and you get their order, which saves explaining that you file things under a different number to they do.
+- It **prints on the invoice and the proforma**, on the row under the order number. Nothing to set up: the document blocks already carry it, and you can rename or hide that row on your invoice layout like any other.
+- It's on the **order emails** - the confirmation, the how-to-pay one, and your own new-order alerts - so everyone has it in writing.
+- It's a column in the **orders CSV export**.
+
+One thing worth knowing: an invoice you've already issued keeps the reference it was issued with. Change it on the order afterwards and the invoice doesn't quietly rewrite itself, because a document already sitting in somebody's filing is a record rather than a view. If a number went out wrong, that's a credit note and a fresh invoice, same as anything else on an invoice.
 
 ### Tickboxes at checkout
 

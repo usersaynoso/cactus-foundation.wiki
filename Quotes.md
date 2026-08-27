@@ -50,13 +50,13 @@ Prices are **today's**, and anything that has moved since they saved is spelled 
 
 Everything arrives under **Shop → Quotes**.
 
-The list shows saved baskets and quote requests together - they are the same thing at different stages, and you want one answer to "what is outstanding?", not two lists to reconcile. Filter by status (New, Sent, Won, Lost, Expired) or by kind, and search by number, code, name, email or company. A code is found with or without its dash, so pasting one out of a link works. Past twenty-five, the list pages.
+The list shows saved baskets and quote requests together - they are the same thing at different stages, and you want one answer to "what is outstanding?", not two lists to reconcile. Filter by status (New, Sent, Won, Lost, Expired) or by kind, and search by number, code, name, email, company or their own reference. A code is found with or without its dash, so pasting one out of a link works. Past twenty-five, the list pages.
 
 Open one and you can:
 
 - **Price it.** Change any quantity or unit price. On a shop that withholds prices, this is where the figures come from in the first place.
 - **Add or remove lines.** For everything the customer could not put in the basket themselves - installation, a delivery charge, a bespoke item - and for the one they have thought better of. The running total under the table shows the subtotal, the VAT and what they will actually pay as you type.
-- **Correct the customer's details.** Name, company, email, telephone. Somebody who parked a basket without leaving an email and then rang up is the whole reason this is here.
+- **Correct the customer's details.** Name, company, their own reference, email, telephone. Somebody who parked a basket without leaving an email and then rang up is the whole reason this is here.
 - **Change how long it stands.** The "valid until" date is yours to move - extending a quote by a month is the commonest thing anybody ever asks of one. Clear the date entirely for a quote that never lapses.
 - **Write a reply.** It goes on the quote document and in the email. The customer reads this one.
 - **Make internal notes.** The customer never sees these.
@@ -74,6 +74,8 @@ Two things a quote genuinely does not know, and both are handled honestly rather
 
 - **There is no delivery address**, because nobody was asked for one. The order is created with the customer's name and empty address lines, and carries an internal note telling whoever picks it up to collect an address before dispatch.
 - **There is no payment.** The order is created unpaid, set to bank transfer, which is how most quoted work is settled. Change it on the order if that is not you.
+
+Their own reference goes across with it. If the shop asks for one - **Settings → Shop → Checkout → Their own order reference** - the box appears on the quote request form and on the quote screen, and whatever is in it lands on the order, and from there on the invoice. Nobody gets asked for the same number twice, which is one fewer place for it to be mistyped. It is always optional on a quote, whatever the checkout insists on, for the sensible reason that a purchase order is usually raised *after* a price has been agreed - demanding one up front would be asking for a number that does not exist yet.
 
 ---
 
