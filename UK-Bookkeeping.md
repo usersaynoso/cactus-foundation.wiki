@@ -476,6 +476,47 @@ outside the scope of VAT: all three carry no VAT, but only the shop's own tax
 table knows which it meant, and it only records the rate. If you sell something
 genuinely outside the scope, record that one by hand.
 
+### Purchases from elsewhere on this site
+
+The same arrangement in the other direction. If this site also runs the
+**Purchase Orders** module, approving a supplier's invoice there files it here
+as an expense on its own - one line per line on their invoice, each under the
+category and VAT treatment somebody chose while checking it against the
+delivery. Nobody keys a purchase in twice.
+
+There is nothing to switch on and nothing to set up. It appears when both
+modules are installed and does nothing at all when they are not, and the switch
+that governs it - **Put approved bills straight into the books** - lives with
+the rest of the purchasing settings, since that is where the person doing the
+buying looks.
+
+**The invoice comes with it**, as a link to the file already in your media
+library rather than a second copy of it. One document, in one place, and the
+purchasing module's own housekeeping knows it is spoken for.
+
+**The VAT is the VAT on their invoice.** A supplier who rounds line by line
+where the software rounds once lands a penny or two out on a long invoice, and
+the figure in your accounts has to be the one on the document anybody would be
+shown. Where an invoice says reverse charge applies, no VAT goes on the line at
+all: the rate is carried across and the return works the notional figure out
+from it, which is what puts the same amount in box 1 and box 4.
+
+**Withdrawing a bill takes the purchase back out.** Exactly as a voided sale
+does: removed outright while the return it belongs to is still open, and
+reversed in the open period once that return has been filed or the money has
+been matched to a bank line.
+
+**A supplier credit reduces what you spent.** When goods go back and the credit
+arrives, the expense and the input VAT come off, dated the day the credit
+arrived. Unlike a sales credit note, this does not insist the purchase is
+already here - goods often go back long before the invoice turns up, and the
+credit is real either way. Where the purchasing module can point at exactly one
+posted invoice for that order, the entry corrects it; otherwise it stands on its
+own.
+
+Each bill and each credit is recorded once and once only, and anything refused
+here comes back in plain words on the bill itself, with a button to try again.
+
 ### Importing a bank statement
 
 First, tell it where your money sits. **Settings → Bookkeeping → Bank accounts**

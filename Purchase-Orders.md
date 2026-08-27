@@ -20,6 +20,7 @@ So far the module covers the writing, the sending and the checking in:
 - **Returns** - send goods back to a supplier, print and email them a returns note, and keep track of the credit you are owed until it turns up.
 - **Supplier bills** - enter their invoice, attach their PDF, have it checked against what you ordered and what turned up, query it or approve it for payment.
 - **A history** on every order, every return and every bill, saying who did what and when.
+- **Bills and credits going through to the books** by themselves, where you run UK Bookkeeping.
 
 Automatic reordering, a link suppliers can use to see their own order, the handoff into the books and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
@@ -260,13 +261,31 @@ A bill goes **draft → approved**, with **queried** as the stop on the way and 
 - **Void it** for an invoice that should never have been entered. An approved one is voided rather than deleted, so the record survives.
 - Every move needs `purchase-orders.bills`. Agreeing to pay somebody is a different job from raising the order or booking the goods in, which is exactly why it is a permission of its own.
 
-**In the books** appears as a status but cannot be reached yet. The handoff into UK Bookkeeping arrives in a later release, and a status claiming an entry is in the books when nothing was ever written there would be the worst kind of lie.
+**In the books** is the last stop, and nothing but the books actually taking the entry ever puts a bill there. See below.
 
 ### Orders that close themselves
 
 Once an order is fully delivered, every line has been invoiced in full, and no supplier still owes you a credit, approving the last bill closes the order. It saves going round afterwards ticking off orders that finished weeks ago.
 
 It will not close one with a return still waiting on its money. Closing the order would file away the one screen showing that a supplier owes you.
+
+### Straight into the books
+
+Where you run the **UK Bookkeeping** module, approving a supplier's invoice also files it: an expense entry dated to the invoice date, one line per line on the bill, each under the category and VAT treatment you chose, with the supplier's own PDF attached as the evidence behind it. The bill then reads **In the books**, and it only ever says that because a set of books actually took it.
+
+Some things worth knowing about it:
+
+- **Nothing is ever recorded twice.** Press the button again as often as you like - and do, if the entry landed but the PDF did not.
+- **The VAT that goes across is the VAT printed on their invoice**, not the VAT our arithmetic would have preferred. Suppliers who round line by line land a penny out on a long invoice, and the figure in your accounts has to be the one on the document.
+- **The invoice itself is not copied.** The books point at the same file in your media library, so there is one copy of it, in one place, and tidying up the library will not quietly delete an accountant's evidence.
+- **An exchange rate is applied once**, at the rate on the bill, so a euro invoice arrives in your own money.
+- **Voiding a bill that is in the books takes it back out again.** If the VAT return it belongs to has already been filed, or a bank line has been matched to it, it stays put and a reversal goes in the open period instead - which is the only correct way to put a filed return right. That is also why an approval cannot simply be taken back once a bill is in the books: void it, and the books are told.
+- **If the period is already filed**, the entry is saved as a draft for you to date yourself rather than being lost, and the bill says so.
+- **Anything the books refuse** is written on the bill in their own words, with a **Try the books again** button beside it. It never stops you approving an invoice: the paperwork is right either way.
+
+**Supplier credits go the same way.** When a return reaches *the credit has arrived*, the money comes off your expenses and the VAT off your input tax. It is filed against the purchase invoice where there is exactly one on the order and it is already in the books; otherwise it stands on its own, which is perfectly proper - goods often go back long before the invoice turns up. A supplier who credits less than you claimed is recorded at what actually arrived, spread across the lines. Where they credited particular lines instead, correct the return before marking it credited.
+
+**You can switch the whole thing off** - see **Settings → Purchase Orders → Money → Put approved bills straight into the books**. Off is for the owner whose accountant keys purchases in from the bank statement and would rather not have them twice.
 
 ---
 
@@ -364,7 +383,7 @@ Two small things worth knowing:
 - **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. All three are in use.
 - **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. It covers both directions: deliveries add, returns take off. See [Checking goods in](#checking-goods-in).
 - **Where goods normally go** - your own address, filled in once.
-- **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate.
+- **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate. Also the expense category a bill line falls back to when nobody picked one, and **Put approved bills straight into the books**, which is on where you run UK Bookkeeping and greyed out where you do not.
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
@@ -385,7 +404,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 **With the UK Bookkeeping module:**
 - Bill lines can be filed under your own expense categories as you type them.
-- From a later release, an approved supplier bill goes through to the books on its own, with the supplier's own invoice filed against it as evidence.
+- Approving a supplier bill files it in the books as an expense, with their own invoice attached as evidence. Voiding it takes it back out. A supplier credit reduces what you spent and the VAT you reclaimed. See [Straight into the books](#straight-into-the-books).
 
 **With neither:**
 - Everything above is either typed in by hand (lines, suppliers) or honestly switched off (stock, reordering, the books). Suppliers, orders, approvals, deliveries, returns, bills and the reports all work exactly as they do anywhere else. Approved bills simply stop at approved - a purchasing record with the supplier's own invoice attached, rather than a ledger entry.
