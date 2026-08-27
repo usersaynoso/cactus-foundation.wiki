@@ -10,15 +10,16 @@ It stands on its own. You do not need the Shop module and you do not need UK Boo
 
 ## What is in this release
 
-So far the module covers the writing and the sending:
+So far the module covers the writing, the sending and the checking in:
 
 - **Suppliers** - who you buy from, how to reach them, and the terms.
 - **Purchase orders** - raise, edit, approve, send, acknowledge, hold, close, cancel.
 - **The order as a document** - designed by you, in the same editor as everything else, printed as a PDF and emailed to the supplier with that PDF attached.
 - **Revisions** - change an order they already have and the copy they were sent is kept exactly as it was, for good.
+- **Receiving** - tick off what actually turned up against what you ordered, note what went back and why, and have your stock counts go up on their own if you keep them.
 - **A history** on every order, saying who did what and when.
 
-Checking deliveries in, sending things back, supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+Sending things back, supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
 ---
 
@@ -117,6 +118,47 @@ Only a draft can be deleted. Anything that has been out into the world gets canc
 
 ---
 
+## Checking goods in
+
+**Purchasing → Receiving.** Two lists: what is still to come, and what has already turned up.
+
+"Still to come" is worked out from the lines rather than from the status, which is the only way it stays honest. An order nobody got round to closing is not on the list if everything on it arrived, and one marked received that later had a delivery removed is back on it.
+
+### Booking a delivery in
+
+Press **Book in** beside an order. You get every line, with what was ordered, what has already been had, and what is still due - and the accepted box already filled in with the balance, because the overwhelmingly common case is "it all came" and typing eleven numbers to say so is how people stop booking deliveries in at all.
+
+- **Accepted** - what you are keeping.
+- **Rejected** - what turned up and went straight back. Rejected goods are never counted as received, so the line stays outstanding and the supplier still owes it.
+- **A note per line** - condition, batch numbers, or why it went back.
+- **Their delivery note, the carrier and the date** - so you can find the delivery again from their paperwork rather than yours.
+
+Save it and the order's status keeps up on its own: **part received** while anything is short, **received** once every line has had what it was owed. An order deliberately put **on hold** stays on hold - that was somebody's decision, and it is not arithmetic's to overrule.
+
+### More than you ordered
+
+Suppliers send full cases. Over-delivery is allowed, always: you tell the module how much of it you will take without comment under **Settings → Purchase Orders → Checking what arrives**, and anything past that is flagged on the screen before you save and recorded in the order's history afterwards. It is never refused - a delivery note that will not match the pallet is worse than useless, and their invoice will have to answer for the difference soon enough.
+
+### When the rest is never coming
+
+Sometimes four of the ten simply are not going to arrive. Open the order and press **Give up on the rest** beside the line: the quantity ordered stays exactly as it was, the shortfall is marked cancelled, and the line stops being outstanding - which lets the order finish instead of sitting open for ever. Nothing is deleted, so what you ordered and what you got both stay readable.
+
+### Stock
+
+If you keep stock counts and you have switched **Add goods to stock when they arrive** on, tick the box when you book a delivery in and the counts go up by what you accepted. Anybody waiting for one of those products to come back is emailed at the same time.
+
+Some things worth knowing:
+
+- **It happens once.** Pressing the button twice, or two people pressing it at the same moment, cannot put the delivery on the shelf twice.
+- **Recording a delivery and moving stock are separate.** You can book deliveries in for months with the setting off, switch it on later, and the paperwork is all still there.
+- **Products with no count are not a failure.** Plenty of things are made to order or shipped straight to the customer. Those lines simply say there was nothing to change.
+- **Half units cannot move a count.** A count holds whole things. Two and a half metres of cable is a perfectly good delivery and the line will say so rather than quietly rounding it.
+- **Removing a delivery puts the stock back.** Deleting the paperwork and leaving the shelf figure where it was is how a stock count stops meaning anything.
+
+Deliveries need the `purchase-orders.receive` permission. Everybody with `purchase-orders.access` can see them.
+
+---
+
 ## The order itself
 
 Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
@@ -192,8 +234,8 @@ Amending is possible while the supplier can still act on it - sent, acknowledged
 
 - **Numbering** - the prefix on order, goods-received and returns numbers. Changing a prefix only affects what comes next; everything already raised keeps the number it was given.
 - **Approvals** - whether, and over what.
-- **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. These matter from the next two releases onward.
-- **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts.
+- **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. The over-delivery figure is in use now; the two invoice ones matter from the release that brings supplier bills.
+- **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. See [Checking goods in](#checking-goods-in).
 - **Where goods normally go** - your own address, filled in once.
 - **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate.
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
@@ -210,7 +252,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Order lines can be picked from your catalogue.
 - Suppliers can be linked to the supplier names your products are filed under.
 - Your trading identity is borrowed from your invoice settings for any box you leave blank in **Who is buying**.
-- From a later release, goods can be taken into stock as they arrive - if you switch it on.
+- Goods can be taken into stock as they arrive, if you switch it on - and whoever is waiting for that product to come back is emailed at the same time.
 - Automatic reordering becomes possible at all, since it works out what to buy from what you have left.
 
 **With the UK Bookkeeping module:**

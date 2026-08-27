@@ -521,6 +521,16 @@ One thing the books will refuse: crediting an invoice they have never seen. If t
 
 When a product is out of stock, visitors can leave their email address to be notified the moment it's back. The moment you top the stock back up (or switch it to allow backorders), Cactus emails everyone waiting automatically - no extra step needed on your part.
 
+This now holds however the stock came back, not only when you typed it into the product editor. If another part of your site puts stock back on the shelf - a delivery booked in through the Purchase Orders module, say - the people waiting are told just the same. They used to be told only when the change came from the product page, which meant the one case where stock reappeared quietly was the one where somebody was actually waiting for it.
+
+---
+
+## Where a stock figure came from
+
+Every deliberate change to a stock count is now written down: how much it moved by, what it was before and after, why, and who or what asked. A count that disagrees with the shelf has something to read behind it rather than being a number that simply changed one Tuesday.
+
+This starts from empty and fills up as things happen; there is nothing behind it from before this release, because a half-filled history that looks complete is worse than an honest empty one.
+
 ---
 
 ## Hiding things that have sold out
