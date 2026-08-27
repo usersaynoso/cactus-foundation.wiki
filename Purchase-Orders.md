@@ -17,9 +17,10 @@ So far the module covers the writing, the sending and the checking in:
 - **The order as a document** - designed by you, in the same editor as everything else, printed as a PDF and emailed to the supplier with that PDF attached.
 - **Revisions** - change an order they already have and the copy they were sent is kept exactly as it was, for good.
 - **Receiving** - tick off what actually turned up against what you ordered, note what went back and why, and have your stock counts go up on their own if you keep them.
-- **A history** on every order, saying who did what and when.
+- **Returns** - send goods back to a supplier, print and email them a returns note, and keep track of the credit you are owed until it turns up.
+- **A history** on every order and every return, saying who did what and when.
 
-Sending things back, supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+Supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
 ---
 
@@ -159,6 +160,50 @@ Deliveries need the `purchase-orders.receive` permission. Everybody with `purcha
 
 ---
 
+## Sending things back
+
+**Purchasing → Returns.** The tab opens with the only figure that really matters: how much money suppliers still owe you on goods that have already gone back. Raising a return is easy and everybody does it; noticing six months later that four of them were never credited is the thing this screen exists to stop.
+
+### Raising one
+
+Open the purchase order and press **Send something back**. You only get the option once something has actually been delivered - nothing can go back that never arrived.
+
+You get every line that has turned up, with what was delivered and what has already gone back. Nothing is filled in for you: the common case is one line out of eight, and a form that starts by proposing to send everything back is a form somebody will one day save by accident.
+
+- **Sending back** - how many. You cannot send back more than turned up; the module will say so rather than letting you claim for twelve when ten were delivered.
+- **Came in on** - which delivery they arrived on. It prints on the note, which is what lets the supplier's own goods-in desk find them, and it is what decides whether the goods can come off a stock count.
+- **Why they are going back** - the paragraph the supplier actually decides on. Worth writing properly.
+- **Notes** - collection arrangements, packaging, anything else.
+
+The credit you are claiming is worked out from the order's own prices, not typed in. It is the same arithmetic the order used, so a claim can never round a penny differently from the order it is claiming against.
+
+### Its life
+
+A return goes **draft → sent → credit promised → credited → closed**, and can be cancelled up until the money arrives.
+
+- Only a **draft** can be edited. Once the supplier is holding a copy, changing it quietly is how they stop trusting your paperwork - cancel it and raise another.
+- **The credit has arrived** takes the amount and their credit note number. Leave the amount blank and it credits the whole claim, which is the ordinary case.
+- You do not have to say they promised first. Plenty of suppliers simply send the credit note, and clicking "they promised" about money already in the bank is silly.
+- Raising, sending and cancelling need `purchase-orders.receive`. Saying the credit has arrived needs `purchase-orders.bills` - it is a bookkeeping fact, not a goods-in one.
+
+### The returns note
+
+Every return has its own document, designed the same way the order is - see [The returns note](#the-returns-note-1) below. **View note** opens it, **Download PDF** saves it, and **Email it to the supplier** sends it with the PDF attached.
+
+### Stock
+
+If you keep stock counts and you have the purchasing stock setting on, **Take these off stock** deducts what is going back.
+
+It is a separate button on purpose. A note can be raised on Monday and the pallet collected on Thursday, and deducting on Monday would show three days of a shortage nobody could explain.
+
+- **Only goods that were put on a count can come off one.** If the delivery those goods arrived on was never added to stock - or nobody said which delivery it was - the line says so rather than inventing a shortage out of paperwork.
+- **It happens once.** Two people pressing the button at the same moment cannot deduct the same return twice.
+- **Deleting a return puts the stock back**, exactly as deleting a delivery does.
+
+One setting covers both directions. A site where a delivery adds to a count but a return never takes anything off would drift upwards for ever, which is a worse answer than not keeping the count at all.
+
+---
+
 ## The order itself
 
 Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
@@ -228,6 +273,22 @@ Amending is possible while the supplier can still act on it - sent, acknowledged
 
 ---
 
+## The returns note
+
+The second document the module prints, designed exactly the way the order is: **Appearance → Layouts → Purchase Orders → Returns note**. Two starting points come with it.
+
+- **Standard returns note** - published for you the moment the module is installed, so a return will always print. Heading, both addresses, why the goods are going back, what is in the box and what you expect to be credited.
+- **Designed returns note** - the same note in your own accent colour, with the reason in a panel where nobody can miss it and the amount you are owed spelled out at the top.
+
+Its blocks are its own - a heading that always carries the order number, the two addresses, the reason, the lines, the credit due, notes and terms, and a notice panel - but the **Document style** and **Divider** blocks are the same ones the order uses. Design your purchasing paperwork once and you have designed both.
+
+Two small things worth knowing:
+
+- **The order number cannot be hidden.** A return a supplier cannot file against an order is a box on their dock and a mystery.
+- **The credit prints as a positive figure** with a label saying what it is. A minus sign under a heading that already says "returns note" only invites the question of which way round it is meant.
+
+---
+
 ## Settings
 
 **Settings → Purchase Orders.**
@@ -235,11 +296,12 @@ Amending is possible while the supplier can still act on it - sent, acknowledged
 - **Numbering** - the prefix on order, goods-received and returns numbers. Changing a prefix only affects what comes next; everything already raised keeps the number it was given.
 - **Approvals** - whether, and over what.
 - **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. The over-delivery figure is in use now; the two invoice ones matter from the release that brings supplier bills.
-- **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. See [Checking goods in](#checking-goods-in).
+- **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. It covers both directions: deliveries add, returns take off. See [Checking goods in](#checking-goods-in).
 - **Where goods normally go** - your own address, filled in once.
 - **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate.
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
+- **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
 - **Chasing and the supplier link** - settings for two features that arrive later. Nothing is sent to anybody in the meantime.
 
 ---
@@ -252,7 +314,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Order lines can be picked from your catalogue.
 - Suppliers can be linked to the supplier names your products are filed under.
 - Your trading identity is borrowed from your invoice settings for any box you leave blank in **Who is buying**.
-- Goods can be taken into stock as they arrive, if you switch it on - and whoever is waiting for that product to come back is emailed at the same time.
+- Goods can be taken into stock as they arrive, if you switch it on - and whoever is waiting for that product to come back is emailed at the same time. Goods sent back come off the count the same way.
 - Automatic reordering becomes possible at all, since it works out what to buy from what you have left.
 
 **With the UK Bookkeeping module:**
@@ -265,9 +327,9 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 ## Emails
 
-Three emails are yours to word, under **Settings → Emails → Purchase Orders**: the order itself, an amended order, and a cancellation. They all go to the supplier, and none of them can be switched off - a supplier who never sees your cancellation is a supplier who delivers it anyway.
+Four emails are yours to word, under **Settings → Emails → Purchase Orders**: the order itself, an amended order, a cancellation, and a returns note. They all go to the supplier, and none of them can be switched off - a supplier who never sees your cancellation is a supplier who delivers it anyway.
 
-The order and the amendment both carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
+All except the cancellation carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
 
 ---
 
@@ -279,6 +341,6 @@ Install the module from **Modules** in your admin, then grant whichever of the s
 
 ## Who can open the document page
 
-The document has an address of its own, and it is deliberately not public. Anybody signed in with `purchase-orders.access` can open it; the thing that prints the PDF gets a signed link that stops working half an hour after it is made. Nobody else can read one, even knowing the number.
+Both documents have an address of their own, and they are deliberately not public. Anybody signed in with `purchase-orders.access` can open them; the thing that prints the PDF gets a signed link that stops working half an hour after it is made. Nobody else can read one, even knowing the number - and a link made for an order will not open a returns note, or the other way about.
 
 That is on purpose, and it is different from an invoice. An invoice is a customer's own record and they get a permanent link to it. A purchase order is what *you* pay *your* supplier, the numbers run in sequence, and there is nobody outside the building who should be able to count their way through them. The supplier's own view of their own order - scoped to that one order, expiring, and revocable - arrives with the supplier portal in a later release.

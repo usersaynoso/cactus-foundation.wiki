@@ -437,7 +437,20 @@ Two things that will bite otherwise:
 Purchase Orders is the shortest worked example of the whole shape: a
 `purchaseOrderDocument` layout type of its own with thirteen part-blocks, a public
 page at `/purchase-order/<number>`, and `lib/print-token.ts` signing an HMAC over
-the order number *and an expiry thirty minutes out*. That page also opens for a
+the order number *and an expiry thirty minutes out*.
+
+**A second document on the same module** is the same shape again, with two things
+worth copying. Purchase Orders' returns note is a `purchaseReturnDocument` layout
+type with eight part-blocks of its own - but its **Document style** and **Divider**
+blocks are the order's, declared on both layout types in the manifest rather than
+written twice, and its blocks render the same CSS classes. A business that has
+designed one of its documents has designed both, and there is one stylesheet to
+keep right rather than two. Its public page is nested at
+`/purchase-order/returns/<number>` rather than claiming a second `publicBasePath`,
+because a module gets exactly one - two segments deep, so it can never collide with
+the order's own single-segment page. And its token is signed under its own subject
+string (`purchase-return:` rather than `purchase-order:`), so a token minted for one
+document cannot open the other. That page also opens for a
 signed-in user holding the module's own read permission, so the link keeps working
 after the token behind it has aged out - which is what lets one page serve both the
 printer and a human. How long a token should live is a judgement about the
