@@ -22,8 +22,9 @@ So far the module covers the writing, the sending and the checking in:
 - **A history** on every order, every return and every bill, saying who did what and when.
 - **Bills and credits going through to the books** by themselves, where you run UK Bookkeeping.
 - **Reordering** - a level per product, and the draft orders that follow when you drop below it, grouped by supplier and mindful of their minimum.
+- **A link for the supplier** - their own view of their own order, which they can accept, offer a different date on, or tell you something is short - and change nothing at all.
 
-A link suppliers can use to see their own order, and the reports, follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+The reports follow in a later release. That tab is already there saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
 ---
 
@@ -397,6 +398,41 @@ Amending is possible while the supplier can still act on it - sent, acknowledged
 
 ---
 
+## The supplier's own link
+
+Switch **the supplier link** on in settings and every order you email carries a link of its own. It opens that one order, and nothing else on your site.
+
+What the supplier sees is the order exactly as it prints, and under it a short panel where they can:
+
+- **accept it** - "yes, we can supply this";
+- **offer a different date**, if what you asked for is not going to happen;
+- **say something is short**, line by line, with how many they cannot send;
+- **leave a message** about anything else.
+
+**None of it changes your order.** Accepting it marks the order as acknowledged, which is the one thing it does. A date or a shortage is written down against the order for you to act on - your prices, your quantities and your terms are exactly where you left them. A purchase order somebody else can edit is not a purchase order.
+
+### Handling what they say
+
+Open the order and there is a **What the supplier said** card, newest first. Where they have offered a date there is a **Use 2026-05-04** button, which moves the order's expected date and records that you did.
+
+A shortage has no such button, on purpose. Cutting a line down is a change to an order they are holding a copy of, so it goes the proper way round: amend the order and send them the replacement, or use **Give up on the rest** on the line where that is really what has happened.
+
+You are emailed each time a supplier says something, so nothing waits for somebody to happen to open the screen. That email goes to the purchasing address in **Who is buying**, or to your shop's contact address where you have not filled that in.
+
+### Making and stopping links
+
+The **The supplier's link** card on each order lists every link ever made for it: when, by whom, how long it lasts, and how many times it has been opened.
+
+- **Make a link** makes another one, for the day somebody at the supplier cannot find the email. An order has to have been sent first - a link to a draft is a link to prices nobody has agreed yet.
+- **Stop it** ends one link. **Stop every link** ends the lot, for the day one is forwarded to the wrong supplier.
+- Links expire on their own after however many days you set, sixty by default.
+
+**A link is shown once, at the moment it is made.** It is not kept anywhere afterwards, only a fingerprint of it, so nobody - including us - can look it up again. If it is lost, make another one and stop the old one. That is a small inconvenience in exchange for a stolen backup carrying nothing that opens anything.
+
+Nothing about the supplier's page is guessable, either: the number in the address is no use without the link, and a link made for one order will not open the next one along.
+
+---
+
 ## The returns note
 
 The second document the module prints, designed exactly the way the order is: **Appearance → Layouts → Purchase Orders → Returns note**. Two starting points come with it.
@@ -427,7 +463,7 @@ Two small things worth knowing:
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
 - **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
-- **Chasing and the supplier link** - settings for two features that arrive later. Nothing is sent to anybody in the meantime.
+- **The supplier link** - whether every order you send carries a link of its own, and how long those links last. See [The supplier's own link](#the-suppliers-own-link). **Chasing** - reminding suppliers about late orders - is settings for a feature that arrives later, and nothing is chased in the meantime.
 
 ---
 
@@ -453,9 +489,11 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 ## Emails
 
-Four emails are yours to word, under **Settings → Emails → Purchase Orders**: the order itself, an amended order, a cancellation, and a returns note. They all go to the supplier, and none of them can be switched off - a supplier who never sees your cancellation is a supplier who delivers it anyway.
+Five emails are yours to word, under **Settings → Emails → Purchase Orders**. Four go to the supplier - the order itself, an amended order, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The fifth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying.
 
-All except the cancellation carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
+All except the cancellation and that fifth one carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
+
+The order and the amended order both offer a `{{portalLink}}` tag, which becomes the supplier's own link and disappears entirely when the link is switched off. It is in the wording as it ships. **If you have already reworded either of those emails yourself, your version is the one that sends** - drop `{{portalLink}}` in where you want it and the link starts travelling with them.
 
 ---
 
@@ -467,6 +505,8 @@ Install the module from **Modules** in your admin, then grant whichever of the s
 
 ## Who can open the document page
 
-Both documents have an address of their own, and they are deliberately not public. Anybody signed in with `purchase-orders.access` can open them; the thing that prints the PDF gets a signed link that stops working half an hour after it is made. Nobody else can read one, even knowing the number - and a link made for an order will not open a returns note, or the other way about.
+Both documents have an address of their own, and they are deliberately not public. Anybody signed in with `purchase-orders.access` can open them; the thing that prints the PDF gets a signed link that stops working half an hour after it is made; and a supplier holding a live link of their own can open that one order. Nobody else can read one, even knowing the number - and a link made for an order will not open a returns note, or the other way about.
 
-That is on purpose, and it is different from an invoice. An invoice is a customer's own record and they get a permanent link to it. A purchase order is what *you* pay *your* supplier, the numbers run in sequence, and there is nobody outside the building who should be able to count their way through them. The supplier's own view of their own order - scoped to that one order, expiring, and revocable - arrives with the supplier portal in a later release.
+That is on purpose, and it is different from an invoice. An invoice is a customer's own record and they get a permanent link to it. A purchase order is what *you* pay *your* supplier, the numbers run in sequence, and there is nobody outside the building who should be able to count their way through them.
+
+A wrong link, an expired one or a stopped one gets the same "page not found" as a number nobody has used yet. That is deliberate: there is nothing to be gained by telling somebody which of the four it was.
