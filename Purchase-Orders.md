@@ -23,8 +23,9 @@ So far the module covers the writing, the sending and the checking in:
 - **Bills and credits going through to the books** by themselves, where you run UK Bookkeeping.
 - **Reordering** - a level per product, and the draft orders that follow when you drop below it, grouped by supplier and mindful of their minimum.
 - **A link for the supplier** - their own view of their own order, which they can accept, offer a different date on, or tell you something is short - and change nothing at all.
-
-The reports follow in a later release. That tab is already there saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+- **Reports** - what you have committed to and not yet had, what is late, goods in without an invoice, invoices in without the goods, and what you spend with whom.
+- **Chasing** - a note to a supplier whose order is late, on the schedule you set, or one you send yourself.
+- **Four spreadsheets** to take away, and a tile on your dashboard.
 
 ---
 
@@ -329,6 +330,78 @@ Anything that cannot be ordered is listed under **Waiting on something**, each w
 
 ---
 
+## Reports
+
+**Purchasing → Reports** answers the five questions a purchasing person actually asks, and it needs nothing else installed to answer them. Everything on it is worked out the moment you open it, so a delivery booked in ten minutes ago has already changed the answer - there is no overnight figure sitting there going stale.
+
+> **One currency.** Every figure on the page is in the currency you keep your books in. An order placed in euros is converted at the rate it was raised at, and a supplier's invoice at the rate on the invoice. So the committed figure is an expectation and the spend figure is what you were actually billed, which is the honest way round.
+
+### Committed and not yet received
+
+What you have promised suppliers and not had, by supplier. **Sent orders only** - an approved order still sitting in the tray is a decision, not a commitment: nobody outside the building knows about it, and nothing would turn up if everybody went home. Anything cancelled or closed is off it, and so is anything you have already had.
+
+### Late
+
+Every order past its date with something still owing, worst first, with what it is worth and how many days it has been. The date it is judged against is the one the supplier gave you, falling back to the date you asked for. An order with neither has no date to be late against, which is a gap in your paperwork rather than a late delivery, and it says so.
+
+Beside each one is what chasing has done about it, or why it has not.
+
+### Arrived, not invoiced - and invoiced, not arrived
+
+The two halves of the same question, and between them the reason a purchasing system is worth keeping.
+
+- **Arrived, not invoiced** is what you are going to be billed for and have not been. Anything you have sent back is taken off first - the supplier is not going to invoice you for that. This is the figure an accountant asks for at a year end.
+- **Invoiced, not arrived** is a supplier billing you for something nobody has seen. Worth a telephone call rather than a payment.
+
+Both are worked out from the same quantities the order screen shows, so they can never disagree with it. Both leave cancelled orders out and keep closed ones in: closing an order is somebody saying the goods business is finished, which says nothing at all about whether the invoice ever turned up.
+
+### Spend
+
+Choose a window - the last twelve months to start with - and the module shows what you have spent, three ways: by supplier, month by month, and by expense category.
+
+**Spend is what somebody has agreed to pay**: invoices you have approved, and ones already in your books. A draft nobody has looked at and a queried one nobody has settled are not spend yet, and a void one never was. Credits from returns come off it.
+
+**All of it excludes VAT**, which is the figure worth comparing one supplier against another and the only one the category breakdown can produce. The category breakdown comes off the invoice lines, so carriage - which hangs off the invoice rather than off any line - is not in it; that is why it can come to a little less than the supplier table above it.
+
+Category names come from UK Bookkeeping. Without it the column shows whatever was typed on the lines, and says so.
+
+### Chasing a late supplier
+
+Switch **chasing** on in settings and a supplier whose order is late gets a short note asking where it has got to - once it is however many days late you said, and then on the repeat you said. Set the repeat to zero and they are asked exactly once, which is what most people want and what nobody expects a "repeat every 0 days" box to mean, so it is worth saying out loud.
+
+Nothing is changed by a chase. It is a question: the order keeps its status, its dates and its lines, and all that is written is a line in its history saying somebody asked. If you have the supplier link switched on, the note carries a fresh one, so they can tell you the new date rather than write back.
+
+Some things stop a chase, and each says which:
+
+- The order is not out with a supplier - a draft, or one awaiting approval.
+- Everything on it has arrived.
+- It is **on hold**. Putting an order on hold is you saying leave it alone, and a job that emails the supplier anyway has ignored the only instruction it was given.
+- Nobody put a date on it.
+- The supplier has no email address on file.
+
+**You can send one yourself** from this tab whether or not chasing is switched on, and whether or not the repeat interval has run - either **Chase** on a single order, or the button that does everything currently due. The one thing no button can supply is an email address.
+
+A chase is only recorded once it has actually gone. A chase written down for one that bounced is exactly what would stop the next one being sent.
+
+### Taking it away with you
+
+Four spreadsheets, over the same dates as the spend window:
+
+| File | One row per |
+|---|---|
+| **Orders** | Purchase order, with its totals, dates and terms. |
+| **Order lines** | Line, with what was ordered, received, invoiced, returned and still outstanding. |
+| **Deliveries** | Line of a delivery: what turned up, what was rejected and why. |
+| **Supplier invoices** | Invoice, with its match, its variances and whether their own PDF is attached. |
+
+Amounts go out as plain numbers with the currency in a column of its own, so a spreadsheet adds them up rather than treating them as text. A file stops at twenty thousand rows.
+
+### The tile on your dashboard
+
+Your admin dashboard gains a **Purchasing** tile for anybody with permission to see the section: how many orders are out with suppliers, what they are worth, how many are late, and how many supplier invoices are waiting to be checked. It reads off exactly the same figures as this tab, so the two cannot tell you different things.
+
+---
+
 ## The order itself
 
 Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
@@ -463,7 +536,7 @@ Two small things worth knowing:
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
 - **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
-- **The supplier link** - whether every order you send carries a link of its own, and how long those links last. See [The supplier's own link](#the-suppliers-own-link). **Chasing** - reminding suppliers about late orders - is settings for a feature that arrives later, and nothing is chased in the meantime.
+- **Chasing and the supplier link** - whether a supplier hears from you when an order is late, how late it has to be, and how often to ask again; and whether every order you send carries a link of its own, and how long those links last. See [Chasing a late supplier](#chasing-a-late-supplier) and [The supplier's own link](#the-suppliers-own-link).
 
 ---
 
@@ -479,21 +552,21 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Reordering works at all, since it needs something keeping count to work out what to buy.
 
 **With the UK Bookkeeping module:**
-- Bill lines can be filed under your own expense categories as you type them.
+- Bill lines can be filed under your own expense categories as you type them, and the spend report names those categories rather than only their references.
 - Approving a supplier bill files it in the books as an expense, with their own invoice attached as evidence. Voiding it takes it back out. A supplier credit reduces what you spent and the VAT you reclaimed. See [Straight into the books](#straight-into-the-books).
 
 **With neither:**
-- Everything above is either typed in by hand (lines, suppliers) or honestly switched off (stock, reordering, the books). Suppliers, orders, approvals, deliveries, returns, bills and the reports all work exactly as they do anywhere else. Approved bills simply stop at approved - a purchasing record with the supplier's own invoice attached, rather than a ledger entry.
+- Everything above is either typed in by hand (lines, suppliers) or honestly switched off (stock, reordering, the books). Suppliers, orders, approvals, deliveries, returns, bills, chasing, the exports and every report on the Reports tab work exactly as they do anywhere else. Approved bills simply stop at approved - a purchasing record with the supplier's own invoice attached, rather than a ledger entry.
 
 ---
 
 ## Emails
 
-Five emails are yours to word, under **Settings → Emails → Purchase Orders**. Four go to the supplier - the order itself, an amended order, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The fifth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying.
+Six emails are yours to word, under **Settings → Emails → Purchase Orders**. Five go to the supplier - the order itself, an amended order, a chase when it is late, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The sixth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying.
 
-All except the cancellation and that fifth one carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
+The order, the amended order and the returns note carry the PDF as an attachment. The chase does not: the supplier already has the order, and sending the same document again reads as a fresh one. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
 
-The order and the amended order both offer a `{{portalLink}}` tag, which becomes the supplier's own link and disappears entirely when the link is switched off. It is in the wording as it ships. **If you have already reworded either of those emails yourself, your version is the one that sends** - drop `{{portalLink}}` in where you want it and the link starts travelling with them.
+The order, the amended order and the chase all offer a `{{portalLink}}` tag, which becomes the supplier's own link and disappears entirely when the link is switched off. It is in the wording as it ships. **If you have already reworded one of those emails yourself, your version is the one that sends** - drop `{{portalLink}}` in where you want it and the link starts travelling with them.
 
 ---
 
