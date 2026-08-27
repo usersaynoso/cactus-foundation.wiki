@@ -379,8 +379,8 @@ export const shopDocPageSettings = {
 
 - `fields` and `defaultProps` are ordinary Puck root config. The values land in
   the layout's `builderData.root.props`, where your own server code can read them
-  back - `docPageSetupFromLayout()` in shop does exactly that on the way into the
-  PDF renderer.
+  back - `docPageSetupFromLayout()` in `lib/documents/page-settings` does exactly
+  that on the way into the PDF renderer.
 - `before` is an optional component handed the root props and rendered **ahead
   of** the layout's blocks. It is where a document turns its page settings into an
   `@page` rule; it wraps nothing, so a type with page settings and one without
@@ -398,6 +398,41 @@ and components that only ever emit markup.
 Defaults are the compatibility contract, as everywhere else: make them exactly
 what the layout did before the settings existed, or every published layout of the
 type changes the day you ship them.
+
+### Printing a document: `lib/documents`
+
+A module that prints paperwork - an invoice, a quote, a purchase order - does not
+write its own PDF machinery. Core carries it, in `lib/documents`:
+
+| Import | What it gives you |
+|---|---|
+| `lib/documents/page-settings` | `documentPageSettings` (paper, margins, orientation, scale - point your type's `pageSettingsExport` at it rather than writing your own), `documentFooterPageSettings`, `docPageSetupFromLayout()`, `DocumentFooterRegion` and the `@page` emitter. **Client-safe.** |
+| `lib/documents/pdf` | `renderDocumentPdf({ path, pageSetup, footerCss, label })`, `printPath()`, `documentPdfFilename()` and `DocumentPdfUnavailableError`. Server only. |
+| `lib/documents/footer` | `renderDocumentRunningFooter(ctx)` - the shared repeating footer, as a React tree. Server only, and heavier than the printer: it reads layouts and every module's RSC block map, so keep it out of your PDF route and on the document page. |
+| `lib/documents/context` | `injectDocumentContext(data, ctx, partTypes)` - clones the saved layout and attaches your document to the blocks that read it, once, by reference. |
+
+The shape of a document module is then:
+
+1. **A layout type of your own** for the document itself, with
+   `pageSettingsExport` pointing at core's `documentPageSettings`, and part-blocks
+   that read `_ctx`.
+2. **A public page** that renders that layout, strips the site chrome, and - when
+   `print=1` - renders `renderDocumentRunningFooter(ctx)` inside
+   `<DocumentFooterRegion>`.
+3. **A route** that calls `renderDocumentPdf({ path: printPath(yourPage, token) })`.
+
+Two things that will bite otherwise:
+
+- **The running footer is `documentFooter`, and it is core's.** Do not declare a
+  footer layout type of your own. Add `"documentFooter"` to the `layoutTypes` of
+  any of your blocks that belong on one (small print, a page number, a rule) and
+  they turn up in its picker beside every other module's. One footer, designed
+  once, on everything the site prints - which is rather the point, and the reason
+  it is not the shop's any more.
+- **The print URL must not be world-readable.** `printPath()` puts a token in the
+  query string because the headless browser fetches your page over HTTP and
+  carries no session. Sign it, check it, and keep the page out of the search
+  index.
 
 ### Hosting your types under another module's tab: `host`
 

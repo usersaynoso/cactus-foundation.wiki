@@ -948,6 +948,23 @@ The page is a single `RichTextBlock` of raw HTML inside a boxed `Section`. Becau
 
 `lib/layout/resolveLayout.ts` is the original three-tier fallback (`InfoPage.layoutId` → `ModuleLayoutDefault` → `SiteConfig.defaultLayoutId`). It is kept for backwards compatibility with any module that calls it directly but is no longer used by the core public routes. New code should use `resolveThemeLayout`.
 
+### Printed documents (`lib/documents`)
+
+Everything a module needs to turn a designed layout into a PDF, in core rather than in whichever module got there first. It was written in `shop` (the invoice), copied wholesale into `quote-for-shop` (the quote), and the second copy was already a release behind the first on the cache-busting nonce - which is what a third copy would have been the moment anything else printed anything.
+
+| File | Contents | Reach |
+|---|---|---|
+| `page-settings.tsx` | `documentPageSettings` / `documentFooterPageSettings` (the root config a document layout type declares), `docPageSetup` / `docPageSetupFromLayout`, the `@page` emitter, `DocumentFooterRegion` and `PDF_FOOTER_REGION_ID`. | **Client-safe** - reached from the Puck editor bundle. |
+| `pdf.ts` | `renderDocumentPdf({ path, pageSetup, footerCss, label })`, `printPath()` (the nonce), `documentPdfFilename()`, `DocumentPdfUnavailableError`, and the running-footer capture. Dynamically imports `puppeteer-core` and `@sparticuz/chromium`. | Server. |
+| `footer.tsx` | `renderDocumentRunningFooter(ctx, { fallbackLayoutTypes, moduleName })`. | Server, and heavy - it reads layouts and `module-rsc-components`. |
+| `context.ts` | `injectDocumentContext(data, ctx, partTypes)`. | Isomorphic, pure. |
+
+The capture deliberately lives beside the printer rather than beside the footer renderer: it only ever runs against a puppeteer `Page`, and pairing it with the renderer would drag the database and every module's RSC block map into every PDF route.
+
+**`documentFooter` is a core layout type**, and the first one core owns that is built the way a module's is - its picker is the blocks declared for that type plus the shared core set, and its root fields come from the hand-written `lib/puck/core-layout-roots.ts` rather than the generated `module-layout-roots.ts`. Four places had to learn it: `CORE_LAYOUT_TYPES` in `lib/layout/layout-type-tabs.ts`, `CORE_STARTER_TEMPLATES`, and the `getConfig` switches in `LayoutPuckEditor.tsx` and `app/layout-preview/[id]/page.tsx`, both of which now ask `isCoreModuleStyleLayoutType()` alongside `moduleLayoutTypeToGroup`. Pinned by `lib/documents/document-footer-layout.test.ts`, because getting any one of them wrong leaves a layout type that saves and publishes perfectly well and simply opens in the wrong editor.
+
+`renderDocumentRunningFooter` prefers `documentFooter` and then walks `fallbackLayoutTypes` in order. Shop passes `['shopDocumentFooter']` - the type it shipped before core had one - so a site with a published shop footer keeps printing it with nothing migrated, and a `documentFooter` layout takes over the moment somebody publishes one. Which blocks get `_ctx` is derived from `moduleRscComponentsByLayoutType[layoutType]`, so a module contributes footer blocks by naming `documentFooter` in the block's own `layoutTypes` and nothing in core changes.
+
 ## Styles (Design System + Theme Style)
 
 **Admin → Appearance → Styles** (`/cacti/appearance/styles`) is a seven-tab editor for all visual design tokens, stored as `SiteConfig.designTokens` (nullable JSON, `version: 2`). The shape is defined in `lib/design/tokens.ts`.
