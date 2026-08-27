@@ -428,7 +428,21 @@ Two things that will bite otherwise:
   any of your blocks that belong on one (small print, a page number, a rule) and
   they turn up in its picker beside every other module's. One footer, designed
   once, on everything the site prints - which is rather the point, and the reason
-  it is not the shop's any more.
+  the shop's own copy of it was retired rather than kept alongside.
+
+  Starter templates for it go in a top-level `layoutStarters` in your manifest,
+  not in `layoutTypes.types`:
+
+  ```json
+  "layoutStarters": [
+    { "layoutType": "documentFooter", "import": "./lib/starterLayouts", "export": "documentFooterStarters" }
+  ]
+  ```
+
+  They are appended to whatever the type already offers, so several modules can
+  each put their own footer on the menu, and they are never seeded on install -
+  publishing a footer for somebody would silently redesign every document their
+  site prints.
 - **The print URL must not be world-readable.** `printPath()` puts a token in the
   query string because the headless browser fetches your page over HTTP and
   carries no session. Sign it, check it, and keep the page out of the search

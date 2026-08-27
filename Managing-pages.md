@@ -112,8 +112,8 @@ Use these to structure the page and create visual sections.
 | Block | What it does |
 |-------|--------------|
 | **Heading** | A standalone heading. Choose from sizes H2 through H5 (or Display for the biggest hero text). A **Font size** override lets one heading break from the sitewide style - type a number, pick the unit, per screen size if you like. **Block height** and **Vertical position** place the heading within a taller space (or the full screen), and both can differ per screen size too - a full-screen statement on desktop can settle back to normal height on phones. |
-| **Text** | A paragraph of body text. |
-| **Rich Text** | A full text editor with bold, italic, bullet lists, numbered lists, links, and blockquotes. A **Text colour** setting recolours the whole block - pick one of your site colours or set a custom colour of your own. Links keep their usual link colour so they still look clickable. |
+| **Text** | A paragraph of body text. **Text size** is a menu: the three named sizes it always had (Base, Lead, Large), and under them a run of plain pixel sizes from 8px up to 64px, for when the size wanted is a size rather than a step on a scale. Per screen size, like the alignment beside it. |
+| **Rich Text** | A full text editor with bold, italic, bullet lists, numbered lists, links, and blockquotes. A **Text colour** setting recolours the whole block - pick one of your site colours or set a custom colour of your own. Links keep their usual link colour so they still look clickable. **Text size** sets the body text in pixels; leave it on Default and nothing moves. Headings inside the block keep their own sizes. |
 | **Quote** | A styled pull quote with optional attribution, and an optional photo (pick one from your media library). The photo sits *inside* the quote panel, tucked between the coloured bar down the left edge and the quote itself. Choose its width, its shape (circle, rounded or square), and - if square isn't what you're after - type a height in pixels. Leave the height blank and it stays square, as before. |
 
 ### Actions

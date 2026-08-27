@@ -325,13 +325,13 @@ The invoice is a layout, like the shop's other pages. **Appearance → Layouts �
 
 | Block | What it prints |
 | --- | --- |
-| Document style | Nothing of its own. Sets the colours, the spacing and the rule thickness for every other block at once |
+| Style | Nothing of its own. Sets the colours, the spacing and the rule thickness for every other block at once |
 | Site Logo | Your letterhead. This one is not the shop's block but the site's own, the same one your header uses |
 | Heading | The heading, the invoice and order numbers, the date and any due date |
 | From | Your details, your registration numbers and, if you want it, your telephone number |
 | To | Who it is for, and the delivery address when it differs from theirs |
 | From and to (both columns) | Both of the above as one block. What every invoice designed before the split uses, and it carries on working |
-| Page number | "Page 2 of 3". Only says anything on a PDF footer layout - see below |
+| Page number | "Page 2 of 3". Only says anything on the Document Footer layout - see below, and it is only offered there |
 | Notice panel | A sentence of your own before the figures - how to pay, what the order was, when it falls due |
 | Items | What was bought, with options and an optional rate column. Product codes are off unless you turn them on |
 | Totals | Subtotal, discount, delivery, tax and the total |
@@ -356,15 +356,19 @@ These used to be boxes you typed a number of points into. They are menus of pixe
 
 **One footer, on every page, on everything.** The Footer block on the document itself prints once, after the last line - fine on a one-page invoice, no use on a four-page one. So there is a separate layout, printed into the bottom margin of every page of the PDF. Design it once and it covers the lot - invoices, credit notes, proformas, and quotes too, if you have that module. The **Page number** block is the one that counts the pages, and it only works here - it is filled in by the thing doing the printing, which is the only thing that knows how many pages there were.
 
-**There are now two places that footer can live, and you almost certainly want the new one.** **Appearance → Layouts → Document Footer** is Cactus's own, shared by everything the site prints rather than by the shop alone - so when you add something that prints paperwork of its own, it turns up on the same designed strip instead of asking you to build a second one. Shop's older **PDF footer** (under the Shop tab) is still there, still works, and is still what gets printed for as long as you have not made a Document Footer. Publish one of those and it takes over from then on. Nothing moves on its own, and nothing needs redoing: if you are happy with the footer you have, do nothing at all.
+These blocks now read **Document: Style**, **Document: Notice panel**, **Document: Footer**, **Document: Divider** and **Document: Page number** in the block list, where they used to say "Invoice:". They were never only the invoice's - the credit note, the proforma, the quote and a purchase order all draw with them - and a block called "Invoice: Page number" at the foot of a purchase order was a small lie told several times a day.
 
-Two things worth knowing. The footer sits **in the bottom margin**, so if it comes out cramped, give the page a deeper bottom margin in the page settings. And nothing is published for you: no footer layout of either kind means the PDF looks exactly as it did.
+**It lives at Appearance → Layouts → Document Footer**, which is Cactus's own rather than the shop's - so when you add something that prints paperwork of its own, it turns up on the same designed strip instead of asking you to build a second one. There used to be a second, shop-only **PDF footer** tab as well, which was one footer too many for anybody's good: it has gone, and anything you designed under it has moved across to Document Footer with the same name, the same blocks and the same settings. Nothing to redo, nothing to publish again, one entry in the list where there were two.
 
-**Start with Document style.** Drop it in once, anywhere, and it sets the accent colour used by the rule under the heading, the rule above the total, the bar down the side of the notice panel and the contact line in the footer - along with the shading behind the item table's column headings, how thick the accent rules are, whether corners are square or rounded, and how roomy the whole thing is. One field instead of the same field on six blocks. Leave any of them blank and that part keeps the look it had.
+**Two blocks are deliberately not offered on it.** **Style** is not, because the look of a document is set on the document, and a footer quietly disagreeing with the invoice above it is not a feature. **Footer** is not either, because the whole layout is the footer - one inside the other was a matryoshka doll nobody asked for. Small print that used to go in the Footer block goes in the **Notice panel** instead, set to **Small print**: the same wording, the same `{{PLACEHOLDERS}}`, no box round it. **If you already had a Footer block on a footer layout, it will no longer print - swap it for a Notice panel.**
+
+Two things worth knowing. The footer sits **in the bottom margin**, so if it comes out cramped, give the page a deeper bottom margin in the page settings. And nothing is published for you: no Document Footer means the PDF looks exactly as it did.
+
+**Start with Style.** Drop it in once, anywhere, and it sets the accent colour used by the rule under the heading, the rule above the total, the bar down the side of the notice panel and the contact line in the footer - along with the shading behind the item table's column headings, how thick the accent rules are, whether corners are square or rounded, and how roomy the whole thing is. One field instead of the same field on six blocks. Leave any of them blank and that part keeps the look it had.
 
 Then the blocks themselves take the details: how big the heading is and which side it sits on, whether the rule underneath is a hairline or thick in your colour, whether the dates read as two ruled columns or one line each ("Issued 6 April 2026"), whether the invoice number sits in that list or on its own above it, whether your details or the customer's come first, whether the table headings sit on a shaded band, whether the total is simply bold or set large above an accent rule, and whether "How to pay" and "Terms" stack or sit side by side. Every label on the document is a text box - "Description" can read "Item", "Unit price" can read "Unit ex VAT".
 
-**Rounded column headings, and the room round them.** With the item table's headings on a shaded band, **Items** lets you round the corners to any radius you like, put those corners on the outer ends of the band or on every heading cell, and set the space above, below and either side of them. The same block sets how much room an item row gets, how wide the description column is, and whether the headings read IN SMALL CAPITALS or exactly as you typed them. Where the Document style block sets a corner radius for the whole document, this one overrides it for this table alone. Every one of those menus starts on Default, which is the look you already have. The tax summary has a matching corner setting for its own headings.
+**Rounded column headings, and the room round them.** With the item table's headings on a shaded band, **Items** lets you round the corners to any radius you like, put those corners on the outer ends of the band or on every heading cell, and set the space above, below and either side of them. The same block sets how much room an item row gets, how wide the description column is, and whether the headings read IN SMALL CAPITALS or exactly as you typed them. Where the Style block sets a corner radius for the whole document, this one overrides it for this table alone. Every one of those menus starts on Default, which is the look you already have. The tax summary has a matching corner setting for its own headings.
 
 **Rows that have nothing to say are no longer printed.** An invoice with no due date used to leave a gap in the heading where the "Due by" line would have been. It does not any more - a line with nothing beside it is not a line. The Date and Due by rows also have Show/Hide switches of their own now, for a shop that would rather not print either.
 
@@ -447,7 +451,7 @@ It is a separate layout on purpose. The two documents disagree in half a dozen p
 
 The written blocks take one extra placeholder here: `{{PROFORMA_NOTICE}}`, which is the "this is not a VAT invoice" line from your settings. On an invoice it prints nothing at all, so it cannot go astray.
 
-It has page settings of its own too, so a proforma can be on different paper or at different margins from the invoice that follows it. The **PDF footer** is the same one your invoice uses - one footer, designed once, on every document you send.
+It has page settings of its own too, so a proforma can be on different paper or at different margins from the invoice that follows it. The **Document Footer** is the same one your invoice uses - one footer, designed once, on every document you send.
 
 Until you make a layout of your own, proformas print with the standard arrangement.
 
@@ -482,7 +486,7 @@ Credit note numbers look like `CN-000001`, and they run in a sequence of their o
 
 ### What it looks like
 
-The same as your invoice, because it **is** your invoice layout - page settings and all, and the same shared **PDF footer** too. There is nothing else to design: the credit note is drawn by the same six blocks on the same **Invoice document** layout, so an afternoon spent on your letterhead does the job twice. It leads with its own number, names the invoice it credits underneath, prints no due date because nothing is due, and where an invoice says "Paid in full - thank you" this says the money has gone back. That last line is yours to word.
+The same as your invoice, because it **is** your invoice layout - page settings and all, and the same shared **Document Footer** too. There is nothing else to design: the credit note is drawn by the same six blocks on the same **Invoice document** layout, so an afternoon spent on your letterhead does the job twice. It leads with its own number, names the invoice it credits underneath, prints no due date because nothing is due, and where an invoice says "Paid in full - thank you" this says the money has gone back. That last line is yours to word.
 
 Figures are printed as positive amounts under a "Credit note" heading, which is how a credit note is written and what your customer expects to read. A column of minus signs looks like a mistake.
 
