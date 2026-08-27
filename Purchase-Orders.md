@@ -10,10 +10,12 @@ It stands on its own. You do not need the Shop module and you do not need UK Boo
 
 ## What is in this release
 
-This is the module's first release, and it covers the first half of the job:
+So far the module covers the writing and the sending:
 
 - **Suppliers** - who you buy from, how to reach them, and the terms.
 - **Purchase orders** - raise, edit, approve, send, acknowledge, hold, close, cancel.
+- **The order as a document** - designed by you, in the same editor as everything else, printed as a PDF and emailed to the supplier with that PDF attached.
+- **Revisions** - change an order they already have and the copy they were sent is kept exactly as it was, for good.
 - **A history** on every order, saying who did what and when.
 
 Checking deliveries in, sending things back, supplier invoices and the three-way match, automatic reordering, a link suppliers can use to see their own order, and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
@@ -109,9 +111,78 @@ An approver can also **send it back**, with a note, which drops it to draft for 
 
 Every one of those changes is written to the order's own **history**, with who did it, when, and any note they left.
 
-**Once an order has gone to the supplier it cannot be edited.** For now it can be put on hold or cancelled and a fresh one raised. From the next release, an edit past that point will bump the order to a new revision and keep an exact copy of what the supplier was actually sent - which is the point. What you sent somebody is not a thing that should quietly change afterwards.
+A draft is yours to change as you like. **Once an order has gone to the supplier, changing it is an amendment** - see [Changing an order they already have](#changing-an-order-they-already-have).
 
-Only a draft can be deleted. Anything that has been out into the world gets cancelled instead, so the number and the trail survive.
+Only a draft can be deleted. Anything that has been out into the world gets cancelled instead, so the number and the trail survive. Cancel one the supplier has actually been sent and they are emailed about it, because a supplier who never hears is a supplier who delivers it anyway.
+
+---
+
+## The order itself
+
+Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
+
+**Appearance → Layouts → Purchase Orders → Purchase order document.** Three starting points come with the module:
+
+- **Standard purchase order** - published for you the moment the module is installed, so there is never a moment where an order will not print. Heading, both addresses, where the goods are going, the lines, the money and your terms.
+- **Designed purchase order** - the same order laid out properly: a rule in your own colour under the heading, the delivery address in a panel, a banded line table, and the instruction to quote your order number where nobody can miss it.
+- **Just the order** - heading, supplier, delivery address, lines. For a business that agrees its terms once and would rather not reprint them on every sheet.
+
+### The blocks
+
+Drag them about, drop the ones you do not want, and every one of them has its own colours, sizes and wording:
+
+| Block | What it prints |
+|---|---|
+| **Heading** | The word "Purchase order", your order number, the dates, your account number with them, and the revision flag on an amended order. |
+| **Who it is between** | Their details and yours, side by side. |
+| **From** / **To** | The same two, one at a time, for a layout that wants them in different places or at different sizes. |
+| **Deliver to** | Where the goods actually go - which on a drop-shipped order is neither address, and is the single most misread line on a purchase order. |
+| **Lines** | What you are buying: description, their code, quantity, unit cost, line total. |
+| **Totals** | Goods, discount, carriage, VAT and the order total, with the currency beside it. |
+| **Terms** | Your standing terms from settings, plus this order's payment and delivery terms. |
+| **Notes** | Whatever was typed on the order *for the supplier*. Notes for you never appear here and cannot be made to. |
+| **Authorised by** | Who raised it, who approved it, and a line to sign if you print them out. |
+| **Notice panel**, **Document style**, **Divider** | A sentence in a panel, the document's colours and spacing in one place, and a rule. |
+
+The **small print at the foot of every page** is not on this list, deliberately. That comes from the one **Document footer** layout shared by everything your site prints, so your registration line is designed once and appears on the purchase order, the invoice, the credit note and the quote alike. See [Appearance and design](Appearance-and-design).
+
+The notice panel and the terms accept placeholders - `{{ORDER_NUMBER}}`, `{{REQUIRED_BY}}`, `{{TOTAL}}` and a dozen more, listed under the box you type them into. A placeholder with nothing behind it disappears rather than printing itself.
+
+### Paper and margins
+
+With nothing selected in the editor, the left panel shows the **page settings**: the paper size, the margins and the print scale. They are the same settings the invoice and the quote use, so paperwork that ends up in the same folder is set on the same sheet.
+
+---
+
+## Sending it
+
+Open an order and there is a **The document** card:
+
+- **View document** opens the order exactly as it prints.
+- **Download PDF** saves it.
+- **Email it to the supplier** sends it, with the PDF attached, to the address on the supplier record - copying in whatever else that record lists.
+
+The email goes first and the order is only marked as sent once it actually has. If it will not go you are told why, in the words the mail service gave, and the order stays where it was. An order marked "Sent" that nobody ever received is how a business ends up waiting six weeks for goods it never ordered.
+
+Anything typed into the **Note** box travels with it, and is recorded against the order either way.
+
+If your site has no email set up, or the supplier has no email address on file, you are told so plainly - and the PDF is still there to attach to your own email by hand. Marking an order as sent without emailing it is still there too, under **What next**: plenty of orders go by phone or over a trade counter.
+
+**An order over your approval threshold cannot be emailed until it has been approved.** That holds whichever button you press.
+
+---
+
+## Changing an order they already have
+
+Edit an order that has gone out and Cactus asks one question: **what has changed.** Answer it and:
+
+- The version the supplier is holding is filed as a **revision**, exactly as it was printed, and never changes again.
+- The live order moves on to Rev 2, Rev 3 and so on, and the document prints that revision number where nobody can miss it.
+- The **Send the amended order** button emails them the replacement, on the amendment wording rather than the original.
+
+Past revisions are listed on the order with who made each change, when, and why.
+
+Amending is possible while the supplier can still act on it - sent, acknowledged, part received, on hold. An order that is finished with - fully received, closed or cancelled - is history, and raising a fresh one is the honest thing to do.
 
 ---
 
@@ -125,7 +196,8 @@ Only a draft can be deleted. Anything that has been out into the world gets canc
 - **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts.
 - **Where goods normally go** - your own address, filled in once.
 - **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate.
-- **Wording on the order** - the heading, the opening line, your terms, and a footer note.
+- **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
+- **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Chasing and the supplier link** - settings for two features that arrive later. Nothing is sent to anybody in the meantime.
 
 ---
@@ -137,6 +209,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 **With the Shop module:**
 - Order lines can be picked from your catalogue.
 - Suppliers can be linked to the supplier names your products are filed under.
+- Your trading identity is borrowed from your invoice settings for any box you leave blank in **Who is buying**.
 - From a later release, goods can be taken into stock as they arrive - if you switch it on.
 - Automatic reordering becomes possible at all, since it works out what to buy from what you have left.
 
@@ -152,10 +225,18 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 Three emails are yours to word, under **Settings → Emails → Purchase Orders**: the order itself, an amended order, and a cancellation. They all go to the supplier, and none of them can be switched off - a supplier who never sees your cancellation is a supplier who delivers it anyway.
 
-Sending them arrives with the next release, along with the printed order they attach. The wording is here now so it is ready when it does.
+The order and the amendment both carry the PDF as an attachment. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
 
 ---
 
 ## Installation
 
 Install the module from **Modules** in your admin, then grant whichever of the six permissions each of your roles should have. There is nothing to configure before it will work: the settings all have sensible defaults, and the only one most sites will want to change straight away is the address goods should be delivered to.
+
+---
+
+## Who can open the document page
+
+The document has an address of its own, and it is deliberately not public. Anybody signed in with `purchase-orders.access` can open it; the thing that prints the PDF gets a signed link that stops working half an hour after it is made. Nobody else can read one, even knowing the number.
+
+That is on purpose, and it is different from an invoice. An invoice is a customer's own record and they get a permanent link to it. A purchase order is what *you* pay *your* supplier, the numbers run in sequence, and there is nobody outside the building who should be able to count their way through them. The supplier's own view of their own order - scoped to that one order, expiring, and revocable - arrives with the supplier portal in a later release.

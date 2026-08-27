@@ -434,6 +434,17 @@ Two things that will bite otherwise:
   carries no session. Sign it, check it, and keep the page out of the search
   index.
 
+Purchase Orders is the shortest worked example of the whole shape: a
+`purchaseOrderDocument` layout type of its own with thirteen part-blocks, a public
+page at `/purchase-order/<number>`, and `lib/print-token.ts` signing an HMAC over
+the order number *and an expiry thirty minutes out*. That page also opens for a
+signed-in user holding the module's own read permission, so the link keeps working
+after the token behind it has aged out - which is what lets one page serve both the
+printer and a human. How long a token should live is a judgement about the
+document: an invoice is a customer's own record and its token never expires, a
+purchase order is what you pay your suppliers and its token is measured in
+minutes.
+
 ### Hosting your types under another module's tab: `host`
 
 An add-on whose pages are part of another module's surface should not open a
