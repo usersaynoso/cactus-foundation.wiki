@@ -21,8 +21,9 @@ So far the module covers the writing, the sending and the checking in:
 - **Supplier bills** - enter their invoice, attach their PDF, have it checked against what you ordered and what turned up, query it or approve it for payment.
 - **A history** on every order, every return and every bill, saying who did what and when.
 - **Bills and credits going through to the books** by themselves, where you run UK Bookkeeping.
+- **Reordering** - a level per product, and the draft orders that follow when you drop below it, grouped by supplier and mindful of their minimum.
 
-Automatic reordering, a link suppliers can use to see their own order, the handoff into the books and the reports all follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
+A link suppliers can use to see their own order, and the reports, follow in later releases. Their tabs are already there, each saying what it will do, so you can see the shape of the thing rather than being surprised by it later.
 
 ---
 
@@ -289,6 +290,44 @@ Some things worth knowing about it:
 
 ---
 
+## Reordering
+
+**Purchasing → Reorder** is the tab that buys things before you run out of them, and it needs the Shop module: it works out what to buy from what you have left, so something has to be keeping count.
+
+### Setting a level
+
+A level is two numbers against one product:
+
+- **Order when it drops to** - how few you are willing to have.
+- **Buy this many at a time** - usually however the supplier sells the thing. A box of twelve, a pallet of forty.
+
+You can also say who to buy it from. Leave that alone and whoever your catalogue files the product under is used, matched against your own supplier list by name.
+
+Only products something is keeping a count of can have a level - a level on a product nobody is counting is a level that can never be crossed. Picking a product borrows the low-stock level and the supplier already on it as a starting point, both of which you can change.
+
+### What it does with them
+
+Every time you open the tab, and once a night, the module works out for each level: what is on the shelf, what is already on its way to you, and whether the two together have dropped to the level. If they have, it buys whole lots of your reorder quantity - as many as it takes to get back above the level, so a product that has been under it for a fortnight is put right in one order rather than nudged along night after night.
+
+**What is already on order counts, drafts included.** That is what stops the same order being raised every night until fourteen of them are sitting there. It also means a draft nobody ever sends holds the product back for ever - if a draft is not going to happen, cancel it.
+
+Everything that should be bought is grouped into one draft order per supplier, with their terms applied:
+
+- **Their minimum order value holds the order back** rather than padding it out. An order that is short is shown, with how far short it is, and left to grow. Nothing quietly adds four hundred pounds of something nobody asked for to clear a minimum.
+- **Carriage follows their threshold.** Over it, carriage is left off; under it, their carriage charge goes on the draft, because they are going to charge it whether or not the paperwork mentions it.
+
+The price on each line is whatever **that** supplier last charged you for that product, falling back to the cost price in your catalogue. Two suppliers stocking the same chair at different prices do not borrow each other's.
+
+Anything that cannot be ordered is listed under **Waiting on something**, each with its own reason: nobody is set to supply it, the supplier is on hold, nothing is counting it, nobody said how many to buy, or the product has left the catalogue.
+
+### Who actually presses the button
+
+**Nothing is ever sent to a supplier.** Every order this raises is a draft, sitting on the Orders tab exactly as if you had typed it, waiting for somebody to read it, change it and send it. Drafts over your approval threshold still need approving, the same as any other.
+
+**Raising them overnight is off until you switch it on** - Settings → Purchase Orders → Reordering. Off, the tab still works everything out and you press **Raise a draft order** against a supplier yourself; that button ignores the minimum, because you have looked at it and decided. On, the drafts are waiting for you in the morning.
+
+---
+
 ## The order itself
 
 Every purchase order has a document: the sheet the supplier reads, files and quotes back at you. You design it, once, and every order is printed from it.
@@ -387,6 +426,7 @@ Two small things worth knowing:
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
+- **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
 - **Chasing and the supplier link** - settings for two features that arrive later. Nothing is sent to anybody in the meantime.
 
 ---
@@ -400,7 +440,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Suppliers can be linked to the supplier names your products are filed under.
 - Your trading identity is borrowed from your invoice settings for any box you leave blank in **Who is buying**.
 - Goods can be taken into stock as they arrive, if you switch it on - and whoever is waiting for that product to come back is emailed at the same time. Goods sent back come off the count the same way.
-- Automatic reordering becomes possible at all, since it works out what to buy from what you have left.
+- Reordering works at all, since it needs something keeping count to work out what to buy.
 
 **With the UK Bookkeeping module:**
 - Bill lines can be filed under your own expense categories as you type them.
