@@ -350,10 +350,20 @@ for somebody to read and send.
 delivery address off the customer's order rather than to you, copied across
 exactly as they typed it. The supplier is buying the parcel a journey, not two.
 
+**The company heads the label** where the customer gave one at the checkout,
+with the person underneath as the contact - which is how a delivery to a
+business has to be addressed, and how a post room works out whose it is. No
+company, and the person heads the label as before.
+
 **Each line names the service that line has to be sent on**, in the words the
 customer bought - flat-packed, pre-assembled, and the date they were promised.
-What that service costs sits on the order as carriage, which is where this
-module has always kept delivery money.
+The price of that service is printed beside it on the line, so an order split
+across two or three services says which line each slice of the carriage came
+off. The money itself still sits on the order as carriage rather than in the
+line total, which is where this module has always kept delivery money - a line
+total that swallowed it would disagree with every supplier invoice you ever
+match against it. A service the customer paid nothing for prints its name and
+no figure, because there is nothing to buy back.
 
 **The price is what the product costs you, never what the customer paid.**
 Delivery is bundled into the price on the customer's order, so buying at that
@@ -583,8 +593,8 @@ Drag them about, drop the ones you do not want, and every one of them has its ow
 | **Heading** | The word "Purchase order", your order number, the dates, your account number with them, and the revision flag on an amended order. |
 | **Who it is between** | Their details and yours, side by side. |
 | **From** / **To** | The same two, one at a time, for a layout that wants them in different places or at different sizes. |
-| **Deliver to** | Where the goods actually go - which on a drop-shipped order is neither address, and is the single most misread line on a purchase order. |
-| **Lines** | What you are buying: description, their code, quantity, unit cost, line total. |
+| **Deliver to** | Where the goods actually go - which on a drop-shipped order is neither address, and is the single most misread line on a purchase order. The country is left off unless you switch it on, because "GB" under every postcode is noise on a sheet going four miles up the road; switch it on and it prints properly spelled out ("France", not "FR"). |
+| **Lines** | What you are buying: description, their code, quantity, unit cost, line total. Under the description sits anything the supplier has to act on differently - the delivery service and what it costs, your own code, the date wanted, a discount. |
 | **Totals** | Goods, discount, carriage, VAT and the order total, with the currency beside it. |
 | **Terms** | Your standing terms from settings, plus this order's payment and delivery terms. |
 | **Notes** | Whatever was typed on the order *for the supplier*. Notes for you never appear here and cannot be made to. |
@@ -695,7 +705,7 @@ Two small things worth knowing:
 - **Where goods normally go** - your own address, filled in once.
 - **Money** - the currency you keep your books in. Suppliers may of course bill you in theirs; each order and each bill carries its own currency and its own exchange rate. Also the expense category a bill line falls back to when nobody picked one, and **Put approved bills straight into the books**, which is on where you run UK Bookkeeping and greyed out where you do not.
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
-- **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
+- **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year. To be rid of the opening line ("Please supply the following, quoting our order number on all paperwork.") either clear that box, which drops it everywhere, or turn it off on the layout that prints it - **Document layout → the Heading block → Opening line → No** - which leaves the wording where it is for a layout that does want it. The "Just the order" starter layout ships with it off already.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
 - **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
 - **Buying for customer orders** - whether a paid customer order drafts its purchase orders by itself. Off by default, and greyed out on a site with no shop. It drafts and stops; nothing is ever sent to a supplier without somebody sending it. See [Having it drafted the moment they pay](#having-it-drafted-the-moment-they-pay).
