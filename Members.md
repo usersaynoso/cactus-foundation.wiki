@@ -168,6 +168,10 @@ Sitting near the top of that page is **Your details**, holding the member's full
 
 The organisation box can be switched off under **Users → Settings → Sections** if your site has no use for it, and then it's properly gone - not merely hidden, since nothing new can be saved into it either. Anything already there is left alone, so switching it back on brings everything back. It's on to begin with, being one optional box and rather useful to anyone selling to businesses.
 
+Underneath that switch sits **Make it required**, which does what it says: the box stops calling itself optional, the Save button won't go until there's something in it, and the same rule is applied when the details are saved rather than only in the browser. Off to begin with, since a shop selling to the public would otherwise be stopping people saving their own name until they'd invented a company. Nobody who signed up years ago is chased for it - they're simply asked the next time they open the page.
+
+Members who arrived through the checkout don't start empty either. When a guest order is matched to a newly created account - which happens once the email address has been verified - the name and organisation from that order are copied onto the account, and the same happens when somebody already signed in places an order. Only ever into blanks: anything the member has typed on their own account page wins, so a correction is never quietly undone by an older order.
+
 There's no phone number beside any of this, on purpose - a number is how a courier reaches whoever's at a particular door, so the Shop keeps one against each saved address instead.
 
 
