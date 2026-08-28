@@ -324,6 +324,8 @@ Everything that should be bought is grouped into one draft order per supplier, w
 
 The price on each line is the supplier's own current price list where you keep one and have switched them on, then whatever **that** supplier last charged you for that product, then the cost price in your catalogue. Two suppliers stocking the same chair at different prices never borrow each other's, at any of the three.
 
+Each line is described the way their price list describes it, too, where the list carries the code - your own shop title is written to sell the thing, not to pick it off their shelf. Your name for it stays on the line underneath on the Orders screen. No list, no code on it, and your own name is used exactly as before.
+
 Anything that cannot be ordered is listed under **Waiting on something**, each with its own reason: nobody is set to supply it, the supplier is on hold, nothing is counting it, nobody said how many to buy, or the product has left the catalogue.
 
 ### Who actually presses the button
@@ -357,13 +359,18 @@ company, and the person heads the label as before.
 
 **Each line names the service that line has to be sent on**, in the words the
 customer bought - flat-packed, pre-assembled, and the date they were promised.
-The price of that service is printed beside it on the line, so an order split
-across two or three services says which line each slice of the carriage came
-off. The money itself still sits on the order as carriage rather than in the
-line total, which is where this module has always kept delivery money - a line
-total that swallowed it would disagree with every supplier invoice you ever
-match against it. A service the customer paid nothing for prints its name and
-no figure, because there is nothing to buy back.
+The delivery is then priced the way everything else on the sheet is priced -
+down the columns. Under the goods figures on that line sit its own quantity,
+what the service costs for one, and what it comes to across the line, so an
+order split across two or three services says which line each slice of the
+carriage came off and a supplier can check it against their own rates without
+reading a sentence. The money itself still sits on the order as carriage rather
+than in the line total, which is where this module has always kept delivery
+money - a line total that swallowed it would disagree with every supplier
+invoice you ever match against it. A service the customer paid nothing for
+prints its name and no figures, because there is nothing to buy back. The
+emailed copy has no columns to use, so it still says the same two figures in
+words.
 
 **The price is what the product costs you, never what the customer paid.**
 Delivery is bundled into the price on the customer's order, so buying at that
@@ -375,6 +382,14 @@ own price list is used ahead of your cost price where you keep one - see
 your product records one (**Shop → the product → Product codes → Supplier SKU**),
 and under your SKU where it does not, which is what a supplier who has never
 given you a code of theirs reads it as anyway.
+
+**Their words, not yours, either.** Where their price list carries the code, the
+line is described the way THEY describe it on that list. Your shop listing title
+is your own invention - written to sell the thing to a customer, and no help at
+all to somebody picking it off a shelf in their warehouse. Your name for it stays
+on the line underneath on the Orders screen, and is what receiving and the reports
+go on matching against, so nothing is lost. No price list, or a list that does not
+name that code, and your own name is used exactly as before.
 
 **Pressing it twice does not order twice.** The panel lists what has already been
 raised for that order and says so instead. Cancel those first if you genuinely
@@ -455,6 +470,8 @@ If you have the Shop module, your shop already keeps a list of each supplier's c
 A Google Sheet has to be **shared so that anyone with the link can view it**, otherwise all we get back is Google's sign-in page and the import says exactly that. Which tab the link is on is respected, so a workbook with a tab per range imports the one you linked to.
 
 **Upload instead** is there for everything else: a spreadsheet emailed to you, a list behind a login, a supplier with no link at all. Save it as a CSV and choose the file. Very large files are the one thing to watch: a spreadsheet over about four megabytes cannot be sent up from a browser, and it says so and asks you to put it somewhere with an address instead, where the reading happens on the server and the file never goes near your browser at all.
+
+**A big sheet is fine from a link.** Suppliers rarely send a price list on its own - the same sheet usually carries the photography captions, the body copy and eighty columns of specification alongside, and thirty megabytes of that is an ordinary export rather than a mistake. Only the columns a price list needs are read out of it, so size is not the problem it sounds like: anything up to about sixty megabytes imports, and a very large one takes a few seconds longer to come down. Past that, or if it is still arriving after forty seconds, you are told - and a sheet with just the codes and the prices on it will go through in moments.
 
 Either way the same reading applies. A column of codes and a column of prices is enough, and the headers can say whatever they already say - "Supplier SKU", "Product code", "Code", "Trade price", "Net price", "RRP" and a good many others are all understood. Where a list carries both a trade price and a retail one, the trade price is the one taken.
 
