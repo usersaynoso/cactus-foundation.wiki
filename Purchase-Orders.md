@@ -22,6 +22,7 @@ The module is finished: everything below is in it, and the buying side of a busi
 - **A history** on every order, every return and every bill, saying who did what and when.
 - **Bills and credits going through to the books** by themselves, where you run UK Bookkeeping.
 - **Reordering** - a level per product, and the draft orders that follow when you drop below it, grouped by supplier and mindful of their minimum.
+- **Buying for a customer order** - one draft per supplier off what somebody has just bought, delivered straight to them, either at the press of a button or the moment they pay.
 - **Suppliers' price lists** - their own catalogue kept on file, so an order is drafted at what they charge today, and you are told the week a code is renamed or stopped.
 - **A link for the supplier** - their own view of their own order, which they can accept, offer a different date on, or tell you something is short - and change nothing at all.
 - **Reports** - what you have committed to and not yet had, what is late, goods in without an invoice, invoices in without the goods, and what you spend with whom.
@@ -58,6 +59,7 @@ For each one you can record the contact details, the account number you buy unde
 - **Lead time**, in days.
 - **Minimum order value** - the order screen tells you when you are under it.
 - **Carriage paid over** and **carriage charge**.
+- **Discount** - the percentage you have off their list. It is used when you import a price list of theirs that quotes retail prices, and nowhere else; leave it empty for a supplier who sends you trade prices already. Empty is not the same as 0%: one is "nothing recorded", the other is "we have checked, and they give us nothing".
 
 **Status** is Enabled, On hold or Disabled. Disabled keeps the record and every order filed against it, and simply drops the name out of the list you pick from. **On hold** does the same, but says why: it is for a supplier you have stopped buying from for now rather than one you have finished with.
 
@@ -378,6 +380,45 @@ dropped in silence, and nothing stops the rest of the order being raised.
 Raising them needs `purchase-orders.create`, and the panel is only there at all
 for somebody who can see purchasing.
 
+### Having it drafted the moment they pay
+
+**Settings → Purchase Orders → Buying for customer orders.** Off until you switch
+it on, and off is how every site starts.
+
+With it on, the drafts are typed for you the instant the money lands - the same
+drafts the button would have made, one per supplier, going straight to the
+customer's address, priced the same way. It makes no difference how they paid:
+card, PayPal, Square, bank transfer you cleared by hand yourself, or an order
+that came to nothing and needed no payment at all.
+
+**It drafts and it stops.** Nothing is approved, nothing is sent, no supplier
+hears a word. What is being automated is the typing, not the buying - a draft
+sitting on the Orders tab commits you to nothing, and somebody still reads it and
+presses Send. Drafts over your approval threshold still need approving, exactly
+as they would if you had typed them.
+
+**You are told when something could not be bought, and only then.** A run nobody
+started has nobody watching it, so if a line could not be matched to a supplier -
+or the whole order could not be - an email says which one and why. When everything
+was bought you hear nothing, because a machine that writes every morning to say
+it is fine is a machine nobody reads by the second week. The drafts are on the
+Orders tab either way, and the customer order's own Purchasing panel says which
+of them appeared by themselves.
+
+**Nothing gets missed if the till hiccups.** If the payment came in while the site
+was mid-deploy, or you switched this on the day after a busy weekend, the overnight
+run picks up anything paid in the **last week** that never had a purchase order
+raised against it. Anything older than a week is left alone: switching this on is
+not a decision to go back through your history and buy it all again.
+
+**A refund after the fact is flagged, not undone.** A customer order cancelled or
+refunded once its purchase orders were already drafted shows a warning on the
+order, because nobody chose to raise those and nobody is watching them. It is left
+for you to sort out: the goods may already be on their way, and that is a
+conversation with the supplier rather than something to cancel behind your own
+back. An order that is *already* cancelled or refunded is never bought for in the
+first place.
+
 ---
 
 ## Suppliers' price lists
@@ -390,17 +431,36 @@ It needs nothing else installed. A supplier publishes a price list whether or no
 
 A list belongs to one supplier and has a name - whatever they call it. "Seating 2026", "Trade price list", "Spring". You can also record where it lives, and when it starts applying.
 
-If you have the Shop module, your shop already keeps a list of each supplier's catalogues, and you can simply **pick one of those** rather than typing the address again. Doing that brings the address across and remembers which one it was, so the same link is not kept in two places drifting apart.
+If you have the Shop module, your shop already keeps a list of each supplier's catalogues, and you can simply **pick one of those** rather than typing the address again. Doing that brings the address across and remembers which one it was, so the same link is not kept in two places drifting apart - and it is what lets **Import** go and read the list rather than asking you for a file.
 
-Nothing is ever fetched from that address. It is there so whoever goes looking next time knows where to look.
+**The prices on it are** says what the numbers in the list mean:
+
+- **What you pay** - a trade list, already net. This is how every list behaves unless you say otherwise.
+- **Retail, less your discount** - the supplier prints what a customer would pay, and your price is that less the percentage on their supplier record. The discount comes off every price as the list is imported, so what ends up on file, and on a purchase order, is what you actually pay. If there is no discount recorded against that supplier, nothing comes off and the import says so rather than pretending.
 
 ### Importing the prices
 
-Upload the supplier's spreadsheet as a CSV. A column of codes and a column of prices is enough, and the headers can say whatever they already say - "Supplier SKU", "Product code", "Code", "Trade price", "Net price" and a good many others are all understood. Where a list carries both a trade price and a retail one, the trade price is the one taken.
+**Import** reads the list straight from the address on it. There is nothing to download and nothing to upload: press it, read what it would change, and say yes. It only ever happens when you press the button - nothing here goes off and fetches anything on a schedule, or in the background, or overnight.
+
+A Google Sheet has to be **shared so that anyone with the link can view it**, otherwise all we get back is Google's sign-in page and the import says exactly that. Which tab the link is on is respected, so a workbook with a tab per range imports the one you linked to.
+
+**Upload instead** is there for everything else: a spreadsheet emailed to you, a list behind a login, a supplier with no link at all. Save it as a CSV and choose the file. Very large files are the one thing to watch: a spreadsheet over about four megabytes cannot be sent up from a browser, and it says so and asks you to put it somewhere with an address instead, where the reading happens on the server and the file never goes near your browser at all.
+
+Either way the same reading applies. A column of codes and a column of prices is enough, and the headers can say whatever they already say - "Supplier SKU", "Product code", "Code", "Trade price", "Net price", "RRP" and a good many others are all understood. Where a list carries both a trade price and a retail one, the trade price is the one taken.
 
 Pack size, minimum order quantity, lead time, discount group and a discontinued column are all read as well, when they are there.
 
-**You are shown what the file would do before anything happens.** How many prices are in it, which column was read as what, and - comparing it against the list already on file - what is new, what has gone, what has moved price, what they have stopped selling, and what has come back under a **new code**. That last one is why the comparison exists: a supplier who reissues the same chair under a new number leaves everything you sell under the old one quietly unbuyable, and nothing else on your site would ever tell you.
+**The headings do not have to be on the first line.** Most suppliers' spreadsheets are exports from something else, and exports arrive with a blank row, a title, a row of merged group headings, and only then the columns. The first fifteen rows are looked at and the one that reads like a header row is the one used.
+
+### When it reads the wrong column
+
+Some things cannot be guessed. A sheet carrying both a "SKU" and a "Catalogue Code" gives no clue which of them goes on a purchase order, because that is a fact about your supplier rather than about the file. A range sheet with eighty-nine columns will have several that could plausibly be a price.
+
+So under every preview there is **Say which column is which**, which opens itself when the reading has plainly gone wrong. Pick the row the headings are on, then point each thing - their product code, the description, the price, pack size, smallest order, lead time, discount group, no-longer-sold - at the column it actually lives in, or at **Not in this file** where they simply do not send it. Press **Read it again like this** and the preview is worked out afresh.
+
+What you pick is **kept on that list**, so next month's import reads itself. It is kept by heading as well as by position, so a supplier who inserts a column, or adds a row above their headings, does not quietly shift everything along by one. **Work it out for me** forgets the mapping and goes back to reading the headings.
+
+**You are shown what the list would do before anything happens.** Where it was read from, what discount came off it, how many prices are in it, which column was read as what, and - comparing it against the list already on file - what is new, what has gone, what has moved price, what they have stopped selling, and what has come back under a **new code**. That last one is why the comparison exists: a supplier who reissues the same chair under a new number leaves everything you sell under the old one quietly unbuyable, and nothing else on your site would ever tell you.
 
 Then you press the button, or you do not.
 
@@ -408,8 +468,9 @@ Two things are worth knowing:
 
 - **An import replaces the list.** A price list is a statement about a whole range on the day it was published, so anything on file that is not in the file goes. Merging would keep last year's codes alive for ever, which is the exact thing this is here to prevent.
 - **A file that reads as nothing is refused.** Every price a supplier has disappearing because somebody uploaded the wrong sheet is not the sort of thing a confirmation box makes acceptable.
+- **What you agreed to is what you get.** A list fetched from a link is read again when you press the button, and checked against the version you were shown. If the supplier has edited their sheet while you were reading the comparison, nothing is imported and you are handed the new comparison to look at instead.
 
-Rows that cannot be read - no code, a price that says "POA", a code in there twice at two different prices - are listed one by one with the row number the spreadsheet shows, and the rest of the file still imports. Nothing is dropped in silence.
+Rows that cannot be read - no code, a price that says "POA", a code in there twice at two different prices - are counted and the first twenty listed with the row number the spreadsheet shows, and the rest of the file still imports. Nothing is dropped in silence. If most of the file is in that list, the columns are pointing at the wrong things and the picker is the place to fix it.
 
 ### Pricing orders off them
 
@@ -637,6 +698,7 @@ Two small things worth knowing:
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
 - **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
+- **Buying for customer orders** - whether a paid customer order drafts its purchase orders by itself. Off by default, and greyed out on a site with no shop. It drafts and stops; nothing is ever sent to a supplier without somebody sending it. See [Having it drafted the moment they pay](#having-it-drafted-the-moment-they-pay).
 - **Suppliers' price lists** - whether an order line is priced off a supplier's own list where one names the code. Off by default. You can keep lists on file either way; this is the switch that lets them price anything. See [Suppliers' price lists](#suppliers-price-lists).
 - **Chasing and the supplier link** - whether a supplier hears from you when an order is late, how late it has to be, and how often to ask again; and whether every order you send carries a link of its own, and how long those links last. See [Chasing a late supplier](#chasing-a-late-supplier) and [The supplier's own link](#the-suppliers-own-link).
 
@@ -652,7 +714,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 - Your trading identity is borrowed from your invoice settings for any box you leave blank in **Who is buying**.
 - Goods can be taken into stock as they arrive, if you switch it on - and whoever is waiting for that product to come back is emailed at the same time. Goods sent back come off the count the same way.
 - Reordering works at all, since it needs something keeping count to work out what to buy.
-- A supplier's price list can be picked from the catalogues your shop already records for them, and your products can be checked against the codes and prices they currently publish.
+- A supplier's price list can be picked from the catalogues your shop already records for them - which is also what lets it be imported straight from the link rather than from a file - and your products can be checked against the codes and prices they currently publish.
 - A customer's order can be bought in at the press of a button, one draft per supplier, delivered straight to them - see [Buying for a customer order](#buying-for-a-customer-order).
 
 **With the UK Bookkeeping module:**
