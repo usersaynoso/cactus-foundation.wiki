@@ -101,6 +101,36 @@ Cards issued in the UK and the EEA generally need the extra bank check (Strong C
 
 **How each method reads at checkout.** At the bottom of the **Payment methods** list, every method gets a card of its own holding the two things a shopper actually sees. A switch decides whether its logo appears beside the name, with the badge itself sitting right there so you can see what you are switching off; a method that brought no logo has no switch, there being nothing to show. Below that is the sentence printed under the name, saying who handles the money - "Credit and debit card payments are securely handled by our payment partner Stripe", and so on. Every method arrives with wording of its own and you can write straight over it. Empty the box again and the original comes back, so there is no way to lose it, and a method that arrived with nothing to say shows nothing until you type something in. Switching a logo off keeps it off the page altogether rather than merely out of sight.
 
+
+### Letting people pay a bank transfer later
+
+Bank transfer and cash both end the same way: an order goes in, nobody has been
+paid, and it sits there until somebody remembers. A fair number never do - not
+out of bad faith, but because the transfer was going to be done later that
+evening and later that evening turned into next week.
+
+So an unpaid order offers a second door. On the customer's own order page, under
+the bank details, is a short list of the automated methods you already take -
+Instant Bank Pay, Card payment (Square) - and the amount still owed on a button.
+They pick one, pay it there and then, and the order carries on exactly as if it
+had been paid at the checkout: stock, receipt, invoice and refunds all behave the
+same. Nothing is taken away in the process. Your bank details stay on the page
+for as long as the money is owed, because plenty of people genuinely want to pay
+that way, and **Confirm payment** on your own order screen still does what it
+always did if the transfer turns up after all.
+
+The switch is on the **Payment methods** list, under *Paying an order after it
+has been placed*, and it is on to begin with. The methods it offers are the ones
+you have already switched on, so it asks nothing new of you - and if you take
+bank transfer precisely to keep the card fees off, one switch says so.
+
+Two smaller things worth knowing. Only methods that have said they can settle an
+order that already exists are offered, which today means Instant Bank Pay and
+Card payment (Square); Stripe and PayPal are not on that list yet. And a customer
+who starts a payment and thinks better of it loses nothing: they come back to
+their order page with the bank details where they left them, free to try the
+other method, or the transfer, or neither.
+
 ---
 
 ## Adding products
