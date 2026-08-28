@@ -45,12 +45,14 @@ Once installed, the module appears in your admin sidebar if it adds any admin pa
 
 Every install means one rebuild. Doing an install, then a Cactus update, then a round of module updates means sitting through three of them, which is two too many.
 
-So when you click **Install** and there is other work waiting, Cactus asks first. The dialog offers, ticked by default:
+So when you click **Install**, Cactus has a quick look for anything else waiting - you'll see the button say *Checking…* for a moment - and if it finds something, it asks first. The dialog offers, ticked by default:
 
 - **Also update Cactus to v…** - shown when a Cactus update is waiting. Only offered if you're allowed to change settings; if module installs are all you can do, this one won't appear.
 - **Also update the modules with updates waiting** - shown when any installed module has a newer release, listing which ones and what they'd move to.
 
 Untick whatever you'd rather leave alone. Everything ticked goes out in the same deployment as the install, so you wait once.
+
+Nothing waiting means no dialog at all - the install just gets on with it, as it always did. The look is taken at the moment you click rather than when the page loaded, so a Cactus release that landed while you were reading the store still gets offered.
 
 Each update is still checked for compatibility on its own, exactly as **Update all** does. Anything that isn't happy - a module wanting a newer Cactus than the one going out, or another module you haven't got - is left where it is and reported back with the reason, while the rest go ahead.
 
