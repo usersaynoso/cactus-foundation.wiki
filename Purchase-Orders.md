@@ -24,7 +24,9 @@ The module is finished: everything below is in it, and the buying side of a busi
 - **Reordering** - a level per product, and the draft orders that follow when you drop below it, grouped by supplier and mindful of their minimum.
 - **Buying for a customer order** - one draft per supplier off what somebody has just bought, delivered straight to them, either at the press of a button or the moment they pay.
 - **Suppliers' price lists** - their own catalogue kept on file, so an order is drafted at what they charge today, and you are told the week a code is renamed or stopped.
-- **A link for the supplier** - their own view of their own order, which they can accept, offer a different date on, or tell you something is short - and change nothing at all.
+- **Proforma suppliers** - the ones who invoice before they will confirm anything. Their order waits for their proforma, waits again while you pay it, and only then can they confirm it.
+- **A link for the supplier** - their own view of their own order, where they can download it, send you their proforma, confirm it with their own acknowledgement attached, give you a date line by line, tell you something is short, and say what has actually left them - and change nothing at all.
+- **Despatches and packing slips** - a supplier who sends an order in three lorries tells you about all three, with a tracking number each, and takes away a packing slip for every box.
 - **Reports** - what you have committed to and not yet had, what is late, goods in without an invoice, invoices in without the goods, and what you spend with whom.
 - **Chasing** - a note to a supplier whose order is late, on the schedule you set, or one you send yourself.
 - **Four spreadsheets** to take away, and a tile on your dashboard.
@@ -38,7 +40,7 @@ Purchasing is a set of permissions on your core roles, set from **Users → Role
 - `purchase-orders.access` - see the Purchasing section at all.
 - `purchase-orders.create` - raise and edit orders, and manage the supplier list.
 - `purchase-orders.approve` - approve an order that is over your threshold, or send it back.
-- `purchase-orders.receive` - book deliveries in, and send goods back.
+- `purchase-orders.receive` - book deliveries in, and send goods back. Also recording a despatch a supplier has emailed you about, which `purchase-orders.create` can do as well.
 - `purchase-orders.bills` - enter, query and approve supplier invoices, and record a credit when it arrives.
 - `purchase-orders.catalogues` - keep suppliers' price lists, and import them.
 - `purchase-orders.settings` - change the settings.
@@ -55,6 +57,7 @@ Administrators hold all seven without being given them, as they do everywhere el
 
 For each one you can record the contact details, the account number you buy under, their VAT number, an address, and the terms you actually buy on:
 
+- **How we buy from them** - a credit account, or proforma. Proforma means they invoice before they will confirm anything, and it changes what their own link does: see [Suppliers who want paying first](#suppliers-who-want-paying-first).
 - **Payment terms**, both as words ("Net 30") and as a number of days, so a later release can work out when a bill is due.
 - **Lead time**, in days.
 - **Minimum order value** - the order screen tells you when you are under it.
@@ -102,6 +105,28 @@ Set the threshold to 0 to have every order approved, which is what a business th
 An order that is under the threshold - or a site that leaves approvals off - goes straight out. Nobody is made to approve something the settings say does not need it.
 
 An approver can also **send it back**, with a note, which drops it to draft for whoever raised it.
+
+---
+
+## Suppliers who want paying first
+
+Some suppliers will not lift a finger until the money is in. Set **How we buy from them** to **Proforma** on the supplier and every order you raise for them knows it.
+
+What happens then:
+
+1. You send the order as usual.
+2. The supplier opens their link and it tells them, in as many words, that you pay this one up front. They send you their **proforma invoice** through the page, with their own invoice number and the amount if it is not simply the order total.
+3. You get an email, the file is filed in your media library under Purchasing, and it turns up on the order under **Proforma and supplier documents** with a link to open it.
+4. Somebody here presses **Mark the proforma as paid**, with your payment reference if you want one recorded. That is a person's decision, with their name against it - nothing guesses it off a bank feed.
+5. The supplier's page changes the moment you do. Now, and not before, they can confirm the order.
+
+Until that button is pressed the supplier's confirm button is not there, and the page says why: *"Send us your proforma first. We will pay it, and then you can confirm the order here."* It is a proper stop rather than a hint, because a supplier who confirms before the money has moved is exactly the confusion this is here to prevent.
+
+**It is frozen onto the order.** Whether an order waits for a proforma is decided when it is raised, off the supplier's terms at that moment. Move a supplier onto an account next year and last year's orders still read as they always did.
+
+**And it can be overridden per order.** A one-off from a supplier you have an account with who wants the money up front, or a proforma supplier who has agreed to put this one on the account: the card on the order has a link either way. It is under **Proforma and supplier documents**, and it disappears once the proforma is marked paid.
+
+If you press paid by mistake, **Take that back** undoes it. The proforma itself stays where it is; only the payment is unwound.
 
 ---
 
@@ -664,18 +689,25 @@ Amending is possible while the supplier can still act on it - sent, acknowledged
 
 Switch **the supplier link** on in settings and every order you email carries a link of its own. It opens that one order, and nothing else on your site.
 
-What the supplier sees is the order exactly as it prints, and under it a short panel where they can:
+What the supplier sees is a panel of everything they can tell you, and under it the order exactly as it prints. **The panel is above the order, not below it**, which sounds like a detail until you have watched somebody scroll past forty lines of desks looking for the button that says yes.
 
-- **accept it** - "yes, we can supply this";
-- **offer a different date**, if what you asked for is not going to happen;
-- **say something is short**, line by line, with how many they cannot send;
+In the panel they can:
+
+- **download the order as a PDF** - the same file you would email them, printed off the same layout, for their own system;
+- **send you their proforma**, on an order to a supplier you pay up front (see [Suppliers who want paying first](#suppliers-who-want-paying-first));
+- **accept it** - "yes, we can supply this" - and **attach their own order acknowledgement** while they are there, which files their PDF against the order and confirms it in one press. Attaching one is optional; they can simply confirm;
+- **give you a date line by line**, if what you asked for is not going to happen. A supplier sending an order in three drops has three answers, and one box for the lot was never the truth;
+- **say something is short**, line by line, with how many they cannot send at all;
+- **tell you what they have actually sent**, with a tracking number, and take away a packing slip for that delivery (see [What they have sent, and the packing slip](#what-they-have-sent-and-the-packing-slip));
 - **leave a message** about anything else.
 
-**None of it changes your order.** Accepting it marks the order as acknowledged, which is the one thing it does. A date or a shortage is written down against the order for you to act on - your prices, your quantities and your terms are exactly where you left them. A purchase order somebody else can edit is not a purchase order.
+**None of it changes your order.** Accepting it marks the order as acknowledged; a despatch is filed as a despatch and books nothing in. A date or a shortage is written down against the order for you to act on - your prices, your quantities and your terms are exactly where you left them. A purchase order somebody else can edit is not a purchase order.
+
+Two of those can be switched off in settings if you would rather they came by email: **letting suppliers send you files**, and **letting them say what they have sent**. Files arriving through the link are the one place on your site where somebody with no account can put something on it, so they are checked for what they really are rather than what they are called, capped in size, and never run - and if that is still one door too many, the page tells them to email it instead.
 
 ### Handling what they say
 
-Open the order and there is a **What the supplier said** card, newest first. Where they have offered a date there is a **Use 2026-05-04** button, which moves the order's expected date and records that you did.
+Open the order and there is a **What the supplier said** card, newest first. Where they have offered dates there is a **Use these 3 dates** button, which moves each of those lines and pulls the order's own expected date out to the last of them, and records that you did. An older reply that offered one date for the whole order still has its own **Use 2026-05-04** button, and always will.
 
 A shortage has no such button, on purpose. Cutting a line down is a change to an order they are holding a copy of, so it goes the proper way round: amend the order and send them the replacement, or use **Give up on the rest** on the line where that is really what has happened.
 
@@ -711,11 +743,55 @@ Two small things worth knowing:
 
 ---
 
+## What they have sent, and the packing slip
+
+A supplier who ships an order in three lorries used to send you three emails. Now they tell the page.
+
+In the **Have you sent any of it?** block on their link they tick what has gone, put the date it left them, and add the carrier and a tracking number if there is one. Each of those is a **despatch**, numbered in its own series (DSP-00007 by default), and the moment it is filed they get a **packing slip** to download and put in the box.
+
+- Only what is genuinely left to send is offered. Two browser tabs cannot despatch the same pallet twice, and a quantity typed larger than what is outstanding is trimmed rather than believed.
+- Every despatch they have filed stays listed on their page with its own **Download the packing slip** link, so the file can be fetched again next week without anybody asking you for it.
+- On your side, the order grows a **What the supplier has sent** card: every despatch, what was on it, the carrier and tracking (as a link where they gave you one), and the same packing slip to download.
+
+### When the supplier will not use the link
+
+Plenty of them will not. They email, or they ring, and somebody here writes it down.
+
+**Record a despatch** on that same card opens a form with what is still to send, a box per line, the date it left them, the carrier, the tracking number and a tracking link. Save it and you get the same row, the same number and the same packing slip - the table simply says *Entered here* rather than *Told to us by the supplier*, so you can always tell which is which.
+
+Two things it does differently from the supplier's own page, both on purpose:
+
+- **It works on an order already marked received**, where theirs does not. Writing up last week's paperwork is an ordinary thing to be doing; a supplier confirming a despatch against an order you have finished with is not.
+- **Anything over what is still to send is trimmed to it.** A supplier who sends more than you ordered is an over-delivery to flag when it turns up (see [More than you ordered](#more-than-you-ordered)), not a packing slip claiming goods that were never on the order. The form says so, and tells you if it had to trim anything.
+
+**Remove** takes a despatch back off, whichever way it was filed, for the day somebody types the wrong quantity or the supplier files the same pallet twice. It unpicks nothing else: goods-in keeps its own records and this does not touch them. The packing slip printed off it stops working, which is right - a slip for a delivery that was never made is a sheet nobody should be able to fetch - though anybody already holding the PDF keeps it, as they would with any file.
+
+Either `purchase-orders.receive` or `purchase-orders.create` can do both. On a small site that is the same person; on a larger one it could be either desk, and a note about goods coming is not a change to what was ordered.
+
+**A despatch is not a delivery.** It books nothing in, counts nothing, moves no stock and changes no status. It is the supplier saying a pallet left them on Tuesday; **Deliveries** is still somebody here saying it turned up and counting it. The two arrive days apart and the day they are merged is the day a stock count moves because a supplier pressed a button.
+
+### The packing slip
+
+The third document the module prints, designed exactly the way the order is: **Appearance → Layouts → Purchase Orders → Packing slip**. Two starting points come with it, and the standard one is published for you so a slip will always print.
+
+Its blocks are its own - a heading carrying the despatch number and the order number, your own name and address, where the box is going, what is in it against what was ordered, how it travelled, and notes - while the **Document style** and **Divider** blocks are the same ones the order and the returns note use. Design your purchasing paperwork once and you have designed all three.
+
+Two things about this document are not negotiable, and they are the whole reason it exists as a document of its own:
+
+- **There is no money on it.** Not a unit cost, not a line total, not an order total. There is no field to print one from and no switch to turn one on. On an order you have drop-shipped, the person opening that box is your customer, and what your supplier charged you for it is between you and your supplier.
+- **Your supplier is not named on it.** Your name is at the top, because that is who your customer bought from.
+
+It also says when there is more to come. A box holding eight of the twelve somebody ordered, with nothing on the paperwork to say so, is the single most common reason a delivery gets reported as wrong when it is not - so the slip prints both figures and a line saying the rest is following.
+
+The wording is yours: **Settings → Purchase Orders → Wording on a packing slip**, including what somebody should do if the box is short or damaged.
+
+---
+
 ## Settings
 
 **Settings → Purchase Orders.**
 
-- **Numbering** - the prefix on order, goods-received and returns numbers. Changing a prefix only affects what comes next; everything already raised keeps the number it was given.
+- **Numbering** - the prefix on order, goods-received, returns and despatch numbers. Despatches have a series of their own because what left the supplier and what you booked in are different things. Changing a prefix only affects what comes next; everything already raised keeps the number it was given.
 - **Approvals** - whether, and over what.
 - **Checking what arrives** - how much over-delivery you will accept without a flag, and how far a supplier's invoice may drift from your order on price and on quantity before it is queried. All three are in use.
 - **Add goods to stock when they arrive** - off by default, and greyed out entirely on a site with nothing keeping stock counts. It covers both directions: deliveries add, returns take off. See [Checking goods in](#checking-goods-in).
@@ -724,10 +800,11 @@ Two small things worth knowing:
 - **Who is buying** - your own name, address, contact details, VAT number and company number, as they print at the top of an order. Leave a box empty and, where you run the Shop module, whatever is on your invoices is used instead - there is no need to type your VAT number twice. Also the start of the filename a saved PDF gets.
 - **Wording on the order** - the heading, the opening line, your terms, and a footer note. **These are frozen onto an order the first time it is sent**, so re-wording your terms next March does not quietly re-word an order somebody accepted last year. To be rid of the opening line ("Please supply the following, quoting our order number on all paperwork.") either clear that box, which drops it everywhere, or turn it off on the layout that prints it - **Document layout → the Heading block → Opening line → No** - which leaves the wording where it is for a layout that does want it. The "Just the order" starter layout ships with it off already.
 - **Wording on a returns note** - its own heading, opening line and terms, plus the start of the filename a saved note gets. It has its own wording because "please supply the following" on a note about goods going back is quite the mixed message.
+- **Wording on a packing slip** - the heading, the opening line, and what somebody should do if the box is short or damaged, plus the start of the filename a saved slip gets. Its own wording again, because this one goes in the box and is read by your customer rather than by your supplier.
 - **Reordering** - whether draft orders are raised overnight from your reorder levels. Off by default, and greyed out on a site with no catalogue. See [Reordering](#reordering).
 - **Buying for customer orders** - whether a paid customer order drafts its purchase orders by itself. Off by default, and greyed out on a site with no shop. It drafts and stops; nothing is ever sent to a supplier without somebody sending it. See [Having it drafted the moment they pay](#having-it-drafted-the-moment-they-pay).
 - **Suppliers' price lists** - whether an order line is priced off a supplier's own list where one names the code. Off by default. You can keep lists on file either way; this is the switch that lets them price anything. See [Suppliers' price lists](#suppliers-price-lists).
-- **Chasing and the supplier link** - whether a supplier hears from you when an order is late, how late it has to be, and how often to ask again; and whether every order you send carries a link of its own, and how long those links last. See [Chasing a late supplier](#chasing-a-late-supplier) and [The supplier's own link](#the-suppliers-own-link).
+- **Chasing and the supplier link** - whether a supplier hears from you when an order is late, how late it has to be, and how often to ask again; whether every order you send carries a link of its own, and how long those links last; whether suppliers may **send you files** through that link (their proforma and their acknowledgement); and whether they may **say what they have sent** and take away a packing slip for each delivery. The last two are on, and greyed out entirely with the link itself off. See [Chasing a late supplier](#chasing-a-late-supplier), [The supplier's own link](#the-suppliers-own-link) and [What they have sent, and the packing slip](#what-they-have-sent-and-the-packing-slip).
 
 ---
 
@@ -755,7 +832,7 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 ## Emails
 
-Six emails are yours to word, under **Settings → Emails → Purchase Orders**. Five go to the supplier - the order itself, an amended order, a chase when it is late, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The sixth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying.
+Six emails are yours to word, under **Settings → Emails → Purchase Orders**. Five go to the supplier - the order itself, an amended order, a chase when it is late, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The sixth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying. That one covers everything they can say - accepting the order, a proforma arriving, dates, shortages, a despatch and a plain message - so nothing sits waiting for somebody to happen to open the screen.
 
 The order, the amended order and the returns note carry the PDF as an attachment. The chase does not: the supplier already has the order, and sending the same document again reads as a fresh one. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
 
@@ -771,7 +848,9 @@ Install the module from **Modules** in your admin, then grant whichever of the s
 
 ## Who can open the document page
 
-Both documents have an address of their own, and they are deliberately not public. Anybody signed in with `purchase-orders.access` can open them; the thing that prints the PDF gets a signed link that stops working half an hour after it is made; and a supplier holding a live link of their own can open that one order. Nobody else can read one, even knowing the number - and a link made for an order will not open a returns note, or the other way about.
+All three documents have an address of their own, and they are deliberately not public. Anybody signed in with `purchase-orders.access` can open them; the thing that prints the PDF gets a signed link that stops working half an hour after it is made; and a supplier holding a live link of their own can open that one order, download it as a PDF, and download the packing slip for any delivery on it. Nobody else can read one, even knowing the number - and a link made for an order will not open a returns note or a packing slip, or the other way about.
+
+The supplier's own key is checked twice over on a packing slip: it opens one order, and the delivery being asked for has to be on that order. So a supplier who works out that despatch numbers run in sequence still cannot read somebody else's customer's address.
 
 That is on purpose, and it is different from an invoice. An invoice is a customer's own record and they get a permanent link to it. A purchase order is what *you* pay *your* supplier, the numbers run in sequence, and there is nobody outside the building who should be able to count their way through them.
 
