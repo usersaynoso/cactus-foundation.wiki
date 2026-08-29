@@ -82,6 +82,16 @@ Your email service has to be willing to send as each of those addresses. With Br
 
 If one address needs to go out through a different account altogether, **How replies are sent** lets that inbox carry its own Brevo key or its own outgoing mail server. Most sites will never need it.
 
+### Writing a new one
+
+Not everything starts with somebody writing to you. **Write a message** sits at the top of the inbox rail, above your addresses, and gives you a blank message: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it.
+
+**It goes out as whichever inbox you were looking at.** Standing in `accounts@` and pressing Write means writing as `accounts@`, which is almost always what you meant. The **From** menu at the top of the message is there for the times it is not: pick any of your addresses and the message leaves as that one instead, with that inbox's name on replies and its signature, and the answer comes back to that inbox. Only addresses you are allowed to send from appear in the menu, so nothing on it can turn round and refuse you.
+
+Once it has gone, you are standing in the new conversation, which behaves exactly like one somebody started for you: it can be assigned, snoozed, noted on and replied to, and their answer joins it rather than arriving as something unrelated.
+
+If you are looking at **All**, at **Not filed**, or at one of the other channels, the menu opens on your first address rather than guessing. And if none of your addresses is one you may write from, the button is not there at all, rather than there and disappointing.
+
 ### Copying replies to your Sent folder
 
 Off by default. With it on, every reply you send from here is also filed in the mailbox's own Sent folder, so the Mail app on your phone agrees with the site. With it off, your replies live here and your phone's Sent folder stays empty.
@@ -91,6 +101,27 @@ If the copy fails, your email has still gone. The message will say the copy did 
 ### Attachments
 
 You can attach anything from your media library. There is a ceiling of about nine megabytes for everything on one message, which is what the email services themselves allow, and **an attachment that will not fit is refused before you send** rather than quietly dropped on the way out. A file you have not put in the media library yet needs uploading there first.
+
+---
+
+## Sending your other modules' post from an inbox
+
+Your site sends plenty of email nobody types: an order confirmation, a purchase order to a supplier, a note that goods are on their way. All of it has always gone out as the one address on **Settings → Emails**, which is fine until somebody replies to it - and then a delivery question and a supplier's proforma are both sitting in the site's general post, waiting for whoever reads that to work out who they belong to.
+
+So two of the modules that send the most now carry a box of their own:
+
+- **Settings → Purchase Orders → Which inbox this comes from** - the address your purchase orders, chases, cancellations and returns notes leave as.
+- **Settings → Shop → Notifications → Which inbox this comes from** - the address your order confirmations, despatch notes and the rest of your customer post leave as.
+
+Pick one of your inboxes and that mail goes out as that address, under the name it answers on, and replies come home to it. A supplier answering a purchase order lands in the inbox the people chasing that order are already reading, in the same conversation as everything else that supplier has ever said. Each box saves the moment you choose - there is no separate Save to press.
+
+Leave both as **the site's usual address** and nothing whatsoever changes. That is what they are set to, and a site that never opens them sends exactly what it sent before.
+
+Three things worth knowing:
+
+- The box only appears if you may manage this module's settings. Somebody who runs the shop but has no business repointing the site's mail does not see it.
+- **The email itself is not copied into the conversation.** It went through your email service rather than through your mailbox, so what shows in here is the reply, starting a conversation of its own. What the site sent is still on that person's timeline, in the site's own record of what went out.
+- Delete an inbox and any module pointed at it quietly goes back to the site's usual address. Nothing stops sending.
 
 ---
 
@@ -104,9 +135,9 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-On the left is the list of inboxes with their unread counts, then **All**, then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
+On the left is **Write a message**, then the list of inboxes with their unread counts, then **All**, then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
 
-In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
+In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
 
 You can assign a conversation to somebody, snooze it until a date, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
 
