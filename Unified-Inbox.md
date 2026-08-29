@@ -179,7 +179,11 @@ Three things worth knowing:
 
 ## How often it checks
 
-Automatically, **once an hour on a paid hosting plan and once a day on the free one**. That is the hosting plan's limit rather than a choice. There is a **Check now** button on the settings page for when you are waiting on something, with a minute's cooldown between presses so your mail provider does not take it personally.
+Automatically, **once an hour on a paid hosting plan and once a day on the free one**. That is the hosting plan's limit rather than a choice.
+
+For when you are waiting on something, there is a **refresh button at the top left of the inbox itself** - the circular arrow just to the left of the **All** tab. Press it and the site goes and fetches your post there and then, from every mail account at once, and tells you what it found. There is a minute's cooldown between presses so your mail provider does not take it personally, and it will say so plainly if you are early. The same thing per account still lives on the settings page as **Check now**.
+
+The refresh button only appears if you look after the inbox and there is a mail account for it to check - there is no sense offering a button whose only possible answer is no.
 
 The first collection does not fetch everything at once. New post is picked up straight away, and the history is walked backwards a batch at a time over the following checks until it reaches as far back as you asked for under **How far back to go when starting out** (twelve months to begin with). A mailbox with years in it takes a while to fill in, and the settings page shows the progress while it does.
 
@@ -187,7 +191,9 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-Along the top is a row of tabs: **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row.
+Along the top is a row of tabs: **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row, and the refresh button sits at the start of it, before **All** (see [How often it checks](#how-often-it-checks)).
+
+Opening a conversation, searching, writing a message and every other button on this screen now change only the part of the screen that changed. They used to fetch the whole page again, sidebar and all, which is why the inbox had a habit of blinking at you between clicks. The address in your browser still says exactly what you are looking at, so a view can still be sent to a colleague and the back button still behaves.
 
 Underneath is a second row for where a conversation stands - **Open**, **Snoozed**, **Done**, **Everything** - each with the number behind it, and the search box at the end. Under that sit the narrower cuts: unread only, the ones assigned to you, or the ones assigned to a particular colleague.
 
@@ -209,7 +215,7 @@ The order belongs to the site rather than to you, so everybody who opens the inb
 
 ### Reading email safely
 
-A message someone else wrote is shown inside its own sealed frame, on a light background in both light and dark mode. The sender chose their colours assuming a white page, and repainting the background dark while leaving their text alone is how a message ends up black on black. The rest of the screen follows your theme as usual.
+A message someone else wrote is shown inside its own sealed frame, on a light background in both light and dark mode. It opens at a proper reading height and then grows to whatever the message actually needs, rather than starting life as a letterbox. The sender chose their colours assuming a white page, and repainting the background dark while leaving their text alone is how a message ends up black on black. The rest of the screen follows your theme as usual.
 
 **Pictures hosted elsewhere are not loaded until you ask.** Press **Show pictures** and they are fetched by the site rather than by your browser, so a marketing email learns nothing about you, your location or when you opened it. Links open in a new tab.
 
