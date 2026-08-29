@@ -114,9 +114,13 @@ If you are looking at **All**, at **Not filed**, or at one of the other channels
 
 The phone goes halfway through a reply, and until now that cost you the reply. **Save as a draft** puts the whole box down as it stands, and it waits under **Drafts** in the list of addresses until you come back to it.
 
-**Drafts is a tab of its own**, because it is not one address - it is everything you have started, across every address you can write from. The number beside it is how many are waiting.
+**Drafts is a tab of its own**, because it is not one address - it is everything half-written, across every address you can read. The number beside it is how many are waiting.
 
-**They are yours alone.** A shared address does not make a shared notepad: nobody else sees what you have half-written, however much of the inbox you share with them. Nor does anybody else's appear in your list.
+**A draft on a shared address can be read by whoever shares it**, the same as every other message on that address. A colleague who is off sick does not take the supplier's half-answered question with them: their unfinished reply is there under Drafts, with their name on the row, and you can open it and read it.
+
+**Reading one is not the same as taking it over.** Somebody else's draft opens for reading only - you can see who it is to, what it says and what is clipped to it, and that is all. Changing it, throwing it away and sending it stay with the person who wrote it, because finishing a colleague's sentence and posting it over their name is a different thing altogether. Your own drafts open in the writing box exactly as before.
+
+A draft on a live chat, an enquiry or a phone conversation has no address on it to share, so that one stays private to whoever wrote it.
 
 Picking one back up depends on what it is. A saved reply lives under its conversation, so clicking it opens the conversation with your words still in the box, the customer's message above them, and Reply, Reply to all or Forward set to whichever you had chosen. A message you had not finished starting opens the writing box again exactly as you left it - recipients, subject, attachments and all. There is one draft per conversation per person, which is the box, put down; saving again writes over it rather than leaving you to choose between two halves of the same sentence.
 
@@ -215,7 +219,7 @@ The order belongs to the site rather than to you, so everybody who opens the inb
 
 ### Reading email safely
 
-A message someone else wrote is shown inside its own sealed frame, on a light background in both light and dark mode. It opens at a proper reading height and then grows to whatever the message actually needs, rather than starting life as a letterbox. The sender chose their colours assuming a white page, and repainting the background dark while leaving their text alone is how a message ends up black on black. The rest of the screen follows your theme as usual.
+A message someone else wrote is shown inside its own sealed frame, on a light background in both light and dark mode. It takes up as much room as the message actually needs - a two-line reply is two lines, a long one is as long as it is - and a message that will not say how big it is gets a generous height rather than the letterbox it used to get. The sender chose their colours assuming a white page, and repainting the background dark while leaving their text alone is how a message ends up black on black. The rest of the screen follows your theme as usual.
 
 **Pictures hosted elsewhere are not loaded until you ask.** Press **Show pictures** and they are fetched by the site rather than by your browser, so a marketing email learns nothing about you, your location or when you opened it. Links open in a new tab.
 
