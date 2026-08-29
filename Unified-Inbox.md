@@ -256,6 +256,16 @@ When a person's address matches something else on your site, it appears in the p
 
 When somebody quotes an order number, a purchase order number or a quote reference in a message, it is attached to the conversation automatically. **Nothing is attached until the number is checked and found to exist**, anything attached that way says it was found automatically, and it comes off in one click. If your reference numbers are an unusual shape, the three boxes under **Spotting references** take your own pattern.
 
+### Attaching an order or a purchase order yourself
+
+Most people do not quote their order number, and a supplier answering a purchase order almost never does. **Attach something**, under the list of what is already attached, opens a list of your records to pick from rather than a box demanding a number.
+
+It opens on whichever kind suits the address you are reading. If purchasing sends its emails as this address, it opens on purchase orders; if the shop sends as it, it opens on orders. Which address each of them sends as is the **Sending address** panel on that module's own settings - **Settings → Purchase Orders**, and the Notifications section of **Settings → Shop**. If you have not chosen one, the list simply starts on the first kind of record you have.
+
+The records belonging to whoever you are talking to come first, so a supplier's own open orders are usually the first thing in the list and attaching one is a single click. Typing narrows it, by number, by the name on the record or by the address it was placed with. You can still attach something by its number alone: type the number and press **Attach**, and it goes on if a record with that number exists.
+
+You only see records from parts of the site you are allowed into. Somebody who reads the inbox but has no business in the shop is not offered a list of your customers' orders, and if the site keeps no records of that sort at all, there is no attach button to press.
+
 ### Automated email
 
 Order confirmations, purchase order emails and the like are sent by your email service and never touch your mailbox, so no mail client can be asked about them. They appear on a person's timeline anyway, from the site's own record of what it sent: what went, when, and whether it failed. **There is no copy of what it said**, because that record is a delivery ledger rather than an archive, and the page says so where it shows them.
