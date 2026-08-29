@@ -1134,13 +1134,14 @@ A module can register scheduled jobs by declaring `cronJobs` in `cactus.module.j
 
 ### How the schedule is actually run
 
-The site registers exactly **one** cron with Vercel: `/api/cron/dispatch`, hourly. That dispatcher reads every installed module's `cronJobs` (and core's own) and calls the ones that have come due since they last ran, recording each job's last run in the core `CronRun` table.
+The site registers exactly **one** cron with Vercel: `/api/cron/dispatch`. That dispatcher reads every installed module's `cronJobs` (and core's own) and calls the ones that have come due since they last ran, recording each job's last run in the core `CronRun` table. The tick is hourly by default and speeds up on its own if any job on the site is set to run more often.
 
 There is one entry rather than one per job because Vercel's Hobby plan allows two cron jobs per project, and core plus the shipped modules declare more than twenty - a per-job list would stop a Hobby site deploying at all. One entry fits every plan, and it never has to be rewritten as modules come and go.
 
 What that means when you write a schedule:
 
-- **Your schedule is honoured to the tick, not to the minute.** The dispatcher wakes hourly on a paid plan, so `30 6 * * *` runs at the 07:00 tick. On Vercel's Hobby plan the dispatcher itself only runs once a day, so everything runs once a day - as it always did there.
+- **Your schedule is honoured to the tick, not to the minute.** The dispatcher wakes hourly on a paid plan by default, so `30 6 * * *` runs at the 07:00 tick. On Vercel's Hobby plan the dispatcher itself only runs once a day, so everything runs once a day - as it always did there.
+- **What you declare is the default, not the last word.** The site owner can change any job's frequency in **Settings → Schedules**, and the tick speeds up to match. Declare the schedule your module actually wants; it will be kept unless somebody deliberately changes it.
 - **Design for "runs roughly daily"** and pair anything time-sensitive with a manual "Check now" button in your admin screen.
 - **A job is never run twice for one missed window.** If the site was asleep for a week, a nightly job runs once when it wakes, not seven times.
 - **The first time a job is seen it is recorded, not run.** Installing your module does not fire its cron immediately; the job starts on its own schedule from the next tick.
@@ -1148,6 +1149,24 @@ What that means when you write a schedule:
 - **The path must be your own.** A `cronJobs` entry pointing anywhere other than `/api/m/<your-module-name>/...` is refused, because the dispatcher calls it with core's `CRON_SECRET` attached.
 
 The one entry lives in a committed `vercel.json` at the repo root. It has to be committed: Vercel reads `vercel.json` out of the commit when it *creates* the deployment, so a `vercel.json` written during `npm run build` is written after the only moment anything reads it. Core writes the file into an install's repository as part of the core update and the module registry sync (`lib/cron/vercel-file.ts`, `lib/updates/core.ts`, `lib/modules/github.ts`).
+
+### Putting the frequency on your own settings tab
+
+Every job already appears in **Settings → Schedules**, so you do not have to do anything. But if the frequency is part of what your module *is* - a mail check, a stock import - the owner will look for it on your tab, not in core's list. Core exports the control for exactly that:
+
+```tsx
+import { CronScheduleSetting } from '@/components/admin/CronScheduleField'
+
+<CronScheduleSetting
+  path="/api/m/my-module/cron/sync"
+  label="How often to check"
+  hint="Anything faster than your site currently wakes up will rebuild the site."
+/>
+```
+
+It fetches its own state, saves through core's `/api/admin/cron`, and reports back whether a deploy was started. You need no route, no table, no settings key and no knowledge of the dispatcher. It renders nothing at all if the path is not a job this install has, so an older core or a manifest that failed to parse costs you a missing control rather than a broken tab.
+
+If you are building your own layout around it, `CronScheduleField` (the bare select), `saveCronFrequency` and `describeSaveResult` come from the same file. Both need the viewer to hold `config.manage` - the API refuses otherwise, so gate your panel accordingly or accept that it will show an error to anyone else.
 
 **Authenticating cron requests.** Nothing changes here: the dispatcher calls your route with `Authorization: Bearer $CRON_SECRET`, exactly as Vercel used to. Your cron route just checks that header:
 

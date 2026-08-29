@@ -257,6 +257,28 @@ Running the wizard again always creates a new draft - it never overwrites the ex
 
 ---
 
+## Schedules tab
+
+Everything your site does on a timer, in one list, grouped by what it belongs to - your website's own housekeeping first, then each add-on you have installed.
+
+Each job has a dropdown: **every minute, 5, 10, 15, 20 or 30 minutes, every hour, every 3, 6 or 12 hours, or once a day**. The first choice is always **Normal**, which is whatever the job was set up to do - a weekly search-engine audit stays weekly, at the time it was meant to run, unless you deliberately move it. Picking a new frequency keeps the time of day the job prefers wherever that still makes sense: a job that likes 3.40am, set to every 6 hours, runs at 3.40, 9.40, 15.40 and 21.40.
+
+Beside each job is when it last ran, and what went wrong if something did.
+
+### Your site's wake-up time
+
+The banner at the top says how often your site wakes up. That is set for you from whichever job runs most often, and it is the soonest anything on this page can possibly happen - a job set to every 5 minutes on a site that wakes hourly would arrive hourly, which is why the two move together.
+
+Asking for something faster than your site currently wakes up **rebuilds the site**. That takes a minute or two, happens on its own, and needs your site connected to GitHub. If it is not connected, your choice is still saved and takes effect the next time you update.
+
+### Before you set something to every minute
+
+Frequent checking is not free. Your host charges for the time your site spends working, and a job that takes twenty seconds and runs every minute spends rather a lot of it. Something small and quick every minute is pennies; something heavy every minute is not. Hourly, or every 15 minutes, covers most of what most sites need - and anything you want *right now* usually has a "Check now" button of its own.
+
+One thing this page cannot do: if your site is on a free hosting plan, your host only wakes it once a day no matter what you choose here.
+
+---
+
 ## Integrations tab
 
 Shows the connection status of:

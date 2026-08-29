@@ -639,7 +639,7 @@ Retention is `SiteConfig.emailLogRetentionMonths` (default 12), swept by `GET /a
 
 ## Scheduled work
 
-The site registers exactly **one** cron job with Vercel: `/api/cron/dispatch`, hourly, declared in a committed `vercel.json` at the repository root. Everything else core or a module wants scheduled hangs off that single tick.
+The site registers exactly **one** cron job with Vercel: `/api/cron/dispatch`, declared in a committed `vercel.json` at the repository root. Everything else core or a module wants scheduled hangs off that single tick. The tick is hourly by default and gets faster on its own if any job on the site is set to run more often than that - see [Choosing how often a job runs](#choosing-how-often-a-job-runs) below.
 
 `vercel.json` has to be committed rather than generated. Vercel reads it when it **creates** a deployment, out of the pushed commit - so a `vercel.json` written during `npm run build` is written after the only moment anything would have read it. Core writes the file into an install's own repository as part of the core update (`lib/updates/core.ts`) and the module registry sync (`lib/modules/github.ts`), which is a one-off repair on the first sync after this shipped and a no-op afterwards. `isSkippedCorePath` keeps the generic core reconcile off it, so an upstream tag can never delete the install's copy.
 
@@ -654,7 +654,19 @@ There is one entry rather than one per job because Vercel's Hobby plan allows tw
 
 A job seen for the first time is **recorded, not run**: installing a module does not fire its cron immediately, and the first tick after this shipped does not fire every job on the site at once. Each starts on its own schedule from the following tick.
 
-The practical cost is that a schedule is honoured to the tick rather than to the minute - `30 6 * * *` runs at the 07:00 tick on a paid plan, and once a day on Hobby, which is all Hobby ever allowed.
+The practical cost is that a schedule is honoured to the tick rather than to the minute - on an hourly tick, `30 6 * * *` runs at the 07:00 tick, and on Hobby once a day, which is all Hobby ever allowed.
+
+### Choosing how often a job runs
+
+**Settings → Schedules** lists every job this site runs on a timer, grouped by what owns it, each with a dropdown: every minute, 5, 10, 15, 20 or 30 minutes, every hour, every 3, 6 or 12 hours, or once a day. The first option is always **Normal**, which is whatever the job's author declared - a weekly SEO audit stays weekly unless somebody deliberately changes it. The permission is `config.manage`, the same key that guards the navigation editor.
+
+What is stored is the **choice** (`'15m'`), never a cron expression - `CronSchedule`, keyed by the job's path, no row meaning "as its author set it". The expression is rebuilt from the job's *current* declared schedule each time it is read (`lib/cron/frequencies.ts`), which is what makes a module update safe: a module that moves its nightly job from 03:40 to 04:10 takes the owner's "once a day" with it. The minute and hour the author chose are the **anchor** and are carried into the new frequency, so `40 3 * * *` set to "every 6 hours" becomes `40 3,9,15,21 * * *` rather than being dragged to midnight.
+
+The tick follows the jobs. `resolveDispatchSchedule()` (`lib/cron/jobs.ts`) measures every effective schedule with `minIntervalMinutes()` and `dispatchScheduleForInterval()` picks the slowest of `*/1`, `*/5`, `*/10`, `*/15`, `*/20`, `*/30` that is still at least as frequent as the fastest job, falling back to the hourly default. Rounding is always **down**: a seven-minute job gets a five-minute tick, because checking sooner than needed costs almost nothing and checking later means the job does not run when it was asked to.
+
+Because Vercel reads `vercel.json` when it *creates* a deployment, a change that moves the tick is not live on save - it needs a commit and a build. `PATCH /api/admin/cron` calls `syncVercelJson()` (`lib/modules/github.ts`) only when the tick actually moves; that writes the one file to the install's repository with `[cactus-deploy]` in the message, which triggers the build. The response says whether a deploy was started (`deploy: 'triggered' | 'not-needed' | 'unavailable'`), and a site with no GitHub App connected keeps the setting and picks the new tick up at its next update rather than losing the change.
+
+Costs are worth knowing before setting anything to every minute. On Vercel's fluid compute, Active CPU billing pauses during I/O but **provisioned memory does not**, and the dispatcher stays alive awaiting the job's own response - so a minute-by-minute job bills for both instances for its whole wall-clock duration. A tick that finds nothing due is a fraction of a second and costs pennies a month; a job that runs for twenty-odd seconds every minute is a different proposition.
 
 ## Info pages and the Puck builder
 
