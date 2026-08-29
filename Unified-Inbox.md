@@ -102,7 +102,7 @@ If one address needs to go out through a different account altogether, **How rep
 
 ### Writing a new one
 
-Not everything starts with somebody writing to you. **Write a message** sits at the top of the inbox rail, above your addresses, and gives you a blank message: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it.
+Not everything starts with somebody writing to you. **Write a message** sits at the right-hand end of the row of addresses and opens a blank message in a box over the top of the list: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it. The conversations stay where they were underneath, and closing the box - the cross, **Cancel**, or the Escape key - puts you straight back to them.
 
 **It goes out as whichever inbox you were looking at.** Standing in `accounts@` and pressing Write means writing as `accounts@`, which is almost always what you meant. The **From** menu at the top of the message is there for the times it is not: pick any of your addresses and the message leaves as that one instead, with that inbox's name on replies and its signature, and the answer comes back to that inbox. Only addresses you are allowed to send from appear in the menu, so nothing on it can turn round and refuse you.
 
@@ -114,15 +114,23 @@ If you are looking at **All**, at **Not filed**, or at one of the other channels
 
 The phone goes halfway through a reply, and until now that cost you the reply. **Save as a draft** puts the whole box down as it stands, and it waits under **Drafts** in the list of addresses until you come back to it.
 
-**Drafts sits directly under All**, because it is not one address - it is everything you have started, across every address you can write from. The number beside it is how many are waiting.
+**Drafts is a tab of its own**, because it is not one address - it is everything you have started, across every address you can write from. The number beside it is how many are waiting.
 
 **They are yours alone.** A shared address does not make a shared notepad: nobody else sees what you have half-written, however much of the inbox you share with them. Nor does anybody else's appear in your list.
 
-Picking one back up depends on what it is. A saved reply lives under its conversation, so clicking it opens the conversation with your words still in the box, the customer's message above them, and Reply, Reply to all or Forward set to whichever you had chosen. A message you had not finished starting opens on the compose screen exactly as you left it - recipients, subject, attachments and all. There is one draft per conversation per person, which is the box, put down; saving again writes over it rather than leaving you to choose between two halves of the same sentence.
+Picking one back up depends on what it is. A saved reply lives under its conversation, so clicking it opens the conversation with your words still in the box, the customer's message above them, and Reply, Reply to all or Forward set to whichever you had chosen. A message you had not finished starting opens the writing box again exactly as you left it - recipients, subject, attachments and all. There is one draft per conversation per person, which is the box, put down; saving again writes over it rather than leaving you to choose between two halves of the same sentence.
 
 **Sending clears it away.** The draft goes at the moment the message actually leaves, so nothing is left sitting in the list to be sent again next week. **Throw the draft away** does the same thing without sending anything.
 
 What is saved is what you typed, line breaks and all, along with who it is going to, the subject and anything you attached. Attachments are still only pointed at rather than copied, so a draft carrying three quotes costs nothing until you press Send.
+
+### Sent
+
+**Sent** is a tab beside Drafts, and it is one row per message that has left, newest first, across every address you are allowed to read. Not one row per conversation: a thread you have answered four times is four things you sent, and "did that quote actually go, and when" is a question about the message rather than about the conversation it sits in.
+
+Each row says who it went to, what it was about, which of your addresses it left as and who here wrote it. Where the site is watching for it, what became of it is on the row too - on its way, opened, or never arrived (see [Finding out what happened after you pressed Send](#finding-out-what-happened-after-you-pressed-send)). Clicking one opens the conversation it belongs to, which is where the answer to it will turn up.
+
+Replies sent from here, messages written from here, and your other modules' automatic post that goes out as one of your inboxes all appear. Internal notes do not: nobody was sent one.
 
 ### Copying replies to your Sent folder
 
@@ -179,7 +187,11 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-On the left is **Write a message**, then the list of inboxes with their unread counts, then **All**, then **Drafts** (your own half-written messages - see [Drafts](#drafts) above), then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
+Along the top is a row of tabs: **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row.
+
+Underneath is a second row for where a conversation stands - **Open**, **Snoozed**, **Done**, **Everything** - each with the number behind it, and the search box at the end. Under that sit the narrower cuts: unread only, the ones assigned to you, or the ones assigned to a particular colleague.
+
+Then the conversations. With nothing open the list has the whole width and reads across in one line, the way a mail program does. Open one and the screen splits: the list becomes a column on the left, the conversation fills the middle, and on a wide screen what the rest of your site knows about that person sits on the right. On a phone you see one at a time, with **Back to the list** to return.
 
 In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
 
@@ -189,9 +201,9 @@ You can assign a conversation to somebody, snooze it until a date, mark it done,
 
 ### Putting the addresses in your own order
 
-Most sites end up with one inbox they live in and two or three they glance at, and alphabetical order has no opinion about which is which. **Drag an address up or down the list on the left and it stays there.** It saves as you drop it - there is nothing to press afterwards.
+Most sites end up with one inbox they live in and two or three they glance at, and alphabetical order has no opinion about which is which. **Drag an address left or right along the row of tabs and it stays there.** It saves as you drop it - there is nothing to press afterwards.
 
-If you would rather not use a mouse for it, put the keyboard focus on an address, hold **Alt** and press the up or down arrow keys.
+If you would rather not use a mouse for it, put the keyboard focus on an address, hold **Alt** and press the left or right arrow keys.
 
 The order belongs to the site rather than to you, so everybody who opens the inbox sees the same one - which means only people who can manage inboxes can change it. If you can read the inbox but not manage it, the addresses simply sit where whoever looks after the site has put them, and nothing drags.
 
