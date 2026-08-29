@@ -46,6 +46,17 @@ Reading Sent matters more than it sounds. If you answer a customer from your pho
 
 Nothing in your mailbox is ever changed by the collecting: nothing is marked read, moved or deleted. The single exception is the Sent-folder copy described below, which you switch on yourself.
 
+### Using an account that is not only the site's
+
+The rules above assume the mail account exists to serve the site. Plenty do not. If you have pointed this at the account you already had, where the shop's post is filed into one folder and the main inbox is your own bank, your doctor and your online shopping, then reading the main inbox is the last thing you want. Left alone, all of it ends up in here, where your staff can read it.
+
+Two tick boxes on the mail account deal with that. Both are off to begin with, so an account you set up before they existed carries on exactly as it did.
+
+- **Read only the folders named here and on the addresses below.** The main inbox, the Archive and the Sent folder stop being read automatically. What gets read is what you have actually named: the folders under **Other folders to read**, plus the **Folder to read** on each of the addresses this account collects. Name your Sent folder yourself if you want your phone replies, as described above.
+- **Ignore mail that is not addressed to one of your addresses.** Normally that post is kept out of the way under **Not filed**, in case somebody writes to an address you have not set up yet. Tick this and it is not kept at all - it is passed over and never stored. Replies to conversations already here still arrive either way, so nobody's thread stops halfway through because their reply happened to be addressed to somebody else.
+
+The pair go together on a personal account: the first stops it reading your private folders, the second catches anything of yours that has been filed into the shop's folder by mistake.
+
 ---
 
 ## Adding an inbox
