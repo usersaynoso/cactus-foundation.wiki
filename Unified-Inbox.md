@@ -211,6 +211,14 @@ You can assign a conversation to somebody, snooze it until a date, mark it done,
 
 **Search** covers subjects, senders and the text of messages, and it only ever searches the inboxes you are allowed to read.
 
+### Which way round a conversation reads
+
+By default a conversation reads the way it happened: the first message at the top, the latest at the bottom, and the writing box under the lot.
+
+Tick **Show the newest message at the top of a conversation** on **Settings → Unified Inbox** and it turns round - the latest message is the first thing you see when you open one, and the writing box moves up with it so the reply sits beside the thing you are replying to. Handy on a long back and forth where the only part anybody needs is the end of it.
+
+It is a site setting rather than a personal one, so everybody reads the same way round.
+
 ### Putting the addresses in your own order
 
 Most sites end up with one inbox they live in and two or three they glance at, and alphabetical order has no opinion about which is which. **Drag an address left or right along the row of tabs and it stays there.** It saves as you drop it - there is nothing to press afterwards.
