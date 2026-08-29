@@ -205,6 +205,10 @@ A **Preview as visitor** link opens the status page exactly as a real visitor wo
 
 The **Third-party data processors** list is generated automatically from the email, media, and hosting providers you've actually configured, so it stays accurate without manual maintenance.
 
+**The outgoing email log.** Your site keeps a record of every email it sends: who it went to, the subject, whether it went, and what went wrong if it did not. It keeps **no copy of the message itself**, deliberately, so the record stays small enough that nobody ever has to clear it out to keep the site working. It exists because your site's email is sent by Brevo or by your own mail server and never passes through your own Sent folder, so without it there was nowhere on the site to answer "did that order confirmation actually go?".
+
+Rows are kept for **twelve months** and then swept nightly. There is no box to change that number yet, and no screen listing the log on its own: today it is read by things that show one person's history, such as [Unified Inbox](Unified-Inbox), where it is what puts automated emails on a customer's timeline.
+
 ### Privacy policy generator
 
 The **Generate a privacy policy** button opens a six-step wizard that produces a draft privacy policy page in the page builder.

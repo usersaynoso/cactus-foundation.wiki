@@ -604,6 +604,39 @@ Unlike `publicBasePath` there is no uniqueness check to make: two modules may bo
 
 `publicBasePath` uniqueness is enforced twice: at build time (`generate-module-router.mjs` fails the build if two modules declare the same base) and at module-install time (`POST /api/admin/modules` rejects a colliding base, and also rejects one that matches an existing InfoPage slug). The reverse direction is enforced in the pages API: creating or renaming an `InfoPage` to a slug reserved by an installed module's `publicBasePath` (via `lib/modules/public.ts`'s `getInstalledPublicBasePaths()`) returns 409.
 
+## Conversations, and the record of what the site sent
+
+Core owns two generic pieces here. Neither names any module, and both earn their place on a site that installs nothing.
+
+### The conversation provider point
+
+`core.inbox-tabs` lets a module publish a **panel** into the Inbox page, which is right for a module's own screen and useless to anybody else: core is holding a React component, so it cannot merge two of them, count them, sort them or search them.
+
+`core.conversation-provider` publishes the same conversations as plain **data** instead. The contract is in `lib/conversations/types.ts` - `ConversationSummary`, `ConversationMessage`, `ConversationProvider`, a `channel` of `email`/`chat`/`form`/`phone`/`sms`, a `capabilities` object, and optional `send`, `markRead` and `byIdentity` functions. `resolveConversationProviders(user)` in `lib/conversations/providers.ts` reads installed modules' manifests through the same `INSTALLED_MODULE_WHERE` gate and permission filter as `resolveExtensionTabs`, shape-checks each entry so a module publishing a component here is skipped rather than exploding inside the page, and ignores an entry the generated registry has not caught up with yet.
+
+`ConversationSummary.href` is **admin-root relative** (`inbox?tab=contact-form&id=42`): only the rendering page knows what this site calls its admin path, and anything trying to be an absolute URL is dropped.
+
+**Core's own All tab** (`components/admin/InboxAllPanel.tsx`, `ALL_TAB_ID = 'core-all'`, first in the strip) renders when two or more providers resolve **for that user**: a read-only merged list, newest first, each row deep-linking into the owning module. One provider failing costs that channel only. This is what a site running just the contact form and live chat gains from the seam without installing anything else.
+
+**Suppression.** A module may declare `consumesConversationProviders: true` in its manifest, meaning it presents every channel itself. Core then hides its own All tab and the `core.inbox-tabs` entry of every module that publishes a provider. Two properties matter more than the rule:
+
+- **It is resolved per user, never globally.** The consumer's own tab goes through the permission filter first, and if it did not survive for this user then nothing is suppressed for this user either. Otherwise a colleague holding `contact.view` and not the consumer's permission opens the Inbox one morning to find their messages gone and no tab to click.
+- **It fails safe on a missing flag.** `Module.manifest` is rewritten from the deployed `cactus.module.json` at build time, so a freshly installed consumer's stored copy may not carry the key yet. A missing key hides nothing.
+
+`resolveInboxTabs(user)` in `lib/conversations/inbox-tabs.ts` returns `{ tabs, showAllTab }` and is what the Inbox page calls; `ExtensionTab` carries `moduleName` so a caller can tell whose tab it is holding.
+
+**`serverOnly` on an extension entry.** `scripts/generate-module-extension-points.mjs` decides what reaches the client-visible `extension-points.public.ts` by one rule: is the file under `components/admin/`. That is right for a React panel and wrong for a plain function. A conversation provider lives in its module's `lib/`, so by that rule it was public, and its graph - a mail client's IMAP library, a telephony SDK - became reachable from a public page. Any manifest entry may now say `serverOnly: true` and is withheld wherever its file sits.
+
+### The outgoing email log
+
+`EmailLog` is a delivery ledger: one row per recipient per send, written by `sendEmail()` on success and on failure. It holds the address, cc list, subject, template key, which module asked, the status and error, the `Message-ID` we set, the provider's own id, and the time. **It never holds a body.** An archive would grow without limit and have to be pruned to keep the site alive, which is a worse failure than not having one.
+
+It exists because the site's mail is sent by Brevo or by SMTP and never touches the owner's own Sent folder, so no mail client can be asked "did the order confirmation actually go?". A logging failure never takes the email down with it. `sendTemplateEmail` fills the template key itself and derives the module name from the key's own namespace, so no call site changed.
+
+`EmailPayload` also carries three optional extras a module may pass: `headers` (set your own `Message-ID` and a reply weeks later can be matched back to what prompted it), `from` (`{name?, address}`, for a module answering on behalf of more than one address) and `transport` (a Brevo key or SMTP details for one send). All three are logged like anything else, and a payload carrying its own transport satisfies the `isEmailConfigured()` guard, since credentials being tested before they are saved are exactly the case where the environment is still empty.
+
+Retention is `SiteConfig.emailLogRetentionMonths` (default 12), swept by `GET /api/cron/email-log/purge` at `0 5 * * *`. There is no admin box for the number and no screen showing the log; the ledger is read by whatever wants to show a person's history.
+
 ## Scheduled work
 
 The site registers exactly **one** cron job with Vercel: `/api/cron/dispatch`, hourly, declared in a committed `vercel.json` at the repository root. Everything else core or a module wants scheduled hangs off that single tick.
@@ -614,7 +647,7 @@ There is one entry rather than one per job because Vercel's Hobby plan allows tw
 
 `app/api/cron/dispatch/route.ts` is the dispatcher. On each tick it:
 
-1. Assembles the job list - core's own four (`CORE_CRON_JOBS` in `lib/cron/jobs.ts`) plus every installed module's manifest `cronJobs`, read from `Module.manifest`, which `scripts/sync-module-manifests.mjs` rewrites from the deployed `cactus.module.json` on every build. Modules in `failed` or `inactive` status are excluded, as they are from `modules.json`. A manifest entry pointing outside `/api/m/<module-name>/`, or carrying a schedule core cannot evaluate, is logged and skipped - it is never scheduled and never silently half-scheduled.
+1. Assembles the job list - core's own five (`CORE_CRON_JOBS` in `lib/cron/jobs.ts`) plus every installed module's manifest `cronJobs`, read from `Module.manifest`, which `scripts/sync-module-manifests.mjs` rewrites from the deployed `cactus.module.json` on every build. Modules in `failed` or `inactive` status are excluded, as they are from `modules.json`. A manifest entry pointing outside `/api/m/<module-name>/`, or carrying a schedule core cannot evaluate, is logged and skipped - it is never scheduled and never silently half-scheduled.
 2. Asks, per job, whether its expression would have fired since that job's `CronRun.lastRunAt` (`firedBetween` in `lib/cron/schedule.ts`, a five-field UTC matcher supporting `*`, numbers, ranges, lists and steps). Asking about the window rather than the current minute is what gives the same answer whether the dispatcher is woken hourly on a paid plan or once a day on Hobby. The lookback is capped at eight days, so a job missed for a month runs once, not thirty times.
 3. Runs the due jobs longest-waiting first, calling each with `Authorization: Bearer $CRON_SECRET` - the same header Vercel used to send, so no core or module cron route needed changing. `lastRunAt` is stamped **before** the call, so a job that hangs costs the ones behind it one tick rather than every tick for ever. The dispatcher stays inside Vercel's Hobby `maxDuration` ceiling of 60s and defers whatever it cannot reach to the next tick.
 4. Records the outcome on `CronRun` (`lastStatus`, `lastError`) and prunes rows for jobs that no longer exist.

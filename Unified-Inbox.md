@@ -1,0 +1,235 @@
+# Unified Inbox
+
+Every conversation with every customer and supplier in one place: email, live chat, contact form enquiries, phone calls, voicemail and text messages, with your own records sitting beside them. One screen instead of five, and a shared history instead of whatever happens to be on somebody's phone.
+
+It is not a CRM. There are no pipelines, no deals and no lead scoring. People exist here for one reason only: so two emails, a live chat and a phone call from the same human collapse into one story.
+
+You will find it under **Inbox** in the admin sidebar, as a tab called **Unified Inbox**. Its settings live under **Settings → Unified Inbox**.
+
+---
+
+## Before you start
+
+- Your site needs its email set up already (**Settings → Email**), because that is what sends your replies. See the [configuration reference](Configuration-reference).
+- You need the app password for whichever mailbox you want to read. Most providers call it an "app password" and make you generate one; searching for "[your provider] app password" gets you there. iCloud's is at appleid.apple.com.
+- If you already run [Reply Catcher](Reply-catcher), read the section at the bottom of this page first. The two must never be pointed at the same mailbox.
+
+---
+
+## Mail accounts and inboxes are two different things
+
+This is the one idea worth getting straight, because everything else follows from it.
+
+A **mail account** is a connection to a real mailbox: a server, a username and an app password. It is the thing that does the collecting.
+
+An **inbox** is an address people write to: `hi@yourcompany.co.uk`, `accounts@yourcompany.co.uk`, `marcus@yourcompany.co.uk`. It is the thing conversations get filed into, and it carries its own name on replies, its own signature, and its own list of who may read it.
+
+One mail account can feed several inboxes. That is the normal case: a single mailbox collecting several addresses at your domain, with the enquiries and the invoices kept apart from each other once they land. You can also run several mail accounts if you genuinely have several mailboxes, and an inbox can exist with no mail account at all for an address you only ever send from.
+
+---
+
+## Setting up a mail account
+
+**Settings → Unified Inbox → Mail accounts → Add a mail account.**
+
+1. Give it a name you will recognise (**What to call it**).
+2. Fill in the **Mail server**, your **Username** (usually the full email address) and the app password.
+3. Save, then press **Test connection**. It either lists the folders it can see or tells you in plain English what went wrong.
+
+### What gets read, and what does not
+
+It reads the main inbox, your Sent folders, your Archive folders, and anything else you name under **Other folders to read**.
+
+Reading Sent matters more than it sounds. If you answer a customer from your phone, that reply is in your Sent folder and nowhere else, and without it the conversation here would show your customer talking to themselves.
+
+**Junk, Trash and Drafts are never read.** Spam would mint a conversation and a person out of every message in it, and a draft is not a message.
+
+Nothing in your mailbox is ever changed by the collecting: nothing is marked read, moved or deleted. The single exception is the Sent-folder copy described below, which you switch on yourself.
+
+---
+
+## Adding an inbox
+
+**Settings → Unified Inbox → Inboxes → Add an inbox.**
+
+- **Address** is what people write to. Post arriving for that address is filed here.
+- **Mail account** is which connection collects it. Leave it as "not collected from a mailbox" for a send-only address.
+- **Folder to read** is normally the main inbox.
+- **Catch-all**: one inbox can be nominated to take anything that arrives at the mail account but matches no address you have listed. Without one, that post is filed under **Not filed**, which only an administrator can see, and the settings page tells you how much is sitting there.
+- **Name on replies** and **Signature** are what your customer sees when you answer.
+- **Who can read this inbox** is covered under "Who can see what" below.
+
+Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the catch-all. There are no rules for sender or subject in this version.
+
+---
+
+## Sending, and the bit Brevo needs from you
+
+Replies go out through your site's usual email service, **as the inbox they belong to**. A customer who wrote to `hi@` is answered by `hi@`, and a supplier who wrote to `marcus@` is answered by `marcus@`. That is rather the point of having more than one inbox.
+
+Your email service has to be willing to send as each of those addresses. With Brevo that means the address, or the whole domain, has to be authenticated in your Brevo account. **Cactus checks when you save an inbox** and puts a line on the settings page if Brevo will not have it, so you find out with five minutes' work in front of you rather than when a colleague is trying to answer somebody.
+
+If one address needs to go out through a different account altogether, **How replies are sent** lets that inbox carry its own Brevo key or its own outgoing mail server. Most sites will never need it.
+
+### Copying replies to your Sent folder
+
+Off by default. With it on, every reply you send from here is also filed in the mailbox's own Sent folder, so the Mail app on your phone agrees with the site. With it off, your replies live here and your phone's Sent folder stays empty.
+
+If the copy fails, your email has still gone. The message will say the copy did not file, which is a tidiness problem rather than a delivery one.
+
+### Attachments
+
+You can attach anything from your media library. There is a ceiling of about nine megabytes for everything on one message, which is what the email services themselves allow, and **an attachment that will not fit is refused before you send** rather than quietly dropped on the way out. A file you have not put in the media library yet needs uploading there first.
+
+---
+
+## How often it checks
+
+Automatically, **once an hour on a paid hosting plan and once a day on the free one**. That is the hosting plan's limit rather than a choice. There is a **Check now** button on the settings page for when you are waiting on something, with a minute's cooldown between presses so your mail provider does not take it personally.
+
+The first collection does not fetch everything at once. New post is picked up straight away, and the history is walked backwards a batch at a time over the following checks until it reaches as far back as you asked for under **How far back to go when starting out** (twelve months to begin with). A mailbox with years in it takes a while to fill in, and the settings page shows the progress while it does.
+
+---
+
+## The screen
+
+On the left is the list of inboxes with their unread counts, then **All**, then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
+
+In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
+
+You can assign a conversation to somebody, snooze it until a date, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
+
+**Search** covers subjects, senders and the text of messages, and it only ever searches the inboxes you are allowed to read.
+
+### Reading email safely
+
+A message someone else wrote is shown inside its own sealed frame, on a light background in both light and dark mode. The sender chose their colours assuming a white page, and repainting the background dark while leaving their text alone is how a message ends up black on black. The rest of the screen follows your theme as usual.
+
+**Pictures hosted elsewhere are not loaded until you ask.** Press **Show pictures** and they are fetched by the site rather than by your browser, so a marketing email learns nothing about you, your location or when you opened it. Links open in a new tab.
+
+**Attachments are fetched when somebody opens one**, not while collecting, and they are kept where only this module can reach them. They never appear in your media library or in the picker when you are building a page, which is deliberate: an invoice pulled out of `accounts@` has no business turning up in front of everybody who can edit a page.
+
+There is a setting called **Fetch everything as it arrives**. It currently behaves the same as fetching one when somebody opens it. Pulling every attachment on a busy account through the hourly check needs a budget and a storage conversation of its own, so it is honestly a setting that does not do anything yet rather than one that does it badly.
+
+---
+
+## The other channels
+
+Install the [live chat](Live-Chat), [contact form](Contact-form) or [Twilio](Twilio) modules alongside this one and their conversations appear here too, under **Other channels**.
+
+When Unified Inbox is installed, **this is where those messages are answered**. The contact form's own inbox tab and the live chat's own inbox tab stand down, because having two places to answer the same enquiry is how one of them stops being read. Each module keeps everything else it does: the chat widget, the form block, the phone numbers, its own settings. Uninstall Unified Inbox and their tabs come straight back, with nothing lost.
+
+A colleague who is allowed to see the contact form but not this hub keeps their own tab. Nobody is locked out of their own messages.
+
+Three things worth knowing:
+
+- **Replying to a chat uses your own chat account.** If you have not connected yours yet, the reply is refused with a line telling you so and where to fix it, rather than going out under somebody else's name.
+- **A phone conversation is one outside number**, not one call. Every call, voicemail and text with that number is one story, which is the whole point.
+- **Text messages appear when the hourly check runs**, not the instant they arrive. There is no live feed of incoming texts in this version.
+
+---
+
+## People, and how conversations collapse
+
+An address, a phone number or a chat account belongs to a person, and a person can have several of each. Somebody who emailed in March and rang in April is one person with one history rather than two strangers.
+
+Organisations are guessed from the email domain, with the usual free providers left well alone: nobody's gmail.com address turns Gmail into one of your customers.
+
+Some things worth saying plainly:
+
+- **A role address is one person.** `accounts@supplier.com` might be four people in real life, and here it is one. That is by design; splitting it would mean guessing.
+- **Your own people never become customers.** Your inboxes, your staff's own addresses and anything at your own domains are excluded. If it guesses your domains wrongly, set them yourself under **Your own domains**.
+- **There is no directory of everyone who has ever emailed you**, on purpose. That is where a conversation hub turns into a CRM by accident.
+- People can be **merged** when the same human turns up twice, and a merge can be put back afterwards. A person can be **split** apart again if two people got folded into one.
+
+---
+
+## What sits beside a conversation
+
+When a person's address matches something else on your site, it appears in the panel on the right: their orders, their purchase orders, their unpaid bills, their quotes, their member account. Each one is a link through to the real record. Nothing is ever written to those records from here, only read, and a module you have not installed simply shows nothing.
+
+When somebody quotes an order number, a purchase order number or a quote reference in a message, it is attached to the conversation automatically. **Nothing is attached until the number is checked and found to exist**, anything attached that way says it was found automatically, and it comes off in one click. If your reference numbers are an unusual shape, the three boxes under **Spotting references** take your own pattern.
+
+### Automated email
+
+Order confirmations, purchase order emails and the like are sent by your email service and never touch your mailbox, so no mail client can be asked about them. They appear on a person's timeline anyway, from the site's own record of what it sent: what went, when, and whether it failed. **There is no copy of what it said**, because that record is a delivery ledger rather than an archive, and the page says so where it shows them.
+
+One honest limitation: your site's own notification emails, such as "somebody has filled in your contact form", no longer clutter the inbox as unread conversations. They are recognised and kept quiet. They are **not yet folded onto the enquiry they are about**, so a form submission can still show up twice: once as the enquiry, and once as the site's own note to you about it.
+
+---
+
+## Who can see what
+
+Three permissions, handed out through [Managing users](Managing-users) as usual:
+
+| Permission | What it allows |
+|---|---|
+| `unifiedinbox.view` | Read conversations |
+| `unifiedinbox.reply` | Reply, forward, note, assign, snooze, mark done |
+| `unifiedinbox.manage` | Settings, mail accounts, inboxes, merging people, export and erase |
+
+On top of that, **each inbox has its own list of who may read it**. Leave the list empty and anybody with the view permission can read that inbox. Name anybody at all and it is those people and nobody else. A shop assistant does not need `accounts@`.
+
+That applies to searching and to the **All** view as well, not only to opening a conversation: a snippet from an inbox you cannot open never appears in your results at all. Administrators are the exception, on the grounds that whoever edits the guest lists could add themselves to one in two clicks anyway.
+
+---
+
+## Keeping it tidy, and the law
+
+### The retention window
+
+**Delete conversations older than** is blank to begin with, which means nothing is ever removed. Set a number of months and a daily tidy-up removes conversations whose last message is older than that, along with any files attached to them. **There is no way to get them back afterwards.**
+
+The whole conversation goes, never half of it. Deleting the old half of a thread and keeping the recent half leaves something that reads as though your customer opened with a reply.
+
+**Keep a conversation for ever if it has an order, a purchase order or a quote attached** is on by default, and is what stops a window aimed at old mailing lists quietly taking the correspondence behind a disputed invoice with it. The settings page tells you both numbers before anything happens: how many the next tidy-up would remove, and how many are old enough but are being kept because something is attached to them.
+
+### Exporting and erasing one person
+
+On a person's page, an administrator can download everything held about them as a file, or erase them.
+
+**Erase covers this hub and nothing else.** The dialog counts up what will go before you press anything, and says in the same breath what will not:
+
+- their conversations, messages, attached files, addresses and phone numbers, and everything worked out about them: **removed**;
+- their orders, invoices, quotes, purchase orders and member account: **untouched**, and named by module so you know where to go next;
+- your site's record that automated emails were sent to them, which holds their address and the subject lines: **untouched**.
+
+That last one is deliberate rather than forgotten. It is a core record rather than one of this module's, and under-deleting where you can see it is safer than over-deleting where you cannot.
+
+The export file carries the same three sentences at the top, because whoever opens it next may be a solicitor rather than the person who exported it.
+
+---
+
+## Reply Catcher
+
+[Reply Catcher](Reply-catcher) does a small part of what this does: it catches replies to contact form messages in your real mailbox and threads them back onto the enquiry. Unified Inbox does the whole job, for every address rather than for the contact form alone.
+
+**If you have both, do not point them at the same mailbox.** Two things reading one mailbox files everything twice, in two places, and unpicking that is an afternoon nobody enjoys.
+
+Cactus will not let it happen quietly. If Reply Catcher is configured against the same mailbox as one of your mail accounts here, **that account is not collected** and the settings page says so, naming the account and what to do about it. Reply Catcher was there first and is filing into a screen somebody is already using, so it wins until you decide otherwise. Mail left sitting in a mailbox is not lost; mail filed twice is a mess.
+
+The tidy ending is to turn Reply Catcher's mailbox connection off, or uninstall it, once you are happy here.
+
+**Replies Reply Catcher has already caught are not imported.** They stay where they are, on the contact form enquiries they belong to, and are perfectly readable there. Anything still sitting in the mailbox gets collected here in the ordinary way.
+
+---
+
+## If you uninstall it
+
+Choosing "remove code and data" takes every conversation, message and person with it. **The attachment files in your media storage are not taken**, because they live outside the database. They stop being claimed by anything, so the media library's **Unused** count picks them up and offers them for deletion. It is one more step rather than a hidden leak, but it is a step somebody has to take.
+
+---
+
+## Not in this version
+
+Said out loud rather than left to be discovered:
+
+- **Two people replying at the same time** is not handled. Nothing warns you that a colleague is typing an answer to the same conversation.
+- **Labels** of your own. Status, assignee and the inbox itself are what there is.
+- **Rules for filing by sender or subject.** Filing is by the address post was delivered to, plus a catch-all.
+- **Live incoming text messages.** Texts appear on the hourly check.
+- **Suggested replies.** Nothing here writes anything for you.
+
+---
+
+**Wiki:** [Home](Home) · [Modules](Modules) · [Contact form](Contact-form) · [Live Chat](Live-Chat) · [Twilio](Twilio) · [Reply Catcher](Reply-catcher) · [Managing users](Managing-users) · [Managing media](Managing-media) · [Configuration reference](Configuration-reference)
