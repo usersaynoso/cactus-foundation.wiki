@@ -200,6 +200,43 @@ The export file carries the same three sentences at the top, because whoever ope
 
 ---
 
+## Telling something else when the post arrives
+
+Under **Settings -> Unified Inbox**, at the bottom, you can have an inbox notify a
+web address every time a message arrives. Nothing about the inbox itself changes,
+and switching it all off breaks nothing.
+
+Each one has:
+
+- **A web address to tell.** Has to start with `https`, and has to be somewhere on
+  the open internet - an address pointing back at the site's own server, or at
+  something on its private network, is refused when you save it and again before
+  every note goes out.
+- **Which inbox.** One of them, or every inbox including any you add later.
+- **What to send.** Either the details of the message that arrived - who it was
+  from, the subject, which inbox, which conversation - or the same fixed message
+  every time, which is what an address expecting its own wording needs.
+- **Whether to include what the message actually said.** Off by default, and worth
+  leaving off unless the other end genuinely needs it. Switching it on sends a
+  copy of your post to that address every time one arrives.
+- **A signing password**, optional. If the other end expects one, every note is
+  stamped with it so it can tell the message really came from your site.
+- **Extra headers**, optional, written one per line as `Name: value`. This is where
+  a key goes if the address you are telling asks for one.
+
+Passwords and keys are kept locked away and never shown again once saved. The
+screen only tells you whether one is set.
+
+Notes go out on the mail check's schedule rather than the moment a message lands,
+so an address that is slow or switched off can never hold up your mail. One that
+does not answer is tried again after a minute, then five, fifteen, an hour, three
+hours and twelve - and after twenty failures in a row it switches itself off and
+says so on the screen. Editing it starts it again.
+
+**Send a test** fires a made-up message at the address there and then, and tells
+you what came back. Nobody's real post is used to prove a web address works.
+**History** shows the last twenty notes and what happened to each.
+
 ## Reply Catcher
 
 [Reply Catcher](Reply-catcher) does a small part of what this does: it catches replies to contact form messages in your real mailbox and threads them back onto the enquiry. Unified Inbox does the whole job, for every address rather than for the contact form alone.
