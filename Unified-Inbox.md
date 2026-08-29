@@ -67,10 +67,28 @@ The pair go together on a personal account: the first stops it reading your priv
 - **Mail account** is which connection collects it. Leave it as "not collected from a mailbox" for a send-only address.
 - **Folder to read** is normally the main inbox.
 - **Catch-all**: one inbox can be nominated to take anything that arrives at the mail account but matches no address you have listed. Without one, that post is filed under **Not filed**, which only an administrator can see, and the settings page tells you how much is sitting there.
-- **Name on replies** and **Signature** are what your customer sees when you answer.
+- **Name on replies** and **Signature** are what your customer sees when you answer. Signatures have a section of their own below.
 - **Who can read this inbox** is covered under "Who can see what" below.
 
 Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the catch-all. There are no rules for sender or subject in this version.
+
+### Signatures
+
+Each inbox has one signature, and it goes below a dividing line at the foot of every reply sent from that address, whoever sent it. That is deliberate: `accounts@` signs off as the accounts department whether it was you or your bookkeeper typing.
+
+There are three ways to write one, and they are the same three the contact form offers, so you only ever learn this once:
+
+- **Rich text** - type it, with buttons for bold, links and lists. Right for four lines and a name.
+- **HTML** - paste the signature your organisation already uses, tables, logo and all. It comes through as written; anything that runs on its own is removed when you save, because this markup ends up in a customer's inbox.
+- **Page builder** - build it out of the same blocks your site's emails are built from, with your own colours and fonts already in the list.
+
+All three are kept, so trying the builder out never loses the one you typed first. Switching back is a matter of pressing the other button.
+
+Pasted and block-built signatures can carry fill-in tags, so one design works for every address: `{{FROM_NAME}}` becomes the name replies go out under, `{{INBOX_NAME}}` what the inbox is called, and `{{EMAIL}}` its address. A tag with nothing behind it becomes nothing at all rather than a pair of curly brackets in front of a customer.
+
+**Show me how it will look** renders the signature exactly as the email will, before you save it, which is a cheaper way to discover that the logo is enormous.
+
+If you already had a signature before this arrived, it is still there and still goes out unchanged, sitting under **HTML**.
 
 ---
 
