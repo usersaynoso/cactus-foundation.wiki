@@ -26,7 +26,7 @@ The module is finished: everything below is in it, and the buying side of a busi
 - **Suppliers' price lists** - their own catalogue kept on file, so an order is drafted at what they charge today, and you are told the week a code is renamed or stopped.
 - **Proforma suppliers** - the ones who invoice before they will confirm anything. Their order waits for their proforma, waits again while you pay it, and only then can they confirm it.
 - **A link for the supplier** - their own view of their own order, where they can download it, send you their proforma, confirm it with their own acknowledgement attached, give you a date line by line, tell you something is short, and say what has actually left them - and change nothing at all.
-- **Despatches and packing slips** - a supplier who sends an order in three lorries tells you about all three, with a tracking number each, and takes away a packing slip for every box.
+- **Despatches and packing slips** - a supplier who sends an order in three lorries tells you about all three, with a tracking number and a tracking link each, and takes away a packing slip for every box.
 - **Reports** - what you have committed to and not yet had, what is late, goods in without an invoice, invoices in without the goods, and what you spend with whom.
 - **Chasing** - a note to a supplier whose order is late, on the schedule you set, or one you send yourself.
 - **Four spreadsheets** to take away, and a tile on your dashboard.
@@ -63,6 +63,7 @@ For each one you can record the contact details, the account number you buy unde
 - **Minimum order value** - the order screen tells you when you are under it.
 - **Carriage paid over** and **carriage charge**.
 - **Discount** - the percentage you have off their list. It is used when you import a price list of theirs that quotes retail prices, and nowhere else; leave it empty for a supplier who sends you trade prices already. Empty is not the same as 0%: one is "nothing recorded", the other is "we have checked, and they give us nothing".
+- **A message on their own order page** - a standing note this supplier reads at the top of every purchase order link you send them. Quote the account number, ring before delivering, nothing after three. It goes to them and only them: never on the order document, never on a packing slip, never in an email. See [The supplier's own link](#the-suppliers-own-link). **Notes**, at the bottom of the same form, is the opposite - that one is for you, and never leaves the building.
 
 **Status** is Enabled, On hold or Disabled. Disabled keeps the record and every order filed against it, and simply drops the name out of the list you pick from. **On hold** does the same, but says why: it is for a supplier you have stopped buying from for now rather than one you have finished with.
 
@@ -85,6 +86,8 @@ Pick the supplier, add your lines, and say where the goods should go.
 **Lines** can be typed in from scratch, or - with the Shop module installed - searched straight out of your catalogue, in which case the name, your own code and the cost price come across with them. Both work on the same order. Not everything a business buys is something it sells, and a module that insisted otherwise would be no use for buying paper.
 
 Each line carries a quantity, a unit ("each", "box", "metre" - it is your word, not ours), a unit cost to four decimal places, an optional discount percentage, and a tax rate.
+
+> **"each" is never printed.** It is the unit every line starts with, so printing it put the word after every quantity on every document, email and screen - "4 each", "1 each", "12 each" - which is noise dressed up as information. A quantity with nothing beside it is a count, and a count is what it nearly always is. Type anything else in the box - boxes, metres, pallets, rolls - and it prints everywhere, because those genuinely change what the number means. The word itself stays in the box and in the CSV export, so you can see what a line is set to and type over it.
 
 > **Why four decimal places on the cost.** Supplier costs routinely go below the penny, and the sums are done to the penny only once, at the line. Two hundred and fifty of something at £1.005 is £251.25, and a system that rounded the unit price first would tell you £250 or £252.50 and then disagree with the supplier's invoice.
 
@@ -118,7 +121,10 @@ What happens then:
 2. The supplier opens their link and it tells them, in as many words, that you pay this one up front. They send you their **proforma invoice** through the page, with their own invoice number and the amount if it is not simply the order total.
 3. You get an email, the file is filed in your media library under Purchasing, and it turns up on the order under **Proforma and supplier documents** with a link to open it.
 4. Somebody here presses **Mark the proforma as paid**, with your payment reference if you want one recorded. That is a person's decision, with their name against it - nothing guesses it off a bank feed.
-5. The supplier's page changes the moment you do. Now, and not before, they can confirm the order.
+5. **They are emailed the moment you press it**, with your payment reference, what was paid, their own proforma number and a fresh link to the order. That email always goes - it is not a tick box - because on these terms the supplier is doing nothing at all until they know the money has left, and a payment nobody mentioned is a week of silence at both ends. Reword it under **Settings → Emails → Templates**, as *Proforma paid*.
+6. The supplier's page changes the moment you do. Now, and not before, they can confirm the order.
+
+**If that email cannot go, the screen says so** - no email address on the supplier, or emails switched off - and the payment still stands. Recording that money has left the building is not something to undo because a mail server was busy; you are simply told to pick the phone up.
 
 Until that button is pressed the supplier's confirm button is not there, and the page says why: *"Send us your proforma first. We will pay it, and then you can confirm the order here."* It is a proper stop rather than a hint, because a supplier who confirms before the money has moved is exactly the confusion this is here to prevent.
 
@@ -691,6 +697,8 @@ Switch **the supplier link** on in settings and every order you email carries a 
 
 What the supplier sees is a panel of everything they can tell you, and under it the order exactly as it prints. **The panel is above the order, not below it**, which sounds like a detail until you have watched somebody scroll past forty lines of desks looking for the button that says yes.
 
+**Anything you want that supplier to read is at the very top.** Each supplier record has **A message on their own order page** (Suppliers → edit a supplier), and whatever you write there sits above everything else on every link you send them: quote the account number, ring before delivering, no pallets after three. It is theirs alone - it appears nowhere on the order document, nowhere on a packing slip and in no email, and it is read fresh each time, so changing it changes what they see on orders you sent last month as well. Leave it empty and the page carries no such box. It is not the **Notes** field further down that form, which stays firmly on your side of the desk.
+
 In the panel they can:
 
 - **download the order as a PDF** - the same file you would email them, printed off the same layout, for their own system;
@@ -698,8 +706,18 @@ In the panel they can:
 - **accept it** - "yes, we can supply this" - and **attach their own order acknowledgement** while they are there, which files their PDF against the order and confirms it in one press. Attaching one is optional; they can simply confirm;
 - **give you a date line by line**, if what you asked for is not going to happen. A supplier sending an order in three drops has three answers, and one box for the lot was never the truth;
 - **say something is short**, line by line, with how many they cannot send at all;
-- **tell you what they have actually sent**, with a tracking number, and take away a packing slip for that delivery (see [What they have sent, and the packing slip](#what-they-have-sent-and-the-packing-slip));
-- **leave a message** about anything else.
+- **tell you what they have actually sent**, with a tracking number and their own tracking link, and take away a packing slip for that delivery (see [What they have sent, and the packing slip](#what-they-have-sent-and-the-packing-slip));
+- **leave a message** about anything else - about the whole order, or about the particular lines they pick.
+
+**Every line form works the same way: tick the line first, then answer for it.** A ten-line order used to open with ten empty boxes, which reads as ten questions and gets two of them filled in wrong. Now the lines are a tick list, and the box appears on the one they have ticked - a date on **Report a delay**, a quantity on **Report out of stock**, a quantity on **Record a despatch**. The despatch box arrives **already holding everything still owed on that line**, because a whole pallet is the usual answer; they can overtype it for a part load, and **We are sending all of it** still ticks the lot in one press. The out-of-stock box starts empty on purpose - "all of it" is not something anybody should be able to report by accident.
+
+**Neither quantity box will take more than the line has left.** Type four against a line with two still to come and the box turns red, says why, and the send button goes dead until it is sorted - the same answer whether they are reporting a shortage or a despatch, and the same answer if something posts round the page entirely. Nothing is quietly trimmed to fit: a form that takes "ten", files "four" and says thank you has told the supplier something untrue, and the first anybody hears of it is a delivery that does not match. A line they have already sent in full drops off the out-of-stock list, because there is none of it left to be short of - and where a line is part sent, what is left is what they are held to.
+
+**Under each box it says what they have just told you** - "1 of 4 out of stock", "2 of 4 being sent". Two of the forms look near enough identical from a phone in a yard, and a bare box holding "1" does not say which of the two it is.
+
+**Their proforma and their acknowledgement go in a big box they can drop a file onto.** Drag the PDF from wherever they have it open and let go anywhere on the box; the ordinary **Choose file** button sits in the middle of it for everybody else, and the name of the file they picked appears underneath so they can see they picked the right one. The old arrangement was a file button the width of a thumbnail, which in a warehouse on a phone is a target nobody finds.
+
+**Purchase History** at the bottom of the panel is the whole story of that order, both ways round and newest first: the order going out, any changed version of it, reminders you sent, their proforma arriving and you paying it, what they told you, what they despatched, and every delivery you booked in. **Every line says which side it came from before it says anything else** - *From us* or *From you* - because "we paid your proforma" and "you sent your proforma" are usually a day apart and read as each other otherwise. It carries nothing internal: no reasons you cancelled or closed anything, no payment reference, no notes from your side of the desk.
 
 **None of it changes your order.** Accepting it marks the order as acknowledged; a despatch is filed as a despatch and books nothing in. A date or a shortage is written down against the order for you to act on - your prices, your quantities and your terms are exactly where you left them. A purchase order somebody else can edit is not a purchase order.
 
@@ -707,7 +725,7 @@ Two of those can be switched off in settings if you would rather they came by em
 
 ### Handling what they say
 
-Open the order and there is a **What the supplier said** card, newest first. Where they have offered dates there is a **Use these 3 dates** button, which moves each of those lines and pulls the order's own expected date out to the last of them, and records that you did. An older reply that offered one date for the whole order still has its own **Use 2026-05-04** button, and always will.
+Open the order and there is a **What the supplier said** card, newest first. A message they sent about particular lines names them first - *About Oak desk 1600mm; Pedestal: these two are on back order* - so whoever reads it knows whether it is theirs to answer without opening the order to find out. Where they have offered dates there is a **Use these 3 dates** button, which moves each of those lines and pulls the order's own expected date out to the last of them, and records that you did. An older reply that offered one date for the whole order still has its own **Use 2026-05-04** button, and always will.
 
 A shortage has no such button, on purpose. Cutting a line down is a change to an order they are holding a copy of, so it goes the proper way round: amend the order and send them the replacement, or use **Give up on the rest** on the line where that is really what has happened.
 
@@ -747,11 +765,14 @@ Two small things worth knowing:
 
 A supplier who ships an order in three lorries used to send you three emails. Now they tell the page.
 
-In the **Have you sent any of it?** block on their link they tick what has gone, put the date it left them, and add the carrier and a tracking number if there is one. Each of those is a **despatch**, numbered in its own series (DSP-00007 by default), and the moment it is filed they get a **packing slip** to download and put in the box.
+In the **Record a despatch** block on their link they tick what has gone - each tick filling the quantity box with whatever is still owed on that line - put the date it left them, and add the carrier, a tracking number and a tracking link if there are any. Each of those is a **despatch**, numbered in its own series (DSP-00007 by default), and the moment it is filed they get a **packing slip** to download and put in the box.
 
-- Only what is genuinely left to send is offered. Two browser tabs cannot despatch the same pallet twice, and a quantity typed larger than what is outstanding is trimmed rather than believed.
+- Only what is genuinely left to send is offered. Two browser tabs cannot despatch the same pallet twice, and a quantity typed larger than what is outstanding is refused with a plain explanation rather than quietly cut down to what fits.
+- **The tracking link is theirs to give you.** A supplier who has a page of their own showing where the pallet is can paste it in, and typing `palletways.example/track/882` without the `https://` is fine - it is tidied up for them. It has to be an ordinary web address, and anything else is turned away.
 - Every despatch they have filed stays listed on their page with its own **Download the packing slip** link, so the file can be fetched again next week without anybody asking you for it.
-- On your side, the order grows a **What the supplier has sent** card: every despatch, what was on it, the carrier and tracking (as a link where they gave you one), and the same packing slip to download.
+- On your side, the order grows a **What the supplier has sent** card: every despatch, what was on it, the carrier and tracking (as a link where they gave you one), and the same packing slip to download. A link with no number beside it still shows up, as **Track this delivery**.
+
+The tracking link is for your side of the desk only. It never prints on the packing slip and is never shown to whoever the goods are going to.
 
 ### When the supplier will not use the link
 
@@ -832,11 +853,13 @@ Purchasing works out for itself what else is on the site, and every screen behav
 
 ## Emails
 
-Six emails are yours to word, under **Settings → Emails → Purchase Orders**. Five go to the supplier - the order itself, an amended order, a chase when it is late, a cancellation, and a returns note - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The sixth comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying. That one covers everything they can say - accepting the order, a proforma arriving, dates, shortages, a despatch and a plain message - so nothing sits waiting for somebody to happen to open the screen.
+Seven emails are yours to word, under **Settings → Emails → Purchase Orders**. Six go to the supplier - the order itself, an amended order, a chase when it is late, a cancellation, a returns note, and the note saying you have paid their proforma - and none of those can be switched off, because a supplier who never sees your cancellation is a supplier who delivers it anyway. The seventh comes the other way: **a supplier replied through their link**, which lands with whoever is doing the buying. That one covers everything they can say - accepting the order, a proforma arriving, dates, shortages, a despatch and a plain message - so nothing sits waiting for somebody to happen to open the screen.
 
 The order, the amended order and the returns note carry the PDF as an attachment. The chase does not: the supplier already has the order, and sending the same document again reads as a fresh one. If the PDF will not print for some reason, the email still goes with the lines in the body: an order that reaches the supplier beats one that does not because the paperwork sulked.
 
-The order, the amended order and the chase all offer a `{{portalLink}}` tag, which becomes the supplier's own link and disappears entirely when the link is switched off. It is in the wording as it ships. **If you have already reworded one of those emails yourself, your version is the one that sends** - drop `{{portalLink}}` in where you want it and the link starts travelling with them.
+The order, the amended order, the chase and the proforma-paid note all offer a `{{portalLink}}` tag, which becomes the supplier's own link and disappears entirely when the link is switched off. It is in the wording as it ships. **If you have already reworded one of those emails yourself, your version is the one that sends** - drop `{{portalLink}}` in where you want it and the link starts travelling with them.
+
+The proforma-paid note carries `{{payment}}` - your payment reference and the amount, written for you as a block, so an order paid without a reference does not send *"Payment reference:"* followed by nothing. If you would rather build that sentence yourself, `{{paymentRef}}`, `{{amount}}` and `{{proformaRef}}` are all there as plain values.
 
 ---
 
