@@ -944,15 +944,21 @@ Sell to businesses and sooner or later somebody's accounts department will ask y
 
 **Settings → Shop → Checkout → Their own order reference** adds a box for it, directly under the organisation on the contact step. Same two switches as the organisation above: one makes it compulsory, the other lets you call it what your customers call it - Purchase order number, Job reference, Cost centre, whatever it is on your trade. Left off, nobody sees an extra box.
 
+There's a third switch: **let customers add it later, from their own order page**. Plenty of business buyers haven't got the number on the day - they order on the Tuesday and their finance team raises the purchase order the following week - and without this they have to ring you to get it on their paperwork. Switched on, a signed-in customer opening their order sees the number (or "Not given") with an **Add it** button beside it, and whatever they type goes on their invoice. Switched off, they can still see the number they gave at checkout; they just can't move it.
+
 Once it's on, that number follows the order about:
 
 - It's on the order in the admin, and you can **add or change it there** - which matters, because it usually turns up the morning after the order does, when somebody rings with the number their finance team has finally raised.
+- The customer can **add it themselves afterwards**, where you've switched that on, from their own order page.
+- It's on their **order list and their receipt**, so a business buyer can find last month's order by their number rather than by yours.
 - **Search finds it.** Type their number into the orders search and you get their order, which saves explaining that you file things under a different number to they do.
 - It **prints on the invoice and the proforma**, on the row under the order number. Nothing to set up: the document blocks already carry it, and you can rename or hide that row on your invoice layout like any other.
 - It's on the **order emails** - the confirmation, the how-to-pay one, and your own new-order alerts - so everyone has it in writing.
 - It's a column in the **orders CSV export**.
 
 One thing worth knowing: an invoice you've already issued keeps the reference it was issued with. Change it on the order afterwards and the invoice doesn't quietly rewrite itself, because a document already sitting in somebody's filing is a record rather than a view. If a number went out wrong, that's a credit note and a fresh invoice, same as anything else on an invoice.
+
+An invoice that went out with the box **empty** is the exception, and the useful one: there's nothing there to contradict, so a number added later prints on it the next time it's opened or downloaded. That's the whole point of letting customers add their own - the invoice they were sent before their purchase order existed comes back with the purchase order number on it. Same for a credit note. And it's why a customer can't change a number that's already on an issued invoice: they're told it's gone out with that number on it and asked to get in touch, which is a conversation rather than a text box.
 
 ### Tickboxes at checkout
 
