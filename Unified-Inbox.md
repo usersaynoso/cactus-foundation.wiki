@@ -116,6 +116,18 @@ Off by default. With it on, every reply you send from here is also filed in the 
 
 If the copy fails, your email has still gone. The message will say the copy did not file, which is a tidiness problem rather than a delivery one.
 
+### Finding out what happened after you pressed Send
+
+**Sent** means the email service took the message. It does not mean it arrived, and it certainly does not mean anybody read it. Two switches on the settings page, both **off until you turn them on**, fill that gap.
+
+**Tell me when a reply is delivered, opened or bounces.** Brevo tells the site what became of each message and the answer appears under the reply itself: *Delivered 09:14*, *Opened 11:32*, or *It did not arrive* with the reason behind it. Useful when you are deciding whether it is worth chasing somebody, and rather more useful than guessing.
+
+Two honest limits. An open is worked out from a tiny invisible picture in the message, and some email programs - Apple Mail and Gmail among them - fetch that picture themselves before anybody has looked at a word. When that is what happened you are told **their email app fetched it** rather than told a fib about somebody reading it. And it only works for inboxes sending through Brevo: an inbox on its own outgoing mail server carries on saying nothing but *Sent*.
+
+**Ask the person's own email program for a read receipt.** The old-fashioned kind, from the days of office memos. Most programs ignore the request and the rest ask the reader whether to answer it, so expect a reply perhaps one time in ten - mostly from people in offices. When one does come back it lands on the message it belongs to rather than turning up in the conversation as a mysterious email titled *Read: your quote*, which is what happens everywhere else.
+
+Both of these amount to keeping a note of what somebody did with an email you sent them. That is yours to decide, but **if your privacy notice does not mention it, add a line before you switch them on**. Nothing is recorded for any message sent before you did.
+
 ### Attachments
 
 You can attach anything from your media library. There is a ceiling of about nine megabytes for everything on one message, which is what the email services themselves allow, and **an attachment that will not fit is refused before you send** rather than quietly dropped on the way out. A file you have not put in the media library yet needs uploading there first.
