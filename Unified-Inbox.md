@@ -110,6 +110,20 @@ Once it has gone, you are standing in the new conversation, which behaves exactl
 
 If you are looking at **All**, at **Not filed**, or at one of the other channels, the menu opens on your first address rather than guessing. And if none of your addresses is one you may write from, the button is not there at all, rather than there and disappointing.
 
+### Drafts
+
+The phone goes halfway through a reply, and until now that cost you the reply. **Save as a draft** puts the whole box down as it stands, and it waits under **Drafts** in the list of addresses until you come back to it.
+
+**Drafts sits directly under All**, because it is not one address - it is everything you have started, across every address you can write from. The number beside it is how many are waiting.
+
+**They are yours alone.** A shared address does not make a shared notepad: nobody else sees what you have half-written, however much of the inbox you share with them. Nor does anybody else's appear in your list.
+
+Picking one back up depends on what it is. A saved reply lives under its conversation, so clicking it opens the conversation with your words still in the box, the customer's message above them, and Reply, Reply to all or Forward set to whichever you had chosen. A message you had not finished starting opens on the compose screen exactly as you left it - recipients, subject, attachments and all. There is one draft per conversation per person, which is the box, put down; saving again writes over it rather than leaving you to choose between two halves of the same sentence.
+
+**Sending clears it away.** The draft goes at the moment the message actually leaves, so nothing is left sitting in the list to be sent again next week. **Throw the draft away** does the same thing without sending anything.
+
+What is saved is what you typed, line breaks and all, along with who it is going to, the subject and anything you attached. Attachments are still only pointed at rather than copied, so a draft carrying three quotes costs nothing until you press Send.
+
 ### Copying replies to your Sent folder
 
 Off by default. With it on, every reply you send from here is also filed in the mailbox's own Sent folder, so the Mail app on your phone agrees with the site. With it off, your replies live here and your phone's Sent folder stays empty.
@@ -165,13 +179,21 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-On the left is **Write a message**, then the list of inboxes with their unread counts, then **All**, then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
+On the left is **Write a message**, then the list of inboxes with their unread counts, then **All**, then **Drafts** (your own half-written messages - see [Drafts](#drafts) above), then **Other channels** for the chat, form and phone conversations. In the middle is the conversation list, filtered by status, assignee and unread, with a search box. On the right of an open conversation is what the rest of your site knows about that person.
 
 In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
 
 You can assign a conversation to somebody, snooze it until a date, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
 
 **Search** covers subjects, senders and the text of messages, and it only ever searches the inboxes you are allowed to read.
+
+### Putting the addresses in your own order
+
+Most sites end up with one inbox they live in and two or three they glance at, and alphabetical order has no opinion about which is which. **Drag an address up or down the list on the left and it stays there.** It saves as you drop it - there is nothing to press afterwards.
+
+If you would rather not use a mouse for it, put the keyboard focus on an address, hold **Alt** and press the up or down arrow keys.
+
+The order belongs to the site rather than to you, so everybody who opens the inbox sees the same one - which means only people who can manage inboxes can change it. If you can read the inbox but not manage it, the addresses simply sit where whoever looks after the site has put them, and nothing drags.
 
 ### Reading email safely
 
