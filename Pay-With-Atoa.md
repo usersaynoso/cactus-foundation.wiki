@@ -18,22 +18,44 @@ with a settings page of its own along the top.
 
 ## What you need to do first
 
-Two jobs in your Atoa dashboard, and neither takes long.
+Two jobs in your Atoa dashboard. Neither takes long, and the only fiddly part is
+that they live on two different pages.
 
-**1. Find your access secret.** It is under **Settings → API keys**. Atoa shows
-an access ID beside it: you do not need that one, and there is nowhere to put it.
-The secret on its own is the whole key.
+**1. Find your access secret.** In the Atoa dashboard, click the **gear icon**
+in the left sidebar, then **Settings** inside the menu it opens, and then
+**API Access**. Settings twice over is not a slip of ours: the gear is one
+thing and the Settings item inside it is another, and the page sits under both.
 
-**2. Turn on V2 webhook signing and generate the signing secret.** It is under
-**Settings → Webhooks**, and it starts with `whsec_`. This one is not optional.
-Until you have it, pay by bank stays off your checkout entirely, because without
-it there is no way to tell a genuine "the money arrived" message from one
-somebody made up, and a payment method that cannot confirm its own payments has
-no business being offered.
+That page has a separate Sandbox section and Production section, each with its
+own Access ID and Access secret, so take the pair for whichever one you are
+setting up. Atoa shows an access ID beside the secret: you do not need that one,
+and there is nowhere to put it. The secret on its own is the whole key.
 
-While you are in there, it is worth **picking your brand colour**. Atoa's payment
-screens take one colour and have no light and dark pair, so choose one that still
-reads properly on a white page and a dark one alike.
+Two other things sit on that page and neither of them is your problem today. The
+**Redirect URL (Optional)** box can stay empty, because your site sends Atoa the
+right return address with every individual payment rather than relying on one
+setting. **Whitelist your domains** is for keeping the payment on your own
+checkout page, which is a later release. Leave both alone.
+
+**2. Generate the webhook signing secret.** Same gear icon, same **Settings**
+inside it, but **Webhooks** this time rather than API Access. Use the
+**Generate a signing key** button. It will ask you to confirm your password.
+**Atoa then shows the `whsec_…` value once and never again**, so have the
+Cactus settings page open and paste it straight in. If you lose it, generate
+another.
+
+This one is not optional. Until you have it, pay by bank stays off your checkout
+entirely, because without it there is no way to tell a genuine "the money
+arrived" message from one somebody made up, and a payment method that cannot
+confirm its own payments has no business being offered.
+
+It is worth saying plainly that **the signing secret is not on the API Access
+page**. Plenty of services keep everything together on one page; Atoa does not,
+and a good deal of time can go into hunting for it in the wrong place.
+
+While you are in the dashboard, it is worth **picking your brand colour**. Atoa's
+payment screens take one colour and have no light and dark pair, so choose one
+that still reads properly on a white page and a dark one alike.
 
 You do **not** need to paste a web address anywhere. Registering where Atoa sends
 confirmations is a button on your own settings page, and it is covered below.
@@ -146,8 +168,11 @@ account with them.
 ## What happens when somebody pays
 
 1. The shopper picks **Pay by bank** at your checkout and presses **Place
-   order**. Because they are about to leave your site, they get a short notice
-   telling them where they are going.
+   order**, and off they go to Atoa. A shopper who is browsing the dark version
+   of your site gets a short notice first, saying where they are going, because
+   Atoa's page is white and being handed a screenful of white at the moment you
+   approve money is a shock nobody needs. On the light version of your site there
+   is no notice and nothing to see - they simply go.
 2. They land on Atoa's page, choose their bank, and approve the payment in their
    own banking app.
 3. They come back to your thank-you page, and Atoa separately tells your site
@@ -200,8 +225,8 @@ you have not filled in at all.
 **Pay by bank is not showing at checkout.** Check, in this order: the **Offer pay
 by bank at checkout** switch, whether the panel says connected, and whether you
 have generated the webhook signing secret for the world you are in. The last one
-catches most people, because it is the one that is easy to skip in Atoa's
-dashboard.
+catches most people, because it lives on the Webhooks page rather than with the
+rest of the credentials on API Access, and is easily missed.
 
 **A payment that never confirmed.** Register the webhook if you have not. If you
 have, check you are registered for the world you are actually trading in.
