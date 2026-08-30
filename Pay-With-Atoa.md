@@ -9,10 +9,11 @@ It is a separate module, so it only exists on your site if somebody installs it.
 Once it is on, it joins the list on **Shop → Payments** like every other method,
 with a settings page of its own along the top.
 
-> **This first release hands the shopper over to Atoa's own page** and brings
-> them back when they are done. A version that keeps them on your checkout the
-> whole way through is coming later, and it will be your choice rather than a
-> replacement.
+> **You choose where the shopper pays.** Either they go off to Atoa's own page
+> and come back, which is what happens out of the box and needs nothing setting
+> up - or Atoa's payment window opens over your own checkout and they never
+> leave your site, which needs your web address whitelisting with Atoa first.
+> See [Where the shopper pays](#where-the-shopper-pays).
 
 ---
 
@@ -157,27 +158,90 @@ minutes, which is not enough time to open a banking app, find the password and
 approve, so Cactus sends **30** instead. Anything from 5 minutes to 24 hours is
 allowed, and 30 suits most shops.
 
+**Where the shopper pays** is the choice between Atoa's page and Atoa's window.
+It has a section of its own below.
+
 **Let Atoa offer cards as well as bank payments** is off, and usually wants
 leaving off. Bank payments are what this method is for and what makes it cheap;
 if you already take cards through another method, turning this on offers the
 shopper the same thing twice. Whether Atoa can offer cards at all depends on your
-account with them.
+account with them. It also does nothing while Atoa's window is opening on your
+own checkout: the card step inside that window belongs to a third company again,
+and it is switched off there rather than left to fail in front of a shopper. Send
+shoppers to Atoa's page if you want cards as well.
+
+---
+
+## Where the shopper pays
+
+Two choices on the settings page, and they take the payment the same way in the
+end - the shopper approves it in their own banking app either way. The difference
+is where they start.
+
+**Send them to Atoa's page** is what you get out of the box. The shopper leaves
+your checkout, picks their bank on Atoa's own page, approves, and comes back.
+Nothing to set up, and it works on any site.
+
+**Open Atoa's window on your checkout** keeps them where they are: they press
+**Place order**, Atoa's window opens over your checkout, and they never leave your
+site. Fewer people wander off, since there is nothing to wander off to.
+
+### On-page needs your web address whitelisting first
+
+**Do this before you switch it on.** Atoa will not open its window on a site it
+has not been told about, and the shopper sees nothing happen at all - no error,
+no window, nothing.
+
+In the Atoa dashboard: the **gear icon** in the left sidebar, then **Settings**,
+then **API Access** - the same page your access secret came from. **"Whitelist
+your domains"** sits at the bottom of it. Add your live web address there.
+
+If you have more than one address that reaches your shop, add each one you
+actually want paid on. And if you ever move to a new address, add it there before
+the move rather than after.
+
+### Atoa's window comes in Atoa's colours, not yours
+
+Worth knowing before a shopper tells you: **Atoa's window does not follow your
+site's light or dark theme.** It has one look - a light one - plus a single brand
+colour you set in the Atoa dashboard, and it uses that same colour whichever
+theme the shopper is browsing in. There is no dark version of it to switch on,
+and nothing on this end can repaint it.
+
+Two things follow from that:
+
+- **Pick a brand colour that reads well on white**, because white is what it will
+  be sitting on.
+- **On a dark site, expect a bright window.** Cactus adds a line under the
+  payment method warning the shopper it opens in its own light colours, so it is
+  said rather than sprung on them - the same courtesy as the notice before they
+  are sent to Atoa's page.
+
+Everything around the window is yours and does follow your theme properly: the
+payment method row, its logo, the wording under it, the error line and the
+settings page itself.
 
 ---
 
 ## What happens when somebody pays
 
 1. The shopper picks **Pay by bank** at your checkout and presses **Place
-   order**, and off they go to Atoa. A shopper who is browsing the dark version
-   of your site gets a short notice first, saying where they are going, because
-   Atoa's page is white and being handed a screenful of white at the moment you
-   approve money is a shock nobody needs. On the light version of your site there
-   is no notice and nothing to see - they simply go.
-2. They land on Atoa's page, choose their bank, and approve the payment in their
-   own banking app.
+   order**. If you are sending them to Atoa's page, off they go - and a shopper
+   browsing the dark version of your site gets a short notice first, saying where
+   they are going, because Atoa's page is white and being handed a screenful of
+   white at the moment you approve money is a shock nobody needs. If you have
+   chosen Atoa's window instead, it opens over the checkout and they stay put.
+2. On Atoa's page or in Atoa's window, they choose their bank and approve the
+   payment in their own banking app.
 3. They come back to your thank-you page, and Atoa separately tells your site
    that the money is on its way. Either one is enough on its own, so a shopper
-   who closes the tab still gets their order.
+   who closes the tab - or closes Atoa's window - still gets their order.
+
+   A shopper who closes the window before their bank has finished is told
+   nothing has been taken and their basket is exactly as they left it, which is
+   true: no order is written until the money is committed. If the payment then
+   goes through anyway, Atoa's message to your site creates the order in the
+   usual way.
 4. The order sits at **awaiting confirmation** for the minute or two a bank
    payment takes to clear, then turns to **paid**, and everything that normally
    follows a sale follows it: the confirmation email, the stock coming off, the
@@ -230,6 +294,11 @@ rest of the credentials on API Access, and is easily missed.
 
 **A payment that never confirmed.** Register the webhook if you have not. If you
 have, check you are registered for the world you are actually trading in.
+
+**Atoa's window does not open, and nothing at all happens.** That is the
+whitelisting: Atoa refuses to open on an address it has not been given. Add your
+web address under **Whitelist your domains** on the API Access page, or switch
+back to sending shoppers to Atoa's own page, which needs no whitelisting.
 
 **Everything works but no money arrives.** Check the environment dropdown. If it
 says sandbox, that is your answer.
