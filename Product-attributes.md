@@ -106,7 +106,7 @@ One small caution: a dropdown shows text only, so two values called "Black" read
 
 ### Seeing which products use a value
 
-Every value chip has a small **i** beside it. Click it and a new tab opens listing every product that uses that value, so the chips you were reading stay where they were.
+Every value chip carries a small number beside it: how many products use that value. Click the number and a new tab opens listing them, so the chips you were reading stay where they were.
 
 Two different sorts of use are counted, because they behave differently if you delete the value:
 
