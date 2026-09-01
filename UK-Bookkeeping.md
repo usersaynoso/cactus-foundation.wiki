@@ -967,6 +967,29 @@ rather than in ten working days. It only works against the practice service,
 which is where you should be at this point anyway. A clean result is worth
 screenshotting for the application.
 
+### The one HMRC's checker will still complain about
+
+Their checker asks for the network port your browser opened its connection from.
+On the sort of hosting a Cactus site runs on, that connection is answered at an
+edge close to you and only your network address is passed on to the site itself;
+the port stops there and never arrives. The module sends it on hosting that does
+pass it through, and leaves it out rather than making one up on hosting that does
+not.
+
+HMRC allow for this and ask to be told why. Say this in your application:
+
+> Our software runs as a web application behind a hosted edge network. The end
+> user's TCP connection is terminated at the edge and only the client's public IP
+> address is forwarded to our application; the client's source port is not
+> available to us at any point. We therefore cannot populate
+> Gov-Client-Public-Port. Every other header for the WEB_APP_VIA_SERVER
+> connection method is sent.
+
+Everything else on their list, including the licence identifier they ask software
+to declare, is sent on every call. Your licence identifier is generated once for
+your site and never leaves your own database - only a one-way scramble of it goes
+to HMRC, which is what they ask for.
+
 ### Checking it end to end
 
 Once your sandbox credentials are in and you have a test user, work through this
