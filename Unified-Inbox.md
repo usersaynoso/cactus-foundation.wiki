@@ -4,7 +4,7 @@ Every conversation with every customer and supplier in one place: email, live ch
 
 It is not a CRM. There are no pipelines, no deals and no lead scoring. People exist here for one reason only: so two emails, a live chat and a phone call from the same human collapse into one story.
 
-You will find it under **Inbox** in the admin sidebar, as a tab called **Unified Inbox**. Its settings live under **Settings → Unified Inbox**.
+You will find it under **Inbox** in the admin sidebar, as a tab called **Unified Inbox**. Its settings live under **Settings → Unified Inbox**, split across a row of tabs so that changing a folder name no longer means scrolling past a retention policy.
 
 ---
 
@@ -13,6 +13,24 @@ You will find it under **Inbox** in the admin sidebar, as a tab called **Unified
 - Your site needs its email set up already (**Settings → Email**), because that is what sends your replies. See the [configuration reference](Configuration-reference).
 - You need the app password for whichever mailbox you want to read. Most providers call it an "app password" and make you generate one; searching for "[your provider] app password" gets you there. iCloud's is at appleid.apple.com.
 - If you already run [Reply Catcher](Reply-catcher), read the section at the bottom of this page first. The two must never be pointed at the same mailbox.
+
+---
+
+## Where everything lives
+
+**Settings → Unified Inbox** opens on a row of tabs, one job each. Whichever you are on is remembered in the address bar, so a refresh or a bookmark comes back to it rather than dropping you at the beginning.
+
+| Tab | What is on it |
+| --- | --- |
+| **Overview** | Whether it is working, how much has been collected, and a short list of anything wanting your attention - with a button beside each one that takes you to where it is fixed. On a site with nothing set up yet it is a three-step start instead. |
+| **Mail accounts** | The mailboxes it reads. Test connection, Check now, and how far the first collection has got. |
+| **Inboxes** | The addresses people write to: where each is collected from, how its replies go out, what they are signed with, and who may read them. |
+| **Collecting** | How far back to go, how long to keep things, attachments, and which way round a conversation reads. |
+| **Sent replies** | Whether to find out what became of a reply after it left. |
+| **People** | Telling colleagues from customers, and the shape of your order and quote numbers. |
+| **Other apps** | Telling something else on the internet when the post arrives. |
+
+Start a form on one tab, wander off to another and come back, and what you had typed is still there. Nothing is saved until you press the Save button on that tab, mind.
 
 ---
 
@@ -63,7 +81,7 @@ The pair go together on a personal account: the first stops it reading your priv
 
 ## Adding an inbox
 
-**Settings → Unified Inbox → Inboxes → Add an inbox.**
+**Settings → Unified Inbox → Inboxes → Add an inbox.** The form asks for a lot at once, so it is grouped: the address itself, where it is collected from, how its replies go out, its signature, and who may read it.
 
 - **Address** is what people write to. Post arriving for that address is filed here.
 - **Mail account** is which connection collects it. Leave it as "not collected from a mailbox" for a send-only address.
@@ -149,7 +167,7 @@ If the copy fails, your email has still gone. The message will say the copy did 
 
 ### Finding out what happened after you pressed Send
 
-**Sent** means the email service took the message. It does not mean it arrived, and it certainly does not mean anybody read it. Two switches on the settings page, both **off until you turn them on**, fill that gap.
+**Sent** means the email service took the message. It does not mean it arrived, and it certainly does not mean anybody read it. Two switches on **Settings → Unified Inbox → Sent replies**, both **off until you turn them on**, fill that gap.
 
 **Tell me when a reply is delivered, opened or bounces.** Brevo tells the site what became of each message and the answer appears under the reply itself: *Delivered 09:14*, *Opened 11:32*, or *It did not arrive* with the reason behind it. Useful when you are deciding whether it is worth chasing somebody, and rather more useful than guessing.
 
@@ -194,7 +212,7 @@ For when you are waiting on something, there is a **refresh button at the top le
 
 The refresh button only appears if you look after the inbox and there is a mail account for it to check - there is no sense offering a button whose only possible answer is no.
 
-The first collection does not fetch everything at once. New post is picked up straight away, and the history is walked backwards a batch at a time over the following checks until it reaches as far back as you asked for under **How far back to go when starting out** (twelve months to begin with). A mailbox with years in it takes a while to fill in, and the settings page shows the progress while it does.
+The first collection does not fetch everything at once. New post is picked up straight away, and the history is walked backwards a batch at a time over the following checks until it reaches as far back as you asked for under **Collecting → How far back to go** (twelve months to begin with). A mailbox with years in it takes a while to fill in, and the settings page shows the progress while it does.
 
 ---
 
@@ -208,9 +226,15 @@ Underneath is a second row for where a conversation stands - **Open**, **Snoozed
 
 Then the conversations. With nothing open the list has the whole width and reads across in one line, the way a mail program does. Open one and the screen splits: the list becomes a column on the left, the conversation fills the middle, and on a wide screen what the rest of your site knows about that person sits on the right. On a phone you see one at a time, with **Back to the list** to return.
 
+**Closing one again.** At the top left of any open conversation there is a **× Close**, which shuts it and hands the whole width back to the list. On a phone the same link reads **Back to the list**, because there the list is not on the screen at all. The same goes for a person's page.
+
+**Working through several at once.** Every row has a tick box, and above the list there is one that ticks the lot. Tick a few and a bar appears offering the four things you would otherwise open each of them to do: **Mark as done**, **Mark as read**, **Mark as unread** and **Open again**. Six mailing lists on a Monday morning is now two presses rather than twenty-four. Anything that will not change says so and the rest still go through.
+
 In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
 
-You can assign a conversation to somebody, snooze it until a date, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
+You can assign a conversation to somebody, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
+
+**Remind me later** puts a conversation to sleep and brings it back when you asked for it. Three ready-made answers - in three hours, tomorrow morning, next week - cover most of it, and under them there is a day-and-time box for the rest: the morning somebody said they would ring back, the day after a delivery is due. It will not accept a time that has already been.
 
 **Search** covers subjects, senders and the text of messages, and it only ever searches the inboxes you are allowed to read.
 
@@ -218,7 +242,7 @@ You can assign a conversation to somebody, snooze it until a date, mark it done,
 
 By default a conversation reads the way it happened: the first message at the top, the latest at the bottom, and the writing box under the lot.
 
-Tick **Show the newest message at the top of a conversation** on **Settings → Unified Inbox** and it turns round - the latest message is the first thing you see when you open one, and the writing box moves up with it so the reply sits beside the thing you are replying to. Handy on a long back and forth where the only part anybody needs is the end of it.
+Tick **Show the newest message at the top of a conversation** on **Settings → Unified Inbox → Collecting** and it turns round - the latest message is the first thing you see when you open one, and the writing box moves up with it so the reply sits beside the thing you are replying to. Handy on a long back and forth where the only part anybody needs is the end of it.
 
 It is a site setting rather than a personal one, so everybody reads the same way round.
 
@@ -269,7 +293,7 @@ Organisations are guessed from the email domain, with the usual free providers l
 Some things worth saying plainly:
 
 - **A role address is one person.** `accounts@supplier.com` might be four people in real life, and here it is one. That is by design; splitting it would mean guessing.
-- **Your own people never become customers.** Your inboxes, your staff's own addresses and anything at your own domains are excluded. If it guesses your domains wrongly, set them yourself under **Your own domains**.
+- **Your own people never become customers.** Your inboxes, your staff's own addresses and anything at your own domains are excluded. If it guesses your domains wrongly, set them yourself under **People → Your own domains**.
 - **There is no directory of everyone who has ever emailed you**, on purpose. That is where a conversation hub turns into a CRM by accident.
 - People can be **merged** when the same human turns up twice, and a merge can be put back afterwards. A person can be **split** apart again if two people got folded into one.
 
@@ -279,7 +303,7 @@ Some things worth saying plainly:
 
 When a person's address matches something else on your site, it appears in the panel on the right: their orders, their purchase orders, their unpaid bills, their quotes, their member account. Each one is a link through to the real record. Nothing is ever written to those records from here, only read, and a module you have not installed simply shows nothing.
 
-When somebody quotes an order number, a purchase order number or a quote reference in a message, it is attached to the conversation automatically. **Nothing is attached until the number is checked and found to exist**, anything attached that way says it was found automatically, and it comes off in one click. If your reference numbers are an unusual shape, the three boxes under **Spotting references** take your own pattern.
+When somebody quotes an order number, a purchase order number or a quote reference in a message, it is attached to the conversation automatically. **Nothing is attached until the number is checked and found to exist**, anything attached that way says it was found automatically, and it comes off in one click. If your reference numbers are an unusual shape, the three boxes under **People → Spotting references** take your own pattern.
 
 ### Attaching an order or a purchase order yourself
 
@@ -319,7 +343,7 @@ That applies to searching and to the **All** view as well, not only to opening a
 
 ### The retention window
 
-**Delete conversations older than** is blank to begin with, which means nothing is ever removed. Set a number of months and a daily tidy-up removes conversations whose last message is older than that, along with any files attached to them. **There is no way to get them back afterwards.**
+**Collecting → Delete conversations older than** is blank to begin with, which means nothing is ever removed. Set a number of months and a daily tidy-up removes conversations whose last message is older than that, along with any files attached to them. **There is no way to get them back afterwards.**
 
 The whole conversation goes, never half of it. Deleting the old half of a thread and keeping the recent half leaves something that reads as though your customer opened with a reply.
 
@@ -343,7 +367,7 @@ The export file carries the same three sentences at the top, because whoever ope
 
 ## Telling something else when the post arrives
 
-Under **Settings -> Unified Inbox**, at the bottom, you can have an inbox notify a
+Under **Settings → Unified Inbox → Other apps** you can have an inbox notify a
 web address every time a message arrives. Nothing about the inbox itself changes,
 and switching it all off breaks nothing.
 
@@ -360,13 +384,29 @@ Each one has:
 - **Whether to include what the message actually said.** Off by default, and worth
   leaving off unless the other end genuinely needs it. Switching it on sends a
   copy of your post to that address every time one arrives.
-- **A signing password**, optional. If the other end expects one, every note is
-  stamped with it so it can tell the message really came from your site.
-- **Extra headers**, optional, written one per line as `Name: value`. This is where
-  a key goes if the address you are telling asks for one.
+- **A signing password.** If the other end expects one, every note is stamped with
+  it so it can tell the message really came from your site.
+- **Extra headers**, written one per line as `Name: value`. This is where a key
+  goes if the address you are telling asks for one.
 
-Passwords and keys are kept locked away and never shown again once saved. The
-screen only tells you whether one is set.
+### One password and one set of headers for the lot
+
+At the top of the page sit a **signing password** and a set of **extra headers**
+shared by every subscription. Most sites tell one thing about their post - a
+workflow tool, an ops channel - from several inboxes, and typing the same key
+into five places means changing it in five places on the day it is rotated. Set
+it once here and every subscription set to "shared" follows on its next send.
+
+Each subscription then chooses, for the password and for the headers separately:
+**use the shared one**, **give this one its own**, or **neither**. Anything set
+up before this carries on exactly as it was - a subscription that had its own
+keeps using it, and one that had none stays unsigned until you say otherwise.
+
+Neither the shared password nor the shared headers are ever shown again once
+saved: the boxes replace them rather than edit them, and there is a **Remove it**
+beside each when one is set. The list says which of the two each subscription is
+actually using, so "shared, but nothing shared is set" cannot quietly look like
+"signed".
 
 Notes go out on the mail check's schedule rather than the moment a message lands,
 so an address that is slow or switched off can never hold up your mail. One that
