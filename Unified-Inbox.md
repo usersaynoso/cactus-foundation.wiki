@@ -36,6 +36,8 @@ One mail account can feed several inboxes. That is the normal case: a single mai
 2. Fill in the **Mail server**, your **Username** (usually the full email address) and the app password.
 3. Save, then press **Test connection**. It either lists the folders it can see or tells you in plain English what went wrong.
 
+The folders it finds are remembered against the account, so the folder boxes on your addresses become menus rather than something to type from memory. They are only ever refreshed when you ask - by **Test connection** here, or by **Update folders** on an address.
+
 ### What gets read, and what does not
 
 It reads the main inbox, your Sent folders, your Archive folders, and anything else you name under **Other folders to read**.
@@ -65,7 +67,8 @@ The pair go together on a personal account: the first stops it reading your priv
 
 - **Address** is what people write to. Post arriving for that address is filed here.
 - **Mail account** is which connection collects it. Leave it as "not collected from a mailbox" for a send-only address.
-- **Folder to read** is normally the main inbox.
+- **Folder to read** is normally the main inbox. Once the mail account has been tested, this is a menu of the folders that account actually has, spelled the way the mail server spells them - which saves guessing between "Sent", "Sent Items" and "Sent Messages". **Update folders** beside it asks the mail server again, for a folder you have made since. Made one this minute and would rather not wait? Choose **Type a folder name myself** and write it in.
+- **Sent folder** is the same menu, and optional: left as "work it out from the mail account", the server is asked which folder it treats as Sent.
 - **Catch-all**: one inbox can be nominated to take anything that arrives at the mail account but matches no address you have listed. Without one, that post is filed under **Not filed**, which only an administrator can see, and the settings page tells you how much is sitting there.
 - **Name on replies** and **Signature** are what your customer sees when you answer. Signatures have a section of their own below.
 - **Who can read this inbox** is covered under "Who can see what" below.
