@@ -93,6 +93,8 @@ The pair go together on a personal account: the first stops it reading your priv
 
 Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the catch-all. There are no rules for sender or subject in this version.
 
+**Mail between two of your own addresses** counts as post for the person it was addressed to. If you write from `chris@` to `emma@`, it turns up in Emma's inbox unread and she can answer it, the same as anything a customer sends. It still shows on your own **Sent** list, so you have not lost sight of it. The one exception is the copy sitting in your mail account's own Sent folder: if that is the copy the site meets first, the message is filed as something you sent and stops there.
+
 ### Signatures
 
 Each inbox has one signature, and it goes below a dividing line at the foot of every reply sent from that address, whoever sent it. That is deliberate: `accounts@` signs off as the accounts department whether it was you or your bookkeeper typing.
@@ -108,6 +110,8 @@ All three are kept, so trying the builder out never loses the one you typed firs
 Pasted and block-built signatures can carry fill-in tags, so one design works for every address: `{{FROM_NAME}}` becomes the name replies go out under, `{{INBOX_NAME}}` what the inbox is called, and `{{EMAIL}}` its address. A tag with nothing behind it becomes nothing at all rather than a pair of curly brackets in front of a customer.
 
 **Show me how it will look** renders the signature exactly as the email will, before you save it, which is a cheaper way to discover that the logo is enormous.
+
+**One exception, and it is a useful one.** If somebody has been given an inbox of their own (see [Giving somebody an inbox of their own](#giving-somebody-an-inbox-of-their-own)), the signature they wrote there is the one that goes out on their replies wherever they send from - so a purchasing manager answering out of `sales@` still signs off in their own name. If their own address has no signature, the address the reply is leaving from provides it, exactly as before.
 
 If you already had a signature before this arrived, it is still there and still goes out unchanged, sitting under **HTML**.
 
@@ -157,7 +161,7 @@ What is saved is what you typed, line breaks and all, along with who it is going
 
 Each row says who it went to, what it was about, which of your addresses it left as and who here wrote it. Where the site is watching for it, what became of it is on the row too - on its way, opened, or never arrived (see [Finding out what happened after you pressed Send](#finding-out-what-happened-after-you-pressed-send)). Clicking one opens the conversation it belongs to, which is where the answer to it will turn up.
 
-Replies sent from here, messages written from here, and your other modules' automatic post that goes out as one of your inboxes all appear. Internal notes do not: nobody was sent one.
+Replies sent from here, messages written from here, and your other modules' automatic post that goes out as one of your inboxes all appear. So does anything you sent to a colleague at another of your own addresses, even though it is sitting in their inbox as post for them. Internal notes do not: nobody was sent one.
 
 ### Copying replies to your Sent folder
 
@@ -218,7 +222,7 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-Along the top is a row of tabs: **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row, and the refresh button sits at the start of it, before **All** (see [How often it checks](#how-often-it-checks)).
+Along the top is a row of tabs: your own address first if you have been given one, then **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row, and the refresh button sits at the start of it, before **All** (see [How often it checks](#how-often-it-checks)).
 
 Opening a conversation, searching, writing a message and every other button on this screen now change only the part of the screen that changed. They used to fetch the whole page again, sidebar and all, which is why the inbox had a habit of blinking at you between clicks. The address in your browser still says exactly what you are looking at, so a view can still be sent to a colleague and the back button still behaves.
 
@@ -253,6 +257,22 @@ Most sites end up with one inbox they live in and two or three they glance at, a
 If you would rather not use a mouse for it, put the keyboard focus on an address, hold **Alt** and press the left or right arrow keys.
 
 The order belongs to the site rather than to you, so everybody who opens the inbox sees the same one - which means only people who can manage inboxes can change it. If you can read the inbox but not manage it, the addresses simply sit where whoever looks after the site has put them, and nothing drags.
+
+### Giving somebody an inbox of their own
+
+Most people on a site live in one address. Somebody who does purchasing wants `purchasing@` in front of them the moment they open the inbox, not a list of everything the company has ever been sent.
+
+**Settings → Unified Inbox → Inboxes → Edit an inbox → Who can read it.** Beside each name there is **Their own inbox**. Tick it and, for that person only:
+
+- the address sits first along the row of tabs, ahead of **All**;
+- it is what they land on when they open the inbox, instead of **All**;
+- its signature goes at the foot of their replies, whichever address they are answering from.
+
+**All** does not go anywhere - it moves along one, to second - and the rest of the addresses follow in the usual order. Everybody else's row is exactly as it was: this is one person's arrangement, not the site's, so it does not shuffle the tabs for anybody else and it does not affect the order you have dragged the addresses into.
+
+**One address each.** Ticking the box on a second inbox moves the person there rather than giving them two; the screen says whose address it currently is before you do it. Untick it and they go back to opening on **All**, which is where everybody starts.
+
+You can only give somebody an address they can actually read, so if the inbox has a guest list, they need to be on it. Take them off it later and they quietly go back to **All** rather than landing on a tab that will not open.
 
 ### Reading email safely
 
@@ -332,6 +352,8 @@ Three permissions, handed out through [Managing users](Managing-users) as usual:
 | `unifiedinbox.view` | Read conversations |
 | `unifiedinbox.reply` | Reply, forward, note, assign, snooze, mark done |
 | `unifiedinbox.manage` | Settings, mail accounts, inboxes, merging people, export and erase |
+
+Giving somebody an inbox of their own is a convenience, not a permission: it decides what they open on and what they sign off as, and nothing about what they are allowed to read.
 
 On top of that, **each inbox has its own list of who may read it**. Leave the list empty and anybody with the view permission can read that inbox. Name anybody at all and it is those people and nobody else. A shop assistant does not need `accounts@`.
 
