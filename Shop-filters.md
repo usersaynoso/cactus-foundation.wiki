@@ -312,6 +312,12 @@ is a page in its own right rather than a copy of the first. Right-click, middle-
 
 You do not have to do anything to switch this on.
 
+## On the search results page
+
+With the search module installed, the same panel turns up on `/search` over the product results - built from whatever the search found rather than from a category. Everything behaves as it does on a category page: the ticks, the swatches, the counts, the card photo swapping, the filter sheet on phones. The differences are that it is built over every product the search matched (the 120 most relevant, at most) rather than a page of them, that products page themselves with a "show more" button, and that there is no sort dropdown - the search page has its own relevance/newest control and two of them fighting over the same address would be worse than one.
+
+The panel only appears where it has something to offer: filters nothing in the results matches are dropped, groups left with one tick are dropped, and a set of results with nothing to distinguish it gets no panel at all. There is nothing to set up here - the switch lives on the search block, as **Product filters panel**.
+
 ## Practical notes
 
 - Sent with the page, the block renders every product it lists (capped at 100 unpaged,
