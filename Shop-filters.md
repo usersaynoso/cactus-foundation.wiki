@@ -1,9 +1,9 @@
 # Shop Filters
 
 The **Filters for Shop** module (`filters-for-shop`) puts a proper filter panel on your
-shop's category and collection pages, designed for catalogues where the interesting
-differences - colour, finish, width - live on a product's *options* rather than on the
-product itself.
+shop's category, collection, tag and supplier pages, designed for catalogues where the
+interesting differences - colour, finish, width - live on a product's *options* rather
+than on the product itself.
 
 > **Where it lives now.** Filters used to have a sidebar link of its own. It is now a **Filters** tab on **Shop → Catalogue**. Old links still work.
 

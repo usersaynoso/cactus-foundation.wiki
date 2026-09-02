@@ -1097,6 +1097,30 @@ Two catalogues under the same supplier can't share a name, for the obvious reaso
 
 If you have the Google Sheet module, your suppliers and their catalogues also get a tab of their own in the spreadsheet - see [Google Sheet Products](Google-Sheet-Products).
 
+### Giving a supplier a page of their own
+
+Plenty of shops sell other people's ranges, and shoppers who care about that ask for it by name: "what have you got from Senator?" Until now the only honest answer was a search box. Suppliers can now have a page each, listing everything of theirs with your filters down the side and room for a proper write-up above.
+
+It takes two switches, on purpose. **Give suppliers a page of their own** under **Shop → Settings → General** decides whether such pages exist at all, and it's off to begin with - switching supplier support on has never meant publishing anything, and it still doesn't. Then each supplier is published individually from the **Suppliers** screen, so you can write one up properly this afternoon and leave the other forty as filing.
+
+Open a supplier and there's a **Their page on your site** section holding the lot:
+
+- **Give them a page** - the tick that publishes it. Untick it and the page goes, while everything you'd written stays where it was.
+- **Web address.** The page lives at `/shop/suppliers/their-name`. It's yours to type rather than something that quietly follows the name around, because changing an address stops old links working - the same arrangement collections have. Leave it empty and their name is used.
+- **One-line description** - printed under the heading.
+- **Write-up** - a paragraph or two about them. And if a paragraph in a box isn't enough, **Design it with the page builder** opens the full-screen builder in a new tab, where the write-up can have pictures, columns and callouts in it. Anything you build there is shown instead of the plain version, and a supplier with one is marked **Designed** in the list.
+- **Search engine title and description** - how the page reads in results. Blank falls back to their name and your one-liner.
+
+The list itself grows a **Page** column with a **View** link on every supplier that has one, so checking what a shopper sees is a click.
+
+**What lands on the page.** Every product filed under that supplier's name. That's the name on the product itself, so a listing whose supplier was only ever set on its individual variations won't appear - set it on the product too and it will. Renaming a supplier carries the page and its products across, as renaming always has.
+
+**Designing the page.** Supplier pages get a layout of their own under **Appearance → Editing pages**, listed as **Supplier** beside Category, Collection and Tag. One layout serves every supplier - the page fills in which supplier each block is looking at - and two starters come with it: name and grid, or name, write-up and grid. The Filters & Product Grid block works here exactly as it does on a category page, so the same colour, finish and price-band filters you've already built come along with no further wiring. Build nothing and you get a sensible plain page anyway.
+
+**Putting it in the menu.** **Menus** now offers **Supplier** alongside Category and Collection when you add an item, listing the suppliers that actually have a page - so a menu can never point at one that doesn't. Unpublish a supplier later and the link quietly drops out of the menu on the site while staying in the admin, ready for when you put it back.
+
+Published supplier pages join your sitemap too, but only where the supplier has something on sale. An empty page is a thin page, and there's no sense advertising it.
+
 ### Zooming in on your product photos
 
 **Zoom the image on hover** on the General tab magnifies whichever part of the main product photo a shopper points at, so they can inspect the grain, the stitching or the small print without you having to upload a set of close-ups. On a phone or tablet a tap magnifies the spot they touched, a drag moves the magnified area about, and a second tap zooms back out. It's off to begin with, and switching it on changes nothing about the photos themselves - the same picture simply gets a closer look.
