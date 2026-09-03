@@ -131,7 +131,7 @@ If one address needs to go out through a different account altogether, **How rep
 
 ### Writing a new one
 
-Not everything starts with somebody writing to you. **Write a message** sits at the right-hand end of the row of addresses and opens a blank message in a box over the top of the list: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it - or dragged straight onto the box.
+Not everything starts with somebody writing to you. **Write a message** sits at the right-hand end of the row with the search box, just past it, and opens a blank message in a box over the top of the list: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it - or dragged straight onto the box.
 
 **The To and Cc lines suggest people for you.** Click into either one before typing a word and the addresses that inbox has been dealing with are already listed, most recent first, with the name and company where the site knows them. Type and the list narrows. Arrow keys move through it, Return or Tab takes the highlighted one, Escape puts the list away without closing the message. Pick somebody and only the part you were typing is replaced, so a line that already has two people on it keeps them.
 
@@ -280,7 +280,7 @@ The first collection does not fetch everything at once. New post is picked up st
 
 ## The screen
 
-Along the top is a row of tabs: your own address first if you have been given one, then **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. **Write a message** sits at the end of that row, and the refresh button sits at the start of it, before **All** (see [How often it checks](#how-often-it-checks)).
+Along the top is a row of tabs: your own address first if you have been given one, then **All**, then each of your addresses with its unread count, then the chat, form and phone conversations, then **Sent** (everything that has left - see [Sent](#sent) above), **Drafts** (your own half-written messages) and, for whoever looks after the site, **Not filed**. The refresh button sits at the start of that row, before **All** (see [How often it checks](#how-often-it-checks)). **Write a message** sits a row below, at the right-hand end of the status tabs, just past the search box - except on **Drafts** and **Sent**, which have no status tabs, where it goes back to the end of the address row.
 
 Opening a conversation, searching, writing a message and every other button on this screen now change only the part of the screen that changed. They used to fetch the whole page again, sidebar and all, which is why the inbox had a habit of blinking at you between clicks. The address in your browser still says exactly what you are looking at, so a view can still be sent to a colleague and the back button still behaves.
 
