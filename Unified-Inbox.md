@@ -228,7 +228,7 @@ Three things worth knowing:
 
 Automatically, **once an hour on a paid hosting plan and once a day on the free one**. That is the hosting plan's limit rather than a choice.
 
-For when you are waiting on something, there is a **refresh button at the top left of the inbox itself** - the circular arrow just to the left of the **All** tab. Press it and the site goes and fetches your post there and then, from every mail account at once, and tells you what it found. There is a minute's cooldown between presses so your mail provider does not take it personally, and it will say so plainly if you are early. The same thing per account still lives on the settings page as **Check now**.
+For when you are waiting on something, there is a **refresh button at the top left of the inbox itself** - the circular arrow just to the left of the **All** tab. Press it and the site goes and fetches your post there and then, from every mail account at once, and tells you what it found. A mailbox opened seconds ago is left alone rather than opened again, so that your mail provider does not take it personally - press anyway and the list still refreshes, and it tells you how recently your mail was looked at rather than refusing you. The same thing per account still lives on the settings page as **Check now**.
 
 The refresh button only appears if you look after the inbox and there is a mail account for it to check - there is no sense offering a button whose only possible answer is no.
 
