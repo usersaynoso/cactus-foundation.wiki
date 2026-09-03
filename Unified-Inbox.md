@@ -163,6 +163,20 @@ Picking one back up depends on what it is. A saved reply lives under its convers
 
 What is saved is what you typed, line breaks and all, along with who it is going to, the subject and anything you attached. Attachments are still only pointed at rather than copied, so a draft carrying three quotes costs nothing until you press Send.
 
+### Sending it later
+
+Some replies are written at half past eleven at night and would land better at nine in the morning. Under the writing box, next to **Save as a draft**, is **Send it later**: pick the day and the time, press **Schedule it**, and the message waits until then and goes out on its own. You do not have to be there, or even have the site open.
+
+**A scheduled message is a draft with a time on it**, so it sits under **Drafts** like anything else you have not sent, with **Goes out tomorrow at 09:00** on the row. Open it and you can change what it says, move it to another time, or press **Cancel the timer** and leave it as an ordinary draft. Send it yourself before its time comes and the timer goes with it - there is no second copy.
+
+**It goes at that time or shortly after, never before it.** The site checks its own list on a schedule, so a message set for 09:30 leaves at 09:30 or a little after depending on how your site is set up. Anyone pressing the refresh button in the inbox sends whatever is due at that moment too, which in practice means a message due while somebody is at their desk goes almost at once.
+
+**Times are your site's times.** Nine o'clock means nine o'clock as the site tells the time, whatever clock the computer you typed it on is keeping.
+
+**If it cannot go, it stays here and says so.** An address that has been taken off you between writing the message and its time coming, a mail server having a bad morning, a conversation that has since been deleted - whatever the reason, the writing is kept exactly as it was with the reason beside it on the row, and nothing is quietly thrown away. Fix it and send it, or set another time.
+
+A message set to go out on a shared address is visible to whoever shares it, and anyone who can send as that address can change its time or cancel it - the same rule drafts already follow.
+
 ### Sent
 
 **Sent** is a tab beside Drafts, and it is one row per message that has left, newest first, across every address you are allowed to read. Not one row per conversation: a thread you have answered four times is four things you sent, and "did that quote actually go, and when" is a question about the message rather than about the conversation it sits in.
