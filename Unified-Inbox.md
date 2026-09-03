@@ -177,6 +177,28 @@ Some replies are written at half past eleven at night and would land better at n
 
 A message set to go out on a shared address is visible to whoever shares it, and anyone who can send as that address can change its time or cancel it - the same rule drafts already follow.
 
+### Chasing it up
+
+Next to the day and the time is **Bring it back if nobody replies**: a day later, three days later, a week, a fortnight, or not at all. Set one and, once the message has actually gone, the conversation goes quiet until then - and comes straight back to you if nobody has answered.
+
+**It comes back to whoever wrote the message.** On a shared address a colleague can finish and send something you started, and the person waiting on an answer is the one who asked the question - so the conversation is handed to whoever wrote it when it comes back, not to whoever pressed Send. Sending it by hand before its time does the same: the follow-up was written into the message, not into the timer.
+
+**It disappears the moment they reply.** A reply already wakes a snoozed conversation, and that is all this is: the conversation is put to sleep for as long as you said, and their answer wakes it. So you only ever see the chase if there was nothing to chase.
+
+**It rides with the time.** Cancel the timer and the follow-up goes with it, because a message that is not going anywhere has nothing to be chased about. Set another time and pick the follow-up again alongside it.
+
+### When they write first
+
+A message set for Monday morning was written without Monday's post in front of you, and sending it anyway is how you ask a question that has already been answered.
+
+**So mail from the person it is addressed to holds it.** If they write to you before your message leaves, the timer comes off it, nothing is sent, and the writing stays exactly as it was. Their message opens with **A message to them was waiting to go out** across the top of it, saying what yours was about and when it was going to go, with a link straight to it - read what they said, then send yours as it stands, change it, or throw it away.
+
+**Nothing is lost and nothing is sent twice.** The message sits under **Drafts** with **Held - they wrote first** on the row. Put a time back on it and it is queued again as normal.
+
+**A message already going out is left alone.** If their mail arrives in the minute yours is being sent, yours has gone: the site will not pretend otherwise.
+
+Only the **To** line counts - somebody merely copied in writing to you does not hold anything - and only a real message does. An out-of-office or a bounce is the mail system talking, not an answer, and holds nothing.
+
 ### Sent
 
 **Sent** is a tab beside Drafts, and it is one row per message that has left, newest first, across every address you are allowed to read. Not one row per conversation: a thread you have answered four times is four things you sent, and "did that quote actually go, and when" is a question about the message rather than about the conversation it sits in.
