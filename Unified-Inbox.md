@@ -93,7 +93,11 @@ The pair go together on a personal account: the first stops it reading your priv
 
 Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the catch-all. There are no rules for sender or subject in this version.
 
-**Mail between two of your own addresses** counts as post for the person it was addressed to. If you write from `chris@` to `emma@`, it turns up in Emma's inbox unread and she can answer it, the same as anything a customer sends. It still shows on your own **Sent** list, so you have not lost sight of it. The one exception is the copy sitting in your mail account's own Sent folder: if that is the copy the site meets first, the message is filed as something you sent and stops there.
+**Mail between two of your own addresses lands in both of them.** Write from `chris@` to `marcus@` and there are two conversations afterwards: one in Marcus's inbox, unread, where he can answer it exactly as he would a customer's, and one in yours, showing as something you sent. His reply joins both of them. Each side is a conversation in its own right - mark one done, snooze it or hand it to somebody, and the other is left alone, because the two of you are not finished with it at the same moment.
+
+Copy a third address in and it gets a conversation too. Nobody has to go looking through a colleague's tab for a message that was addressed to them.
+
+This is not how it used to behave. Until this update a colleague email was filed once, on whichever of the two addresses the site happened to read first, and a reply followed it there - so answering a colleague could put your answer somewhere they could not see it. Conversations already collected are put right on the update: the site reads that mail again the next time it checks, and fills in the sides that were missing. Nothing is collected twice.
 
 ### Signatures
 
@@ -127,7 +131,11 @@ If one address needs to go out through a different account altogether, **How rep
 
 ### Writing a new one
 
-Not everything starts with somebody writing to you. **Write a message** sits at the right-hand end of the row of addresses and opens a blank message in a box over the top of the list: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it - or dragged straight onto the box. The conversations stay where they were underneath, and closing the box - the cross, **Cancel**, or the Escape key - puts you straight back to them.
+Not everything starts with somebody writing to you. **Write a message** sits at the right-hand end of the row of addresses and opens a blank message in a box over the top of the list: who it is going to, a Cc if you want one, a subject, what you want to say, and anything from your media library attached to it - or dragged straight onto the box.
+
+**The To and Cc lines suggest people for you.** Click into either one before typing a word and the addresses that inbox has been dealing with are already listed, most recent first, with the name and company where the site knows them. Type and the list narrows. Arrow keys move through it, Return or Tab takes the highlighted one, Escape puts the list away without closing the message. Pick somebody and only the part you were typing is replaced, so a line that already has two people on it keeps them.
+
+The suggestions are that address's own correspondents rather than everybody the site has ever met, which is usually the shorter and better list. Your own addresses are never suggested, and neither is anybody already on the line. Nobody is offered an address out of an inbox they are not allowed to read. The conversations stay where they were underneath, and closing the box - the cross, **Cancel**, or the Escape key - puts you straight back to them.
 
 **It goes out as whichever inbox you were looking at.** Standing in `accounts@` and pressing Write means writing as `accounts@`, which is almost always what you meant. The **From** menu at the top of the message is there for the times it is not: pick any of your addresses and the message leaves as that one instead, with that inbox's name on replies and its signature, and the answer comes back to that inbox. Only addresses you are allowed to send from appear in the menu, so nothing on it can turn round and refuse you.
 
@@ -224,7 +232,7 @@ For when you are waiting on something, there is a **refresh button at the top le
 
 The refresh button only appears if you look after the inbox and there is a mail account for it to check - there is no sense offering a button whose only possible answer is no.
 
-If you would rather not keep pressing it, **Settings → Unified Inbox → Collecting → Check for new mail while the inbox is open** does the pressing for you: pick a wait - a minute, two, five, ten, or half an hour - and the inbox goes and looks that often on its own while you have it open. It only runs on a tab you are actually looking at, it stops the moment that tab goes behind something else or you close the page, and it says nothing unless it has actually brought something back. Only people who look after the mail accounts get it, for the same reason the button is only theirs. Off to begin with, and worth picking the longest wait you can live with: every check is a bit more work for your hosting.
+If you would rather not keep pressing it, **Settings → Unified Inbox → Collecting → Check for new mail while the inbox is open** does the pressing for you: pick a wait - a minute, two, five, ten, or half an hour - and the inbox goes and looks that often on its own while you have it open. It only runs on a tab you are actually looking at, it stops the moment that tab goes behind something else or you close the page, and it says nothing at all - new post simply appears in the list, in bold, where post has always appeared. A banner across the top announcing mail that is already on the screen underneath it is one thing to read too many. Only people who look after the mail accounts get it, for the same reason the button is only theirs. Off to begin with, and worth picking the longest wait you can live with: every check is a bit more work for your hosting.
 
 The first collection does not fetch everything at once. New post is picked up straight away, and the history is walked backwards a batch at a time over the following checks until it reaches as far back as you asked for under **Collecting → How far back to go** (twelve months to begin with). A mailbox with years in it takes a while to fill in, and the settings page shows the progress while it does.
 
@@ -249,6 +257,12 @@ In a conversation you can reply, reply to everybody, forward, or leave an **inte
 You can assign a conversation to somebody, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
 
 **Remind me later** puts a conversation to sleep and brings it back when you asked for it. Three ready-made answers - in three hours, tomorrow morning, next week - cover most of it, and under them there is a day-and-time box for the rest: the morning somebody said they would ring back, the day after a delivery is due. It will not accept a time that has already been.
+
+**A reply cancels it.** Setting a conversation to come back on Thursday is a bet that nothing will happen before Thursday, so anything happening settles the bet. The moment somebody writes on it, it stops being snoozed and goes straight back under **Open**, unread, where you would have seen it anyway. That covers the customer answering, and it covers a colleague answering them from their own phone or from Outlook rather than from here - either way somebody is dealing with it now, and it should not be hidden until Thursday.
+
+Three things deliberately leave the snooze where it is. An out-of-office and a bounce, because that is the mail system talking rather than a person, and a reminder should not be cancelled by an automatic reply from somebody's holiday. An internal note, for the same reason it does not bump the conversation or mark it unread - us talking among ourselves is not the customer writing back. And your own reply sent from here, because you set the reminder knowing full well you were about to answer.
+
+When one is woken this way it says so in **What has been done to this** at the foot of the conversation, with the time, so a conversation turning up in Open on Tuesday when you asked for Thursday is explained rather than mysterious.
 
 **Search** covers subjects, senders and the text of messages, and it only ever searches the inboxes you are allowed to read.
 
