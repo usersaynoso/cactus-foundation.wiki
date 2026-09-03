@@ -252,7 +252,7 @@ Then the conversations. With nothing open the list has the whole width and reads
 
 **Working through several at once.** Every row has a tick box, and above the list there is one that ticks the lot. Tick a few and a bar appears offering the four things you would otherwise open each of them to do: **Mark as done**, **Mark as read**, **Mark as unread** and **Open again**. Six mailing lists on a Monday morning is now two presses rather than twenty-four. Anything that will not change says so and the rest still go through.
 
-In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
+In a conversation you can reply, reply to everybody, forward, or leave an **internal note**. The writing box is not sitting open under every conversation any more - **Reply**, **Forward** and **Internal note** are buttons in the row of actions at the top, and the box appears when you press one. Press the same one again to put it away. If you left a draft on that conversation it opens with the box already up, so nothing half-written is out of sight. The row of actions stays pinned to the top of the conversation as you scroll, so Reply is one press away however long the thread is. (Starting one from scratch is **Write a message**, above.) A note is not sent to anybody, says so on its face, and deliberately does not bump the conversation or mark it unread: us talking among ourselves should not look like the customer writing again. Mentioning a colleague in a note raises a notification for them, but only if they could open that conversation anyway.
 
 You can assign a conversation to somebody, mark it done, and reopen it. Every one of those is recorded, so "who marked this done" has an answer.
 
@@ -272,7 +272,7 @@ When one comes back this way it says so in **What has been done to this** at the
 
 ### Which way round a conversation reads
 
-By default a conversation reads the way it happened: the first message at the top, the latest at the bottom, and the writing box under the lot.
+By default a conversation reads the way it happened: the first message at the top, the latest at the bottom, and the writing box - once you have asked for it - under the lot.
 
 Tick **Show the newest message at the top of a conversation** on **Settings → Unified Inbox → Collecting** and it turns round - the latest message is the first thing you see when you open one, and the writing box moves up with it so the reply sits beside the thing you are replying to. Handy on a long back and forth where the only part anybody needs is the end of it.
 
