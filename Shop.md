@@ -332,6 +332,8 @@ Once recorded, each item shows how many have gone and how many are still to foll
 
 **The tracking link.** A tracking number on its own is homework - the customer has to work out whose website to paste it into. Paste the carrier's own link for the parcel into the **Tracking link** box and the dispatch email carries a **Track your parcel** link instead. It has to be a proper web address; anything else is politely refused rather than quietly sent to somebody.
 
+The link shows on the customer's own **order page** too, under **Your parcels** - one **Track** link per parcel, named after the parcel where there is more than one. That is the page people go back to once the email is buried, and it used to give them the number and leave them to it.
+
 The **Order shipped** message says considerably more than it used to as well: what was in the order, where it is going, the courier and tracking number off whichever parcels have been recorded, and a **Track your parcel** link for each of those parcels that has one. Each link is labelled with its own tracking number, so an order that went out in three boxes gives three links rather than one nobody can tell apart. Anything you had already put in your own wording that the message never actually knew - the item list, the total, the delivery address - now arrives filled in rather than as a blank space.
 
 Ticking **Email the customer** sends the **Part of an order dispatched** message, which lists what's in this parcel and what's still to come, and reassures them that separately sent parcels often arrive a day or two apart. When the parcel is the one that finishes the order off, the same email says so instead. It's editable like every other message under **Settings → Email → Templates**.
