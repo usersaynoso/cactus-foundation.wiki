@@ -87,11 +87,12 @@ The pair go together on a personal account: the first stops it reading your priv
 - **Mail account** is which connection collects it. Leave it as "not collected from a mailbox" for a send-only address.
 - **Folder to read** is normally the main inbox. Once the mail account has been tested, this is a menu of the folders that account actually has, spelled the way the mail server spells them - which saves guessing between "Sent", "Sent Items" and "Sent Messages". **Update folders** beside it asks the mail server again, for a folder you have made since. Made one this minute and would rather not wait? Choose **Type a folder name myself** and write it in.
 - **Sent folder** is the same menu, and optional: left as "work it out from the mail account", the server is asked which folder it treats as Sent.
+- **Everything in that folder belongs to this address**: for a folder you fill yourself rather than one the mail server sorts. With it on, anything sitting in the folder above is collected and filed here, even when it was sent to an old address of yours that this site has never heard of - drag it in and it turns up. Post that names one of your other addresses on its To or Cc line still goes to that address; this only settles what would otherwise have been filed under Not filed. Two addresses cannot both own the same folder: point two at one folder with this on and neither claims it, and filing goes back to the addresses.
 - **Catch-all**: one inbox can be nominated to take anything that arrives at the mail account but matches no address you have listed. Without one, that post is filed under **Not filed**, which only an administrator can see, and the settings page tells you how much is sitting there.
 - **Name on replies** and **Signature** are what your customer sees when you answer. Signatures have a section of their own below.
 - **Who can read this inbox** is covered under "Who can see what" below.
 
-Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the catch-all. There are no rules for sender or subject in this version.
+Post is filed by the address it was delivered to, then by the To line, then by Cc, then by the folder it was found in where that folder has been told it owns its post, then by the catch-all. There are no rules for sender or subject in this version.
 
 **Mail between two of your own addresses lands in both of them.** Write from `chris@` to `marcus@` and there are two conversations afterwards: one in Marcus's inbox, unread, where he can answer it exactly as he would a customer's, and one in yours, showing as something you sent. His reply joins both of them. Each side is a conversation in its own right - mark one done, snooze it or hand it to somebody, and the other is left alone, because the two of you are not finished with it at the same moment.
 
@@ -537,7 +538,7 @@ Said out loud rather than left to be discovered:
 
 - **Two people replying at the same time** is not handled. Nothing warns you that a colleague is typing an answer to the same conversation.
 - **Labels** of your own. Status, assignee and the inbox itself are what there is.
-- **Rules for filing by sender or subject.** Filing is by the address post was delivered to, plus a catch-all.
+- **Rules for filing by sender or subject.** Filing is by the address post was delivered to, plus the whole-folder option and a catch-all.
 - **Live incoming text messages.** Texts appear on the hourly check.
 - **Suggested replies.** Nothing here writes anything for you.
 
