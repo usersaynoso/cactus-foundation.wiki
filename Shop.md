@@ -733,7 +733,31 @@ Which does mean the shop's own tickbox is not the whole story: with accounts swi
 
 The useful part is what happens next: sign up with the same email address and the order they just placed joins the new account by itself, so their order history isn't empty on the day they make it. Orders are claimed this way only once the customer has confirmed their email address, for the obvious reason - anyone can type someone else's address into a sign-up form, and an unconfirmed match would hand over that person's order history and delivery addresses along with it. If you've turned email confirmation off in the Members settings, nothing is claimed.
 
-Anyone can look up an order's status without an account too, using their order number and the email address it was placed under.
+Guests aren't shut out of their own order either - see below.
+
+### Customers without an account
+
+A guest who checked out without signing up used to have nowhere to go. Their order existed, their invoice existed, their parcel was moving, and none of it was anywhere they could look - so every one of those questions arrived by telephone or email instead, including the awkward one where their accounts department has just told them the invoice needs to be in the holding company's name.
+
+They can now open their own order by proving the **postcode it's being delivered to**. No account, no password, nothing to remember. What they get afterwards is the same order page a signed-in customer gets: where it has got to, what's in it, their invoice and credit notes, their parcels and tracking links, anything still to pay, and the same box for putting right the company and address the invoice is made out to.
+
+There are two ways in.
+
+**From an email.** Every email you send about an order now carries a line: *Keep track of your order at ...*. Someone already signed in and looking at their own order goes straight through to it; anyone else is shown the order number and asked for the postcode. That decision is made when the link is clicked rather than when the email was sent, so a guest who creates an account a fortnight later finds the same old link takes them straight in.
+
+**From the tracking page.** `/shop/track-order` asks for an order number and the delivery postcode. You can give it a short address at the root of your site as well - **track-order** out of the box, so `yoursite.co.uk/track-order` - which is the version worth printing on a delivery note or reading out on the telephone. Leave that box empty and only the longer address exists. It also asks whether they'd like an account, since the whole thing is a slower version of having one.
+
+Both are forgiving about what gets typed. Spaces and capitals in a postcode make no difference - `E1 1AA`, `e1 1aa` and `E11AA` are the same postcode - and an order number works with or without your prefix and without its leading zeros, so `DW000172`, `000172` and plain `172` all find the same order. `B29 7QB` still finds nothing, which is rather the point.
+
+Once someone has proved a postcode, that browser remembers it for **30 days**, for that order and no other. Tracking two parcels means proving two postcodes.
+
+**It is not a guessable lock.** Order numbers run in sequence and are printed on every email you send, so the postcode is the only real secret in the pair - and Cactus treats it that way. Eight wrong postcodes on one order and that order stops answering for an hour, however many different computers the guesses come from. Every kind of failure gives the same reply, so nobody can use the failures to work out which order numbers are real, and the link in the email is never a way in on its own: these emails get forwarded to partners, accounts departments and whoever actually presses the button at the bank, and none of them should get the delivery address thrown in.
+
+The whole thing can be switched off under **Settings → Shop → Checkout → Order history** if you'd rather guests rang you. With it off, the tracking page doesn't exist and the line drops out of your emails.
+
+One thing to know if you've edited your emails: the *Keep track of your order* line is part of the wording Cactus ships, and any template you've already rewritten keeps your wording rather than having ours put back. Add `{{orderUrl}}` where you want the link on those, in **Settings → Email → Templates**.
+
+Anyone can still look an order's status up the old way as well, using their order number and the email address it was placed under.
 
 **Orders** and **Addresses & Phone Numbers** appear as tabs inside the customer's account, after **Account & Security**. If you've switched on **Put the whole account on one page** (under **Users → Settings → Account sections**), they come onto that page instead, in the same order the tabs run in, and the tabs scroll to them. An individual order still opens on a page of its own either way.
 
@@ -1128,7 +1152,7 @@ It works two ways. Leave your checkout exactly as it is and add a "Save basket a
 
 ## Settings
 
-**Settings → Shop** is split into General, Checkout, Payments and Notifications tabs. General covers store identity (currency, order number format, weight/dimension units), page title and description for search engines, the shop's open/browse-only/closed status, what happens to products that have [sold out](#hiding-things-that-have-sold-out), the supplier support described below, and the product image zoom described below. Checkout covers tax mode, guest checkout, minimum/maximum order value, whether a phone number is required, which checkout steps are shown, the back-in-stock account nudge, and how mixed pre-order/in-stock baskets are sent out (see [Mixed baskets with a pre-order in them](#mixed-baskets-with-a-pre-order-in-them) above). Payments lists every method the shop can take money with - switch each on or off, drag them into the order shoppers meet them at checkout, and give each one a button of its own holding its keys, its bank details or its wording. Notifications covers alert addresses for new orders and low stock, and - on a site running [Unified Inbox](Unified-Inbox) - which of your inboxes your customer emails go out as, so a reply to an order confirmation lands with the people who deal with orders rather than in the site's general post. What those emails actually say - order confirmed, shipped, back in stock, and the rest - is edited on **Settings → Email → Templates** alongside every other email your site sends, wrapped in whichever design you have set there. Any wording you had already changed came across with the update.
+**Settings → Shop** is split into General, Checkout, Payments and Notifications tabs. General covers store identity (currency, order number format, weight/dimension units), page title and description for search engines, the shop's open/browse-only/closed status, what happens to products that have [sold out](#hiding-things-that-have-sold-out), the supplier support described below, and the product image zoom described below. Checkout covers tax mode, guest checkout, minimum/maximum order value, whether a phone number is required, which checkout steps are shown, the back-in-stock account nudge, whether guests can see their own orders by giving the delivery postcode (and the short web address that form lives at), and how mixed pre-order/in-stock baskets are sent out (see [Mixed baskets with a pre-order in them](#mixed-baskets-with-a-pre-order-in-them) above). Payments lists every method the shop can take money with - switch each on or off, drag them into the order shoppers meet them at checkout, and give each one a button of its own holding its keys, its bank details or its wording. Notifications covers alert addresses for new orders and low stock, and - on a site running [Unified Inbox](Unified-Inbox) - which of your inboxes your customer emails go out as, so a reply to an order confirmation lands with the people who deal with orders rather than in the site's general post. What those emails actually say - order confirmed, shipped, back in stock, and the rest - is edited on **Settings → Email → Templates** alongside every other email your site sends, wrapped in whichever design you have set there. Any wording you had already changed came across with the update.
 
 ### Recording who supplied something
 
