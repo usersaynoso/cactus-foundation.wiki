@@ -582,6 +582,16 @@ There is no void here, and none coming. An invoice can be withdrawn because it m
 
 If a refund somehow has no credit note against it - the books were down, or credit notes were switched off at the time - the panel says so and offers **Raise the credit note**. Pressing it twice does not make two.
 
+### Refunded before the invoice went out
+
+Money sometimes goes back before the order ever reaches the point where you invoice it - a line turns out to be unavailable while the order is being picked, and you refund it there and then. **No credit note is needed for that, and none is raised.** There is nothing to credit, because nothing has been invoiced yet.
+
+Instead the invoice simply goes out without it. When the order does reach whatever you invoice on, the refunded units are already off the document: off the lines, off the subtotal, off the VAT and off the total, with the rate summary adding up to what your customer actually kept and paid for. Delivery stays put, because that was not handed back. Refund part of a line's value rather than the whole thing and only that part comes off.
+
+The **Credit notes** panel says which happened in plain words, so a refund with no document beside it never reads as a job somebody forgot. A refund that was left off the invoice says so and offers no button - raising one would hand the same money back twice in your books, and the panel will not let you.
+
+Refunds after the invoice has gone out are unchanged: those are credit notes, exactly as above. The rule is that every refund is dealt with once - either it is left off the invoice or it is credited off it, never both and never neither.
+
 ### Sending it to your books
 
 If the **UK Bookkeeping** module is installed, every credit note goes to it as it is raised, split by VAT rate, and the sale is reduced by exactly that much. The original sale stays where it is - it did happen - and the credit is recorded against it in the period the money went back, which is what a credit note is and where it belongs. The books never date it back into a quarter you have already filed.
