@@ -988,6 +988,16 @@ One thing worth knowing: an invoice you've already issued keeps the reference it
 
 An invoice that went out with the box **empty** is the exception, and the useful one: there's nothing there to contradict, so a number added later prints on it the next time it's opened or downloaded. That's the whole point of letting customers add their own - the invoice they were sent before their purchase order existed comes back with the purchase order number on it. Same for a credit note. And it's why a customer can't change a number that's already on an issued invoice: they're told it's gone out with that number on it and asked to get in touch, which is a conversation rather than a text box.
 
+### A separate billing address
+
+Most people want the parcel and the invoice to go to the same place. Some don't: the buyer at a head office, the tenant whose landlord pays, the practice manager whose accounts department sits two towns away. **Settings → Shop → Checkout → Billing address** lets them say so.
+
+Switched on, the delivery step grows one tickbox at the bottom - *my billing address is different to the delivery address* - and nothing else until somebody ticks it. Tick it and a second address form unfolds underneath, asking for a name, an address and a postcode; no phone number, because the number on an order belongs to whoever is standing at the door. Where you've got the address lookup add-on installed, it works in the billing form too, so it's still a postcode and a pick from a list rather than five boxes to type.
+
+The billing address rides along with the order and prints where you'd expect it: on the invoice and the proforma, on the customer's own receipt, and on the order in your admin beside the delivery address. An order without one bills to the delivery address exactly as it always has, so switching this on changes nothing whatsoever for the customers who don't need it - which will be most of them.
+
+Change your mind and switch it off and the tickbox goes; orders already placed keep the billing address they were given, since a document that's already been sent isn't something to quietly rewrite.
+
 ### Tickboxes at checkout
 
 Under **Settings → Shop → Checkout → Tickboxes at checkout** you can put tickboxes just above the Place order button.
