@@ -550,6 +550,10 @@ Figures are printed as positive amounts under a "Credit note" heading, which is 
 
 Credit notes appear beside the invoice on their own order page in their account - and, like the invoice, save as a PDF when clicked - and they get emailed a copy when one is raised - both switchable, the email under **Settings → Shop → Invoices → Credit notes** and the on-page link under **Who can see it**. The wording of that email lives with every other email on the site, under **Settings → Emails**. **Download PDF** works exactly as the invoice's does.
 
+That email now carries the credit note itself, attached as a PDF, rather than a link to go and fetch it from. Somebody filing a refund wants a file, and a link is one step more than they will take. Untick **Attach it to that email as a PDF** if you would rather it did not - and if PDFs are switched off altogether, or the printer has a bad day, the link goes back in its place so nobody is left with neither.
+
+One other thing while we were in there: the email has always had a line for the reason you gave, and that line has never once printed. It does now.
+
 ### On the order
 
 A **Credit notes** panel appears on the order once there is something to show, listing each one with its number, the amount, the tax, the invoice it credits and what the books made of it. **View** and **PDF** beside each.
