@@ -383,10 +383,13 @@ for somebody to read and send.
 delivery address off the customer's order rather than to you, copied across
 exactly as they typed it. The supplier is buying the parcel a journey, not two.
 
-**The company heads the label** where the customer gave one at the checkout,
-with the person underneath as the contact - which is how a delivery to a
-business has to be addressed, and how a post room works out whose it is. No
-company, and the person heads the label as before.
+**The company heads the label** where the customer wrote one into their
+delivery address, with the person underneath as the contact - which is how a
+delivery to a business has to be addressed, and how a post room works out whose
+it is. A company name given further up the checkout, as a contact detail rather
+than as part of the address, is left off the label: naming your employer is not
+the same as asking for the parcel to go there. No company on the address, and
+the person heads the label as before.
 
 **Each line names the service that line has to be sent on**, in the words the
 customer bought - flat-packed, pre-assembled, and the date they were promised.
