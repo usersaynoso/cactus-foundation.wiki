@@ -458,6 +458,26 @@ Nothing is attached where there is nothing to attach - an order you have not inv
 
 The **printable receipt** beside it opens in its own tab and prints as a receipt and nothing else: your site header, menu and footer come off the paper, which is what everybody assumed it did all along. The customer's order is still sitting where they left it when they're done. It also says **"This is not a VAT invoice"** on the face of it, so nobody files the wrong piece of paper.
 
+### Letting the customer put their own invoice details right
+
+Somebody orders on the company card. A fortnight later their accounts department comes back: the invoice needs to be in the holding company's name, and it needs to go to the head office, not the site they had it delivered to. Without this, that is a telephone call to you and a job on your morning.
+
+**Settings → Shop → Checkout → Changing the invoice details afterwards** hands it back to them. Switched on, a signed-in customer opening their own order sees **Who your invoice is made out to** with the company and the address on it, and a **Change these** button. Nothing there touches the delivery address - where the parcel goes stays yours to decide, which matters rather a lot once it has been picked.
+
+What happens next depends on what they change, and the difference is the taxman's rather than ours:
+
+- **Before you have raised the invoice** - nothing has gone out, so nothing has to be undone. The order is corrected, and the invoice, whenever it goes, goes correctly first time.
+- **They move the address, invoice already sent** - same company, same registration, same sale. The address on the invoice is corrected where it stands, and the PDF from then on carries the new one. No new number, nothing for anybody's VAT return to notice, and the document keeps a note of what it said before.
+- **They change the company, invoice already sent** - a different company is a different customer as far as HMRC is concerned, and an invoice made out to one firm cannot quietly become an invoice to another. So it is not rewritten. The invoice you sent is cancelled by a credit note, and a fresh invoice goes out in the new name.
+
+That last one has a switch of its own - **let them change the company name after the invoice has gone out** - because plenty of owners would rather have that conversation themselves. Leave it off and the customer is told to get in touch, while the address half carries on working. It needs invoices and credit notes both switched on, for the good reason that without a credit note the same sale would sit in your books twice.
+
+Nobody triggers it by accident. Change the company on an invoiced order and the page stops and says, in as many words, that the invoice will be cancelled by a credit note and a new one issued, and that nothing about what they paid changes. Only then does anything happen.
+
+Afterwards, **all three documents stay on their order page** - the original invoice marked "(cancelled)", the credit note, and the new invoice - because their own accountant has very likely filed the first one already and will want to see how it was undone. They get one email covering both new documents, with the new invoice attached, rather than a bare "credit note issued" that reads as though money is coming back.
+
+Your books are told about both: the credit reverses the sale, the replacement books it again, and the two net off in the same VAT return. An invoice that has already been partly refunded is left alone - the customer is asked to get in touch, because crediting it twice is not something a button should be able to do.
+
 ### Sending it to your books
 
 If the **UK Bookkeeping** module is installed, every invoice raised is handed to it as income the moment it is raised, ready for the VAT return. Nobody types anything twice. There is nothing to switch on in the shop for this: it happens because the books are there.
@@ -989,6 +1009,8 @@ Sell to businesses and sooner or later somebody's accounts department will ask y
 **Settings → Shop → Checkout → Their own order reference** adds a box for it, directly under the organisation on the contact step. Same two switches as the organisation above: one makes it compulsory, the other lets you call it what your customers call it - Purchase order number, Job reference, Cost centre, whatever it is on your trade. Left off, nobody sees an extra box.
 
 There's a third switch: **let customers add it later, from their own order page**. Plenty of business buyers haven't got the number on the day - they order on the Tuesday and their finance team raises the purchase order the following week - and without this they have to ring you to get it on their paperwork. Switched on, a signed-in customer opening their order sees the number (or "Not given") with an **Add it** button beside it, and whatever they type goes on their invoice. Switched off, they can still see the number they gave at checkout; they just can't move it.
+
+The company and the invoice address can be handed back to them in the same way - see **Letting the customer put their own invoice details right** under Invoices, which is a slightly bigger question because an invoice that has already gone out cannot simply be rewritten.
 
 Once it's on, that number follows the order about:
 
