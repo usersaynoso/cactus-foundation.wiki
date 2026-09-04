@@ -39,7 +39,9 @@ The difference from an ordinary filter panel is that **every option says what it
   answer that was fine until an earlier one was removed - the nearest sets are offered:
   "6 without *Glass top*". Configurable off.
 - **Products opened with the right options already chosen**, so nobody answers the same
-  question twice.
+  question twice. All of them, not just the last one - the answers given on the way down
+  the tree count as much as the ticks at the end, so a shopper who chose "Rivet Forge"
+  as their sort of chair lands on a page already set to Rivet Forge.
 - **Two or three results side by side**, with the features the flow asked about as the
   rows.
 - **The whole state in the address**, so back and forward work and a result set can be

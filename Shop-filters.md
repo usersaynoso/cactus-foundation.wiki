@@ -239,9 +239,15 @@ Under **Settings > Shop > Filters**:
 
 A rule is an *(option name, value label)* pair - "Upholstery Colour: Stevia Blue". A
 product matches a filter when any of its **enabled** variations carries a ticked value.
-The first matching variation (in your variant order) lends the card its photo and its
-link; the link is the variation's own address, which Shop Variations already turns into
-the parent product's page with that combination pre-selected.
+The first matching variation (in your variant order) lends the card its photo.
+
+The card's *link* goes one better: it is the address of the variation that answers
+**every** tick at once - blue *and* oak, not blue and whichever finish happened to come
+first - which Shop Variations opens as the parent product's page with that whole
+combination already chosen. Where two ticks sit in the same group (blue *or* green) only
+one of them can be true of a single variation, so the first is used. Where no single
+variation answers the lot, the card falls back to the first ticked filter's own
+variation, which is what every card did before.
 
 Spec rules work the same way but read Product Attributes values instead, from the
 product itself or any of its variations. Spec and price matches don't swap the card
