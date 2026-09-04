@@ -252,14 +252,17 @@ So two of the modules that send the most now carry a box of their own:
 - **Settings → Purchase Orders → Which inbox this comes from** - the address your purchase orders, chases, cancellations and returns notes leave as.
 - **Settings → Shop → Notifications → Which inbox this comes from** - the address your order confirmations, despatch notes and the rest of your customer post leave as.
 
-Pick one of your inboxes and that mail goes out as that address, under the name it answers on, and replies come home to it. A supplier answering a purchase order lands in the inbox the people chasing that order are already reading, in the same conversation as everything else that supplier has ever said. Each box saves the moment you choose - there is no separate Save to press.
+Pick one of your inboxes and that mail goes out as that address, under the name it answers on, and replies come home to it. A supplier answering a purchase order lands in the inbox the people chasing that order are already reading. Each box saves the moment you choose - there is no separate Save to press.
+
+**The message itself is filed too.** Sending a purchase order to a supplier starts a conversation in that inbox, holding exactly what went to them - the wording, who it went to, who was copied in, and the document that travelled with it. When the supplier answers, their reply lands underneath it, so whoever picks it up is reading both halves rather than an answer to a question nobody can see. It arrives already read, because you sent it: it does not mark the inbox unread or count as something waiting for you.
 
 Leave both as **the site's usual address** and nothing whatsoever changes. That is what they are set to, and a site that never opens them sends exactly what it sent before.
 
 Three things worth knowing:
 
 - The box only appears if you may manage this module's settings. Somebody who runs the shop but has no business repointing the site's mail does not see it.
-- **The email itself is not copied into the conversation.** It went through your email service rather than through your mailbox, so what shows in here is the reply, starting a conversation of its own. What the site sent is still on that person's timeline, in the site's own record of what went out.
+- **Only the modules you have pointed at an inbox are filed.** Everything else carries on exactly as it did, and nothing core sends on its own account - a password reset, a sign-in code - is ever filed as a conversation. Those are not conversations, and they have no business sitting in a shared inbox.
+- **The document is kept only if your site has file storage set up.** Without it the message is still filed, in full, with no paperclip - rather than a paperclip that opens onto an error.
 - Delete an inbox and any module pointed at it quietly goes back to the site's usual address. Nothing stops sending.
 
 ---
