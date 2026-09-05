@@ -464,7 +464,7 @@ The **printable receipt** beside it opens in its own tab and prints as a receipt
 
 Somebody orders on the company card. A fortnight later their accounts department comes back: the invoice needs to be in the holding company's name, and it needs to go to the head office, not the site they had it delivered to. Without this, that is a telephone call to you and a job on your morning.
 
-**Settings → Shop → Checkout → Changing the invoice details afterwards** hands it back to them. Switched on, a signed-in customer opening their own order sees **Who your invoice is made out to** with the company and the address on it, and a **Change these** button. Nothing there touches the delivery address - where the parcel goes stays yours to decide, which matters rather a lot once it has been picked.
+**Settings → Shop → Checkout → Changing the invoice details afterwards** hands it back to them. Switched on, a signed-in customer opening their own order sees the company and the address on the order's **Billing address** card, and a **Change these** button under them. Nothing there touches the delivery address - where the parcel goes stays yours to decide, which matters rather a lot once it has been picked.
 
 What happens next depends on what they change, and the difference is the taxman's rather than ours:
 
@@ -673,6 +673,14 @@ The figure refreshes itself once a day, in the same overnight run that sends you
 **Shop → Catalogue → Import** takes a CSV file of your catalogue - name, web address, price, stock, size and weight, categories, tags, images, SEO fields, pre-order settings, download rules and more. Existing products are matched and updated by their SKU, or by their web address where a product has no SKU. Anything new comes in as a draft unless the file says otherwise, so you can check it over before making it live. Grab the **Import template** button first if you're not sure of the column layout. A running log of your last few imports sits on the same page, so you can see what came in and what (if anything) got skipped and why.
 
 A file doesn't have to carry every column. Anything the file leaves out is left exactly as it is on your site rather than being wiped, so a spreadsheet of just names and prices does only what it says. A column that *is* there but left blank is taken at its word and clears that field - which is how you empty something on purpose.
+
+### A few columns only
+
+The import window asks what's in your file. The first choice, **Whole products**, is the one above: it adds anything new and updates the rest, and wants the full set of columns.
+
+The second, **A few columns only**, is for the small sheet a supplier sends you - most often a list of sale prices. It matches each row to a product you already have by its product code (or its web address), changes only the columns in the file, and never adds anything. A row that matches nothing is skipped and listed in the log by name, so a typo'd code turns up as a line to fix rather than a stray new product to hunt down later.
+
+That means a sale is three columns wide: the product code, the sale price, and the sale code the supplier wants while the offer is on. There's a **Download the sale price template** link in the window that gives you exactly those. Leave a sale price blank and the product comes off sale, so the same sheet ends the offer as started it.
 
 **Export CSV** goes the other way - a full download of your current catalogue, handy for backups or bulk editing outside Cactus.
 
