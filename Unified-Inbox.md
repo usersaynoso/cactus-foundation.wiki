@@ -455,6 +455,16 @@ Five thousand rows at a time is the limit. Split a bigger file and bring it in i
 
 ---
 
+## Links in a message
+
+Pressing a link in somebody's email does not follow it. It opens a small panel first, showing where that link actually goes: the site it lands on, the whole address written out, and - when the two are not the same thing - what the link said versus where it points.
+
+That gap is the entire mechanism of every phishing email ever sent. "View your invoice" over an address in another country looks exactly like "View your invoice", and a mail program that follows the press without showing you where you are going is helping. From the panel you can **open it in a new tab**, **copy the address** to paste somewhere that checks it, or **close** and go no further. Nothing loads until you choose.
+
+Addresses in plain-text messages are links now too - they used to be text you could not press at all. Anything that is not an ordinary web or email address is shown and refused: the panel tells you what it is, and will not open it.
+
+Holding cmd (or ctrl) while you press still opens a link straight away in a new tab, the way it does everywhere else.
+
 ## Campaigns
 
 The same email to a great many people, one at a time, slowly, from an address that is already a real mailbox on this site.
@@ -465,15 +475,17 @@ You will find it as **Campaigns** along the top of the hub, next to Contacts. It
 
 ### Writing one
 
-Four steps, in the order you would think about it.
+One page, top to bottom, in the order you would think about it, with **one Save button** at the bottom. It is in the same place whatever you are doing and it saves the whole thing, so there is never a question about which button saved which half.
 
-**Who** - the address it comes from, and which of your contacts get it. Pick one or more of the labels from your address book, or none of them for everybody. It counts them for you before anything is written down, and it tells you who is being left out and why: people who have unsubscribed, addresses that have bounced, colleagues at your own domain, anybody another campaign wrote to in the last week, two contacts sharing one address. When you are happy, press **Use this list** and it is fixed - a list that changes every time somebody imports a spreadsheet is a list whose finish date moves. **Top up** later adds anybody who has appeared since and leaves everybody already on it alone.
+**Who it goes to** - the address it comes from, and which of your contacts get it. Pick one or more of the labels from your address book, or none of them for everybody. It counts them for you as you go, and it tells you who is being left out and why: people who have unsubscribed, addresses that have bounced, colleagues at your own domain, anybody another campaign wrote to in the last week, two contacts sharing one address. **Saving is what writes the list down** - there is no second button to press - and once it is written it is fixed, because a list that changes every time somebody imports a spreadsheet is a list whose finish date moves. **Top up** later adds anybody who has appeared since and leaves everybody already on it alone.
 
-**What** - the subject and the message. Write it as you would write an email, because it is one. Somebody's name goes in with `{{first_name|there}}` - the bit after the bar is what anybody with no first name on their record gets, so nobody receives "Hello ,". There are five of these: first name, surname, whole name, company and their email address, and there is a row of buttons that types them for you. Underneath, it shows you how the message reads for three real people off your own list, chosen so that the one with no first name is first. You can turn the signature off for this campaign, and you can send yourself a test - which you have to, before it will start.
+**What it says** - the subject and the message. Write it as you would write an email, because it is one. Somebody's name goes in with `{{first_name|there}}` - the bit after the bar is what anybody with no first name on their record gets, so nobody receives "Hello ,". There are five of these: first name, surname, whole name, company and their email address, and there is a row of buttons that types them for you. It will show you how the message reads for three real people off your own list, chosen so that the one with no first name is first. You can turn the signature off for this campaign, and you can send yourself a test - which you have to, before it will start.
 
-**When** - the clock. Start date, the hours each day, weekdays or not, the gap between messages, and days to sit out entirely, because weekdays-only still sends on Christmas Day. There is a daily ceiling if you want one, and a warm-up that starts at fifty a day and doubles - worth switching on if this mailbox normally sends a handful a day and is about to send three hundred, because a sudden change is what gets a domain noticed. It tells you how many a day that works out at and roughly when it will finish.
+**When it goes** - the clock. **Every box here can be left empty, and each one tells you what empty means.** No hours set means any hour of the day and night; weekdays-only left unticked means Saturdays and Sundays count too. Nothing is filled in for you, because a time you did not type is a decision somebody else made on your behalf. There is a start date if you want one, the gap between messages, days to sit out entirely - weekdays-only still sends on Christmas Day - a daily ceiling, and a warm-up that starts small and doubles, worth switching on if this mailbox normally sends a handful a day and is about to send three hundred. It tells you how many a day that works out at and roughly when it will finish.
 
-**Watch** - everybody on the campaign and where they have got to, filterable. Who has had it, who replied, who bounced, who unsubscribed, and who was left out with the reason written beside them.
+**Before it can go** - the checklist, underneath the form. Anything with a cross by it stops the campaign; anything with an exclamation mark is a warning you can read and press past. **Start sending only appears once there is nothing left to fix and nothing left unsaved**, so a button you press and get refused is not a thing that happens here. Leaving the sending hours empty is one of those warnings: perfectly reasonable for a reminder, less so for a mailshot that lands at three in the morning on a Sunday.
+
+**Progress** - the button at the top, once it is on its way: everybody on the campaign and where they have got to, filterable. Who has had it, who replied, who bounced, who unsubscribed, and who was left out with the reason written beside them. Anybody still waiting has a **Send now** beside them, for when you do not want to wait for the clock - it skips the hours and the gap, not the checks, and it will not go out of a campaign that has never been started.
 
 ### Follow-ups
 
@@ -491,6 +503,19 @@ Three things stop a campaign without being asked, and all three exist because no
 
 **Pause** and **Resume** are yours to press. Pausing takes effect at the next gap - whatever was going out at the time finishes. **Stop for good** ends it, follow-ups included.
 
+### Sending the whole thing again
+
+A finished campaign carries **Send it all again** on the bar at the bottom. It is mostly for the campaign you fire at a test mailbox twenty times while you get the wording right, and for the reminder that goes to the same list every September.
+
+It is behind a warning, and the warning is the honest bit rather than the polite bit:
+
+- **Everybody on the list gets it a second time**, the people who have already had it included. A customer who receives the same email twice unsubscribes, and they are right to.
+- **The record of the last run goes.** Who opened it, what bounced, who replied - the progress table starts again from nothing, and there is no getting it back.
+- **Unsubscribes and dead addresses are kept.** Anybody who opted out stays out, and so does every address that bounced. That much survives whatever else this does.
+- **It comes back as a draft.** Nothing leaves until you press Start sending, and the checks run again first.
+
+A campaign marks itself **finished** the moment the last person on it has been dealt with. Adding people to a finished campaign with **Top up** sets it going again, because adding somebody to a finished campaign is somebody saying it is not finished. Paused and stopped are left where they are: both of those were a decision, and a top-up is not a way to overturn one.
+
 ### Unsubscribing, and the law
 
 Every campaign message carries a footer with your business name and address and a link to stop receiving them. Somebody who uses it is off the list within the second - not just that campaign but every campaign this site will ever send, because "unsubscribe" means from you rather than from one mailshot. It works without a login, it keeps working long after that campaign has been deleted, and mail programs that offer their own unsubscribe button will show one.
@@ -507,7 +532,7 @@ This is worth two minutes of your attention, because it decides whether a campai
 
 While the Campaigns screen is open in front of you, it sends on time. When nobody is looking, it relies on your site's own scheduled round, which on most hosting comes past about once an hour - so an unattended campaign creeps along rather than keeping to your ninety seconds.
 
-If you want it to keep proper time with nobody watching, the When step shows an address you can point any free website-pinger at, once a minute. Treat it like a password: anybody who has it can nudge your campaigns along. Asking it too often is harmless - the gap is kept on our side, and a request that arrives early sends nothing at all.
+If you want it to keep proper time with nobody watching, the When section shows an address you can point any free website-pinger at, once a minute. Treat it like a password: anybody who has it can nudge your campaigns along. Asking it too often is harmless - the gap is kept on our side, and a request that arrives early sends nothing at all.
 
 ### What it deliberately does not do
 
