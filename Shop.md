@@ -682,7 +682,9 @@ The second, **A few columns only**, is for the small sheet a supplier sends you 
 
 That means a sale is three columns wide: the product code, the sale price, and the sale code the supplier wants while the offer is on. There's a **Download the sale price template** link in the window that gives you exactly those. Leave a sale price blank and the product comes off sale, so the same sheet ends the offer as started it.
 
-**Export CSV** goes the other way - a full download of your current catalogue, handy for backups or bulk editing outside Cactus.
+**Export CSV** goes the other way - a download of your current catalogue, handy for backups or bulk editing outside Cactus. It asks which columns you want first, grouped so you can tick a whole set at a time: the basics, prices and VAT, stock, catalogue, words and pictures, size and weight, pre-orders, downloads, and related products. Everything is ticked to begin with, which gives you the full file exactly as before. Untick the lot bar a few and you get a narrow sheet instead - product code, categories and nothing else, say, for a quick tidy-up in a spreadsheet.
+
+Whatever you pick is remembered on that computer, so the next export opens with the same ticks. Keep the **product code** ticked if you mean to change the file and put it back in: that's what each row is matched on, and a file without it has nothing to match. A cut-down sheet uploads through the **A few columns only** option above.
 
 ---
 
