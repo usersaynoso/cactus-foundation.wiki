@@ -4,7 +4,7 @@
 
 The shop lives at `/shop` on your site (`/shop/products/your-product` for a product, `/shop/categories/mugs` for a category, and so on).
 
-**Product page address.** If you would rather a product lived at the very top of your site - `/your-product` instead of `/shop/products/your-product` - flip **Product page address** in **Settings → Shop → General → SEO**. Only the product page itself moves; categories, collections, the cart and checkout all stay under `/shop`. Each product then has exactly one address: the old `/shop/products/…` one stops existing and returns a not-found page, so there is no chance of the same product sitting at two addresses and search engines having to pick. Everything on your own site follows the setting on its own - the sitemap, menus, product grids, search results, reviews, the accessories panel and the Google Shopping feed - but anything pointing at the old address from **outside** your site (a link a customer bookmarked, an old post elsewhere, a search result not yet recrawled) will land on a not-found page, so it is worth switching deliberately rather than on a whim. If you use the site search, run a reindex afterwards so its results carry the new addresses. A page of your own with the same address always wins the spot - the shop only answers where nothing else does (technically: core resolves an info page first, then a module index, then a module's `publicRootSlug` claim; shop claims a bare slug only when the style is set to root and a product row carries that slug). The sitemap, menus, product grids, and the Google Shopping feed all follow the setting on their own.
+**Product page address.** If you would rather a product lived at the very top of your site - `/your-product` instead of `/shop/products/your-product` - flip **Product page address** in **Settings → Shop → General → SEO**. Only the product page itself moves; categories, collections, the cart and checkout all stay under `/shop`. Each product then has exactly one address, and the old one forwards to it rather than leaving bookmarked shoppers staring at a not-found page. Everything on your own site follows the setting on its own - the sitemap, menus, product grids, search results, reviews, the accessories panel and the Google Shopping feed - but outside links can still take a while to be recrawled, so it is worth switching deliberately rather than on a whim. If you use the site search, run a reindex afterwards so its results carry the new addresses. A page of your own with the same address always wins the spot - the shop only answers where nothing else does (technically: core resolves an info page first, then a module index, then a module's `publicRootSlug` claim; shop claims a bare slug only when the style is set to root and a product row or forwarding rule carries that slug). The sitemap, menus, product grids, and the Google Shopping feed all follow the setting on their own.
 
 > **Where things live now.** The shop used to spread nine links across your sidebar, and each add-on you installed took another. It now takes two: **Catalogue** and **Trading**.
 >
@@ -161,7 +161,7 @@ The product page is split into tabs, with a panel down the right that stays put 
 - **FAQs** - the questions people keep asking about this particular product, and the answers. They show as a section of their own on the product page, below the measurements and above any downloads, with a link in the page's section strip. There's a switch at the foot of the tab for the odd product where the shop's usual answers are wrong: turn it off and the product shows only what you've written here, nothing inherited. See [Frequently asked questions](#frequently-asked-questions) below - most of the writing is better done once for a whole range than a thousand times over.
 - **Organisation** - categories, tags and collections, however suits. A product can sit in as many categories as you like, but one of them is its **lead category**, chosen from a dropdown of the ones you've ticked. It's the category the product's photos get filed under. At the foot of the tab sits **Keep this product off the featured shelves**, for the ones you would rather were not paraded on the front page. See below.
 - **Recommendations** - what to show as "you might also like", and what to nudge at the cart. Pick them yourself or let the shop choose.
-- **Search** - a custom page title and description for search engines, with a preview of roughly what Google will show. Leave them empty and the product's own name and short description are used. The product's **web address** sits here too, under the preview. Renaming a product deliberately leaves its address where it was - it is a live link, and quietly moving it every time somebody tidies a name would break every share of it - so **Rebuild web address** is there for when you do want it caught up. Press it and the preview shows where the page is about to move to; save and it moves, taking every variation of the product with it, since a variation's address is built from the product's own. The old address stops working, so it is worth a thought if you have been handing it out.
+- **Search** - a custom page title and description for search engines, with a preview of roughly what Google will show. Leave them empty and the product's own name and short description are used. The product's **web address** sits here too, under the preview. Renaming a product deliberately leaves its address where it was - it is a live link, and quietly moving it every time somebody tidies a name would break every share of it - so **Rebuild web address** is there for when you do want it caught up. Press it and the preview shows where the page is about to move to; save and it moves, taking every variation of the product with it, since a variation's address is built from the product's own. The old address forwards to the new one, but it is still worth a thought if you have been handing it out.
 
 Install the Shop Variations or Product Attributes modules and they add their own tabs here too, so options, personalisation and filters are all on the product rather than off on some other screen.
 
@@ -169,7 +169,7 @@ Install the Shop Variations or Product Attributes modules and they add their own
 
 Leave it as a draft to keep working on it privately, or set it **Active** to put it in front of customers straight away.
 
-Both the products list and a product's own edit page carry a **Preview** button - the list's sits beside each row's actions, the edit page's just under Save - opening the live shop page in a new tab. It only works once a product is Active; a draft or archived one greys it out, since there's nothing to see yet.
+Both the products list and a product's own edit page carry a **Preview** button - the list's sits beside each row's actions, the edit page's just under Save - opening the live shop page in a new tab. Active products open for anyone; **draft** ones open too, but only while you are signed in to the admin - everyone else gets a page-not-found, and a banner on the page tells you it is still a draft. Archived products grey the button out, since there is nothing to preview.
 
 And the same trip the other way round. While you're signed in and allowed to edit products, the product's name on its own shop page is a link back to its edit page, opening in a new tab so the shop page you were checking stays where it is. There's a faint pencil beside the name to remind you it's there. Spot a typo while browsing your own shop, click the name, fix it - no hunting through the products list for the right row. Customers see none of this: to anyone who isn't signed in with permission to edit products, the name is just a name, and the link is never put on the page in the first place.
 
@@ -449,7 +449,9 @@ Pick the one that matches the tracking links you get: **Multidrop tracking pages
 
 You tell it what the stages mean, in two boxes, using the courier's own wording: which stages mean **it is out on a van** (so the customer's order changes from *Delivery scheduled* to *Out for delivery*), and which mean **it has arrived**. They are settings rather than something baked in, because only the courier really knows whether "Assigned to Crew" means a van is out this morning or that tomorrow's round has been planned - and when you find out, you change a box rather than wait for an update.
 
-When every parcel on an order reaches an arrived stage, and nothing is still owed, the order marks itself **Complete** and the customer gets your completion message, exactly as though you had pressed the button. Leave the arrived box empty and nothing is ever finished off automatically. An order with two parcels waits for both.
+When every parcel on an order reaches an arrived stage, and nothing is still owed, the order marks itself **Complete** and the customer gets your completion message, exactly as though you had pressed the button. That happens the moment the shop finds out, whether it was the hourly check that noticed or the customer watching their own order page when the van pulled up - and the customer is told once, even if both notice at the same moment. Leave the arrived box empty and nothing is ever finished off automatically. An order with two parcels waits for both.
+
+On your own order screen, each item says so too: **1 delivered** once the courier reports its parcel has arrived, and **1 sent** only for what is still on its way.
 
 The checking is deliberately unhurried: twenty-five parcels an hour, longest-unchecked first, a few at a time. A courier whose site is down simply teaches us nothing that hour - silence is never read as "not delivered" - and a shop with nothing out costs one quick look at its own database and no more. You can change how often it runs, or turn it off, under **Settings → Schedules**.
 
@@ -469,7 +471,7 @@ So each courier now carries **what that button says** and **the line underneath 
 
 That last line is never dropped. A van drawn confidently on a map is worth nothing without it: five minutes old is a van two streets away, an hour old is a guess. Past five minutes the line changes colour to say so, which is the same point the courier's own page stops trusting it.
 
-The map only asks the courier anything while somebody is actually looking at it. Watching the page checks every five minutes; once the crew's own sentence says you are next it checks every minute; a tab in the background asks nothing at all, and after an hour it stops and asks you to refresh. Everyone watching the same round shares one check, so a delivery to an office where four people have the page open is still one question to the courier, not four. The hourly checking above carries on regardless and is what finishes orders off.
+The map only asks the courier anything while somebody is actually looking at it. Watching the page checks every five minutes; once the crew's own sentence says you are next it checks every minute; a tab in the background asks nothing at all, and after an hour it stops and asks you to refresh. Everyone watching the same round shares one check, so a delivery to an office where four people have the page open is still one question to the courier, not four. The hourly checking above carries on regardless. If the courier says the parcel has arrived while somebody is watching, the order is finished off there and then rather than waiting for the hour.
 
 Positions come from the courier as their crew drives, so they lag, pause and occasionally jump - the page says as much underneath, in those words. The map is drawn with open map data rather than the courier's own maps.
 
@@ -900,6 +902,19 @@ Whichever you choose applies everywhere a shopper meets a price: product cards, 
 
 **None of this changes what anyone is charged.** The till works from the stored figure and the real zone, exactly as before. This setting decides what is printed, and nothing else. If you switch a public shop over to tax-included prices, do check your minimum order value in Settings → Shop → Checkout, since that is still measured against the stored figures.
 
+#### Letting shoppers switch for themselves
+
+A shop selling to both businesses and the public can't please both with one answer, so the same box has a second switch: **Let shoppers switch between prices with and without VAT**. Turn it on and a link appears straight after the tax wording beside the price on every product page - "Show prices including VAT" while prices are shown without it, "Show prices excluding VAT" once they've swapped.
+
+One click turns every price on the site over: product cards on category, collection, tag, supplier and search pages, the product page's own price, was price and RRP, the "from" prices under each option, personalisation surcharges, add-ons and the add-on showcase, a modular layout's total, unit and preset prices, the delivery upgrade chips, and the order-size deduction line. The wording beside the price changes with it. The choice is remembered in that shopper's browser, so their next visit opens the way they left it, and it applies from the first moment a page appears rather than a blink after.
+
+Pages still open on whichever side you chose above until a shopper picks otherwise. Once the switch is on, three more boxes appear:
+
+- **Wording after prices with (or without) VAT** - the note for the other side. The existing wording box above stays the note for the side pages open on.
+- **Link offering prices with VAT** and **Link offering prices without VAT** - the link's two wordings. Clear either one and it goes back to the default.
+
+The basket and checkout are left as they are: they already show VAT on a line of its own, and they are where the real total is worked out. The switched figure is worked out from the one on the page at each product's own rate. On a shop that shows the same side it stores it is exact; on one that stores prices with tax and shows them without (or the other way round), the switched side can land a penny away from the stored figure. The till charges from the stored figure either way.
+
 ### Charging postage by weight
 
 At the top of **Shop → Tax & shipping** there's a single switch, **Charge postage by weight**, which is on to begin with. Plenty of shops post everything for the same money and have no use for weights at all, so turning it off tidies them away:
@@ -1212,7 +1227,7 @@ You can also drop a whole **Category** layout onto any other page - your homepag
 
 From shop 0.1.198 the blocks that used to take life as they found it carry settings of their own. Every one of them starts set to exactly what the block did before, so nothing on a published page changes until you open a block and change something.
 
-- The **product grid** can order its shelf: newest first (as always), best sellers first, price in either direction, or by name. It can carry a **heading** and a smaller line beside it, and you can reword the message shown when a shelf turns out to be empty.
+- The **product grid** can order its shelf: newest first (as always), **New tag first, then newest** (everything carrying the `new` tag at the front, each group still ordered by when it was added - the usual answer for a "Just in" row), best sellers first, price in either direction, or by name. It can carry a **heading** and a smaller line beside it, and you can reword the message shown when a shelf turns out to be empty.
 - A **featured collection** can take a heading of its own instead of the collection's name, the same ordering choices as the grid, and a **View all** link through to the full collection page for shoppers who want more than the sample.
 - The **category browser**'s cards can drop their little descriptions where you'd rather have a tighter grid of pictures and names.
 - The **category header**'s small line above the name - it said *The range* for a long while - is yours to reword or remove, and the breadcrumb trail and the description each have an on/off switch. The **collection header** gets the same two switches. (That little line now starts **empty** on a newly added header, so a category page opens with its own name unless you give it something else to say. Headers already on your pages keep whatever they are set to.)
@@ -1243,6 +1258,10 @@ are more products than fit** offers a **Show more** button, **numbered pages**, 
 **load more as the shopper scrolls**, with **Products per page** deciding how many are on
 screen at a time. Leave it off and the grid shows the number you set and stops, exactly as
 it always did.
+
+However the next products turn up, the page stays where the shopper left it: they appear
+under the shopper's nose, rather than the browser politely scrolling on to keep the footer
+in view, which is what it used to do and nobody asked for.
 
 Beneath that, **Where the later pages come from** decides how the extra products get to
 the shopper:
