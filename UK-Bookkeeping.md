@@ -757,6 +757,22 @@ than zero rated, so that is what is filled in.
 Refunds netted off a payout come out as a **minus** in the list, because that is
 how the bank saw it. Tick one and it pulls the total down.
 
+**One invoice, paid in two goes.** A customer who pays half now and half on
+delivery, or splits the bill across two cards, leaves you one invoice and two
+payouts. Press **It paid several invoices** on the first payout, tick the
+invoice, and change the amount beside it to what that payout covered - the whole
+unpaid amount is filled in to start with, so the ordinary case needs nothing
+typed. The rest stays unpaid on the invoice, and the second payout offers
+exactly that much of it and no more. A fee on either payout is the difference,
+as usual. An amount of nothing, or more than is still unpaid, is refused before
+anything is written.
+
+The invoice counts as paid on the date of the **first** payout. The books keep
+one payment date per entry, and the earlier one is the safe side for VAT on cash
+accounting: it is never declared late, only early. If the two payouts land
+either side of the end of a VAT quarter, that is worth a word with your
+accountant.
+
 Nothing is guessed about which invoices make up a payout. Working that out from
 the total is the kind of arithmetic a machine is confidently wrong at, and a
 confidently wrong reconciliation is worse than none. If the picked entries and
