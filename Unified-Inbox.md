@@ -273,6 +273,8 @@ That is the whole list, and it is short deliberately. Typefaces, sizes and align
 
 **Pasting brings the words, not the wallpaper.** Paste from a web page or another email and you get the text: the fonts, the layout and the tracking pixels that came with it are left behind, which is what you wanted and is a good deal safer besides.
 
+**Web addresses link themselves.** Type or paste an address and it becomes a link as soon as you put a space or a new line after it, or move out of the box - no need to select it and press the link button. Drafts saved before this open with their addresses linked, and anything still left as plain words is linked on the way out, so a scheduled message goes with working links whether or not anybody opens it again. Clicking a link inside the box puts your cursor there, as it would in any editor, and a small bubble appears just under the link showing where it goes, with **Open link** to follow it in a new tab. Cmd-click (ctrl-click on Windows) opens it straight away. Links in the box are underlined, so you can tell them from coloured words.
+
 ### Drafts
 
 The phone goes halfway through a reply, and until now that cost you the reply. Nothing you half-write is thrown away any more, and **there is no Save as a draft button to remember to press**: the box puts itself down and waits under **Drafts** in the list of addresses until you come back to it.
