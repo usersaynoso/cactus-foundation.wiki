@@ -10,8 +10,12 @@ AI Call Answering puts a voice assistant on your phone line. It answers calls on
 
 - **Product questions.** It looks up your products as the caller asks: sizes, options, price, stock, specifications and your own FAQs. It only states what the shop actually says; where the shop is silent it says so and offers a callback.
 - **Suggestions.** It asks what the caller needs and roughly what they want to spend, searches the shop, and recommends one to three products.
-- **Order enquiries.** It will not discuss an order until the caller has given the **delivery postcode** and at least one of the **order number**, the **email address** on the order or the **company name** on the order. Every detail given must match. After three wrong attempts in one call (or six from one number in an hour) it stops and offers a callback. It never reads out an email address, phone number or street address; it says the town, the status and the delivery progress.
+- **Order enquiries.** It will not discuss an order until the caller has given the **delivery postcode** and at least one of the **order number**, the **email address** on the order or the **company name** on the order. Every detail given must match, but near-misses are forgiven: an order number with or without its prefix and leading zeros (`DW000123` is order 123), and a postcode, email address or company name that is a character or two out. After three wrong attempts in one call (or six from one number in an hour) it stops and offers a callback. It never reads out an email address, phone number or street address; it says the town, the status and the delivery progress.
 - **Anything else.** It takes the caller's name and email (reading the email back letter by letter), plus what it is about, and tells them somebody will be in touch. You get a notification, and the call stays flagged until you mark it as dealt with.
+
+- **No dead air.** If an answer takes more than about two seconds, the assistant says a short, different line each time ("Ok, let me check", "bear with me", "hmm, let me see" and so on, in the call language), and while it is looking something up you hear soft keyboard typing. Both stop the moment the caller speaks again. Both are part of the ElevenLabs agent set-up (`soft_timeout_config` and each tool's `tool_call_sound`), so an existing install needs **Set up the assistant** pressed once after updating to pick them up.
+
+- **Sounds like a person.** It talks in contractions and everyday words, reacts to what the caller said before answering, matches their mood, varies how it opens sentences and avoids call-centre phrases.
 
 It cannot change, cancel or refund an order, take payment, or promise delivery times or charges that are not in the shop.
 
